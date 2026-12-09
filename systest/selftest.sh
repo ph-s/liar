@@ -11,7 +11,9 @@
 # em dash or a listed word in prose and not in code, and lib.sh's unrunnable_scripts names a script run by
 # name that git holds as 644, which is how `just corpus` once could not start. docs-built.sh fails on
 # a link that leaves the docs, pins the links to liar's code to a ref, and follows a redirect page
-# to the page that holds an anchor, and llms-txt.sh finds a chapter llms.txt leaves out.
+# to the page that holds an anchor, and llms-txt.sh finds a chapter llms.txt leaves out. lib.sh's
+# preflight accepts a timeout that works whatever its --version calls it, which it once refused
+# when it was not GNU's.
 #
 #   ./systest/selftest.sh
 #   LIAR=./liar ./systest/selftest.sh
@@ -468,6 +470,36 @@ else
     ok "exit 127, naming GNU sed"
   else
     bad "exit $code without naming GNU sed: $(cat "$scratch/gnu.out")"
+  fi
+fi
+
+step "a timeout is held to what it does, not to the name its --version gives"
+mkdir "$scratch/uutils" "$scratch/nokill"
+real_timeout="$(command -v timeout)"
+cat >"$scratch/uutils/timeout" <<SH
+#!/bin/sh
+[ "\$1" = --version ] && { echo "timeout (uutils coreutils) 0.10.0"; exit 0; }
+exec "$real_timeout" "\$@"
+SH
+cat >"$scratch/nokill/timeout" <<'SH'
+#!/bin/sh
+echo "timeout: unrecognized option '$1'" >&2
+exit 125
+SH
+chmod +x "$scratch/uutils/timeout" "$scratch/nokill/timeout"
+if PATH="$scratch/uutils:$PATH" bash -c 'prog=probe; . systest/lib.sh' >"$scratch/uutils.out" 2>&1; then
+  ok "a timeout that names uutils and works is accepted"
+else
+  bad "lib.sh refused a working timeout by its name: $(cat "$scratch/uutils.out")"
+fi
+if PATH="$scratch/nokill:$PATH" bash -c 'prog=probe; . systest/lib.sh' >"$scratch/nokill.out" 2>&1; then
+  bad "lib.sh accepted a timeout without --kill-after"
+else
+  code=$?
+  if [ "$code" = 127 ] && grep -q 'timeout that takes --kill-after' "$scratch/nokill.out"; then
+    ok "exit 127, naming the timeout"
+  else
+    bad "exit $code without naming the timeout: $(cat "$scratch/nokill.out")"
   fi
 fi
 
