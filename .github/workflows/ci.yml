@@ -157,7 +157,10 @@ jobs:
   # check` must run with neither tool. Installed by the same script and pin
   # as a contributor's, so CI and local cannot drift.
   systest:
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: Hurl's Linux build links libxml2.so.2, and Ubuntu 26.04 ships only
+    # libxml2.so.16, so hurl does not start there. Building Hurl from source would cost minutes
+    # and a Rust toolchain on every run.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

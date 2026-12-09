@@ -8,9 +8,13 @@
 # It is not run on its own, and sourcing it checks the userland before anything else runs.
 #
 # systest needs GNU userland: bash 4 or later, GNU sed (`sed -i`), GNU realpath (`-m`), GNU date
-# (`%N`) and GNU timeout. The devcontainer and CI's Linux runners have them. They are checked
-# once, here, and a machine without them is told so, not worked around: BSD and macOS tools
-# differ in ways that would each need a script of their own to hold true.
+# (`%N`) and a timeout that takes `--kill-after` and exits 124 when time runs out. The
+# devcontainer and CI's Linux runners have them. They are checked once, here, and a machine
+# without them is told so, not worked around: BSD and macOS tools differ in ways that would each
+# need a script of their own to hold true.
+#
+# timeout is held to what the scripts use, not to its `--version` naming GNU: Ubuntu 26.04, which
+# CI's ubuntu-latest runs, ships uutils' timeout, which does the same.
 
 : "${prog:?lib.sh: set prog before sourcing it}"
 
@@ -26,7 +30,10 @@ gnu_userland() {
   sed --version 2>/dev/null | grep -q 'GNU sed' || lacks+=("GNU sed")
   realpath -m / >/dev/null 2>&1 || lacks+=("GNU realpath (-m)")
   [[ "$(date +%N 2>/dev/null)" =~ ^[0-9]+$ ]] || lacks+=("GNU date (%N)")
-  timeout --version 2>/dev/null | grep -q GNU || lacks+=("GNU timeout")
+  # A tenth of a second: every script sources this file, so a whole second here is paid many times.
+  local code=0
+  timeout --kill-after=0.1 0.1 sleep 5 >/dev/null 2>&1 || code=$?
+  [ "$code" = 124 ] || lacks+=("a timeout that takes --kill-after and exits 124 (GNU's or uutils')")
   if [ "${#lacks[@]}" -gt 0 ]; then
     echo "$prog: the system tests need GNU userland, as the devcontainer and CI have; this machine lacks:" >&2
     printf '  %s\n' "${lacks[@]}" >&2
