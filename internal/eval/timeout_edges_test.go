@@ -42,11 +42,13 @@ func TestATimeoutWaitsOutABlockedNative(t *testing.T) {
 	}
 	const blocked = 300 * time.Millisecond
 	store := &blockingStore{release: make(chan struct{})}
+	// start is taken before the timer starts: taken after it, the native could return less than
+	// blocked after start, and a fast runner did, at 299.47ms.
+	start := time.Now()
 	time.AfterFunc(blocked, func() { close(store.release) })
 
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Millisecond)
 	defer cancel()
-	start := time.Now()
 	_, err = v.EvaluateRoute(ctx, Call{Pattern: "/x", Method: "GET", Req: Request{Method: "GET"}, Store: store})
 	elapsed := time.Since(start)
 	if !errors.Is(err, context.DeadlineExceeded) {
