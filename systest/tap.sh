@@ -268,7 +268,9 @@ piped="$(
   } | timeout 20 "$LIAR" mcp "$scratch/liar.jsonnet" --no-reload -q 2>"$scratch/piped.log"
 )" && status=0 || status=$?
 expect "the process exits 0" 0 "$status"
-expect "  having answered calls 1, 2 and 3, each with a result" '[1,2,3]' "$(jq -sc '[.[] | select(.result) | .id]' <<<"$piped")"
+# Sorted: the SDK runs tool calls concurrently and JSON-RPC promises no order, so 3 may answer
+# before 2. What this step holds is that no call goes unanswered.
+expect "  having answered calls 1, 2 and 3, each with a result" '[1,2,3]' "$(jq -sc '[.[] | select(.result) | .id] | sort' <<<"$piped")"
 expect "  the routes call with the table" true "$(jq -s '.[] | select(.id == 2) | .result.structuredContent.valid' <<<"$piped")"
 
 # ────────────────────────────────────────────────────────────────────────────
