@@ -99,11 +99,12 @@ func TestImportFromURL(t *testing.T) {
 			wantFiles: map[string][]string{"liar.jsonnet": {"fetched from http://me:xxxxx@"}},
 		},
 		{
+			// The refusal names each file as the system writes its path: spec\openapi.yaml on Windows.
 			name:       "a spec already in spec/ refuses everything",
 			before:     map[string]string{"spec/openapi.yaml": "mine"},
 			arg:        srv.URL + "/openapi.yaml",
 			wantCode:   1,
-			wantStderr: []string{"nothing was written", "  spec/openapi.yaml\n", "run liar import again with --overwrite"},
+			wantStderr: []string{"nothing was written", "  " + filepath.FromSlash("spec/openapi.yaml") + "\n", "run liar import again with --overwrite"},
 			wantFiles:  map[string][]string{"spec/openapi.yaml": {"mine"}},
 			wantAbsent: []string{"liar.jsonnet"},
 		},
