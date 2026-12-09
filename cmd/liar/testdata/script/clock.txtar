@@ -1,0 +1,50 @@
+# The mock's clock, as the process sees it. Two runs of one file under the default
+# clock print the same bytes, here and on any machine, because they are held to one
+# committed file; --clock moves what reads the clock and nothing else; start and
+# real are accepted; anything else is a usage error.
+
+exitcode 0 liar eval natives.jsonnet
+cmp stdout want-default.json
+exitcode 0 liar eval natives.jsonnet
+cmp stdout want-default.json
+
+exitcode 0 liar eval --clock 2030-06-01T12:00:00Z natives.jsonnet
+cmp stdout want-2030.json
+
+exitcode 0 liar eval --clock start natives.jsonnet
+stdout '"id": "6e7f85a9-d0fe-4b5d-bb50-4c6f2991d744"'
+! stdout '"now": "2025-04-01T12:34:56Z"'
+exitcode 0 liar eval --clock real natives.jsonnet
+stdout '"id": "6e7f85a9-d0fe-4b5d-bb50-4c6f2991d744"'
+
+exitcode 2 liar eval --clock tomorrow natives.jsonnet
+stderr '^liar eval: invalid argument "tomorrow" for "--clock" flag: "tomorrow" is not an RFC 3339 instant such as 2025-01-01T00:00:00Z, start or real$'
+
+# routes takes the flag too: it shares the evaluation flags.
+exitcode 0 liar routes --clock 2030-06-01T12:00:00Z liar.jsonnet
+stdout '^GET  /now$'
+
+-- natives.jsonnet --
+local jwt = import 'liar/jwt.libsonnet';
+local time = import 'liar/time.libsonnet';
+local uuid = import 'liar/uuid.libsonnet';
+{
+  now: time.now(),
+  id: uuid.v4('order-1'),
+  token: jwt.sign({ sub: 'u1', iat: time.unix($.now) }, 'secret', 'HS256'),
+}
+-- liar.jsonnet --
+local time = import 'liar/time.libsonnet';
+{ '/now': { GET(req): { body: time.now() } } }
+-- want-default.json --
+{
+  "id": "6e7f85a9-d0fe-4b5d-bb50-4c6f2991d744",
+  "now": "2025-04-01T12:34:56Z",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NDM1MTA4OTYsInN1YiI6InUxIn0.x6-oTcKaTznZjCcCJvZFtQJoGnv2qxPwsnoAOgW6Kkk"
+}
+-- want-2030.json --
+{
+  "id": "6e7f85a9-d0fe-4b5d-bb50-4c6f2991d744",
+  "now": "2030-06-01T12:00:00Z",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE5MDY1NDU2MDAsInN1YiI6InUxIn0.Ja0LsXXM7oKAjFAP3wUu81aLo8pWu_bkWtMDoGaWbRc"
+}

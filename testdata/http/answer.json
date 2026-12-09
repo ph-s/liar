@@ -1,0 +1,532 @@
+{
+  "declared": {
+    "aWriteAndASendGoWithTheResponse": {
+      "body": "ok",
+      "send": [
+        {
+          "method": "POST",
+          "url": "http://localhost:9/h"
+        }
+      ],
+      "status": 200,
+      "store": {
+        "things": {
+          "1": {
+            "id": 1
+          }
+        }
+      }
+    },
+    "anyResponse": {
+      "body": "made",
+      "status": 201
+    },
+    "bodyBreaksDeclared": {
+      "body": "declared",
+      "status": 422
+    },
+    "bodyBreaksUndeclared": {
+      "body": "",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "status": 422
+    },
+    "bodyBreaksWithNoInvalid": {
+      "body": "",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "status": 400
+    },
+    "bodyFits": {
+      "body": "ok",
+      "status": 200
+    },
+    "empty": {
+      "body": "",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "status": 204
+    },
+    "emptyWithHeaders": {
+      "body": "",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Rate-Limit": "5"
+      },
+      "status": 200
+    },
+    "jsonPatchUnchecked": {
+      "body": "ok",
+      "status": 200
+    },
+    "mergePatchChecked": {
+      "body": "",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "status": 422
+    },
+    "noBodyNotRequired": {
+      "body": "ok",
+      "status": 200
+    },
+    "noBodyRequired": {
+      "body": "",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "status": 422
+    },
+    "noOp": {
+      "body": "ok",
+      "status": 200
+    },
+    "noWriteOrSendOnAPreferredStatus": {
+      "body": "ok",
+      "status": 200
+    },
+    "noWriteOrSendOnARefusal": {
+      "body": "",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "status": 422
+    },
+    "paramArrayItemBreaksItsType": {
+      "body": "bad parameter",
+      "status": 400
+    },
+    "paramOfTheWrongType": {
+      "body": "bad parameter",
+      "status": 400
+    },
+    "paramRequiredMissing": {
+      "body": "bad parameter",
+      "status": 400
+    },
+    "paramSplitAtItsDelimiter": {
+      "body": "bad parameter",
+      "status": 400
+    },
+    "paramsBeforeTheBody": {
+      "body": "bad parameter",
+      "status": 400
+    },
+    "paramsFit": {
+      "body": "ok",
+      "status": 200
+    },
+    "pathParamBreaksItsSchema": {
+      "body": "missing",
+      "status": 404
+    },
+    "preferAmongOthers": {
+      "body": "missing",
+      "status": 404
+    },
+    "preferDeclared": {
+      "body": "missing",
+      "status": 404
+    },
+    "preferNeverReadsTheResponse": {
+      "body": "missing",
+      "status": 404
+    },
+    "preferNotAStatusWithDefault": {
+      "body": {
+        "declared": [
+          "200",
+          "404",
+          "default"
+        ],
+        "detail": "Prefer: code=1000 is not a status this operation declares",
+        "status": 400,
+        "title": "Bad Request",
+        "type": "about:blank"
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 400
+    },
+    "preferUndeclared": {
+      "body": {
+        "declared": [
+          "200",
+          "404"
+        ],
+        "detail": "Prefer: code=418 is not a status this operation declares",
+        "status": 400,
+        "title": "Bad Request",
+        "type": "about:blank"
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 400
+    },
+    "preferUndeclaredWithDefault": {
+      "body": "other",
+      "status": 418
+    },
+    "queryStringBreaks": {
+      "body": "",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "status": 400
+    },
+    "queryStringFits": {
+      "body": "ok",
+      "status": 200
+    },
+    "textAcceptedUnchecked": {
+      "body": "ok",
+      "status": 200
+    },
+    "textChecked": {
+      "body": "declared",
+      "status": 422
+    },
+    "theResponse": {
+      "body": "ok",
+      "status": 200
+    }
+  },
+  "violations": {
+    "aWriteAndASendGoWithTheResponse": {
+      "body": "ok",
+      "send": [
+        {
+          "method": "POST",
+          "url": "http://localhost:9/h"
+        }
+      ],
+      "status": 200,
+      "store": {
+        "things": {
+          "1": {
+            "id": 1
+          }
+        }
+      }
+    },
+    "anyResponse": {
+      "body": "made",
+      "status": 201
+    },
+    "bodyBreaksDeclared": {
+      "body": {
+        "detail": "the request body does not match its schema",
+        "status": 422,
+        "title": "Unprocessable Content",
+        "type": "about:blank",
+        "violations": [
+          "$: required: missing properties: [\"name\"]"
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 422
+    },
+    "bodyBreaksUndeclared": {
+      "body": {
+        "detail": "the request body does not match its schema",
+        "status": 422,
+        "title": "Unprocessable Content",
+        "type": "about:blank",
+        "violations": [
+          "$: required: missing properties: [\"name\"]"
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 422
+    },
+    "bodyBreaksWithNoInvalid": {
+      "body": {
+        "detail": "the request body does not match its schema",
+        "status": 400,
+        "title": "Bad Request",
+        "type": "about:blank",
+        "violations": [
+          "$: required: missing properties: [\"name\"]"
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 400
+    },
+    "bodyFits": {
+      "body": "ok",
+      "status": 200
+    },
+    "empty": {
+      "body": "",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "status": 204
+    },
+    "emptyWithHeaders": {
+      "body": "",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Rate-Limit": "5"
+      },
+      "status": 200
+    },
+    "jsonPatchUnchecked": {
+      "body": "ok",
+      "status": 200
+    },
+    "mergePatchChecked": {
+      "body": {
+        "detail": "the request body does not match its schema",
+        "status": 422,
+        "title": "Unprocessable Content",
+        "type": "about:blank",
+        "violations": [
+          "$: required: missing properties: [\"name\"]"
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 422
+    },
+    "noBodyNotRequired": {
+      "body": "ok",
+      "status": 200
+    },
+    "noBodyRequired": {
+      "body": {
+        "detail": "the request body does not match its schema",
+        "status": 422,
+        "title": "Unprocessable Content",
+        "type": "about:blank",
+        "violations": [
+          "$: type: <invalid reflect.Value> has type \"null\", want \"object\""
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 422
+    },
+    "noOp": {
+      "body": "ok",
+      "status": 200
+    },
+    "noWriteOrSendOnAPreferredStatus": {
+      "body": "ok",
+      "status": 200
+    },
+    "noWriteOrSendOnARefusal": {
+      "body": {
+        "detail": "the request body does not match its schema",
+        "status": 422,
+        "title": "Unprocessable Content",
+        "type": "about:blank",
+        "violations": [
+          "$: required: missing properties: [\"name\"]"
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 422
+    },
+    "paramArrayItemBreaksItsType": {
+      "body": {
+        "detail": "the request parameters do not match their schemas",
+        "status": 400,
+        "title": "Bad Request",
+        "type": "about:blank",
+        "violations": [
+          "query parameter tags[1]: type: yes has type \"string\", want \"boolean\""
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 400
+    },
+    "paramOfTheWrongType": {
+      "body": {
+        "detail": "the request parameters do not match their schemas",
+        "status": 400,
+        "title": "Bad Request",
+        "type": "about:blank",
+        "violations": [
+          "query parameter limit: type: ten has type \"string\", want \"number\""
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 400
+    },
+    "paramRequiredMissing": {
+      "body": {
+        "detail": "the request parameters do not match their schemas",
+        "status": 400,
+        "title": "Bad Request",
+        "type": "about:blank",
+        "violations": [
+          "header parameter X-Tenant is required"
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 400
+    },
+    "paramSplitAtItsDelimiter": {
+      "body": {
+        "detail": "the request parameters do not match their schemas",
+        "status": 400,
+        "title": "Bad Request",
+        "type": "about:blank",
+        "violations": [
+          "query parameter ids[1]: type: x has type \"string\", want \"integer\""
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 400
+    },
+    "paramsBeforeTheBody": {
+      "body": {
+        "detail": "the request parameters do not match their schemas",
+        "status": 400,
+        "title": "Bad Request",
+        "type": "about:blank",
+        "violations": [
+          "header parameter X-Tenant is required"
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 400
+    },
+    "paramsFit": {
+      "body": "ok",
+      "status": 200
+    },
+    "pathParamBreaksItsSchema": {
+      "body": {
+        "detail": "the request parameters do not match their schemas",
+        "status": 404,
+        "title": "Not Found",
+        "type": "about:blank",
+        "violations": [
+          "path parameter id: minimum: 0/1 is less than 1.000000"
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 404
+    },
+    "preferAmongOthers": {
+      "body": "missing",
+      "status": 404
+    },
+    "preferDeclared": {
+      "body": "missing",
+      "status": 404
+    },
+    "preferNeverReadsTheResponse": {
+      "body": "missing",
+      "status": 404
+    },
+    "preferNotAStatusWithDefault": {
+      "body": {
+        "declared": [
+          "200",
+          "404",
+          "default"
+        ],
+        "detail": "Prefer: code=1000 is not a status this operation declares",
+        "status": 400,
+        "title": "Bad Request",
+        "type": "about:blank"
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 400
+    },
+    "preferUndeclared": {
+      "body": {
+        "declared": [
+          "200",
+          "404"
+        ],
+        "detail": "Prefer: code=418 is not a status this operation declares",
+        "status": 400,
+        "title": "Bad Request",
+        "type": "about:blank"
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 400
+    },
+    "preferUndeclaredWithDefault": {
+      "body": "other",
+      "status": 418
+    },
+    "queryStringBreaks": {
+      "body": {
+        "detail": "the request parameters do not match their schemas",
+        "status": 400,
+        "title": "Bad Request",
+        "type": "about:blank",
+        "violations": [
+          "querystring parameter q.n: type: x has type \"string\", want \"integer\""
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 400
+    },
+    "queryStringFits": {
+      "body": "ok",
+      "status": 200
+    },
+    "textAcceptedUnchecked": {
+      "body": "ok",
+      "status": 200
+    },
+    "textChecked": {
+      "body": {
+        "detail": "the request body does not match its schema",
+        "status": 422,
+        "title": "Unprocessable Content",
+        "type": "about:blank",
+        "violations": [
+          "$: type: plain has type \"string\", want \"object\""
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/problem+json"
+      },
+      "status": 422
+    },
+    "theResponse": {
+      "body": "ok",
+      "status": 200
+    }
+  }
+}

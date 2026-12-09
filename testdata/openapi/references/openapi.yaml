@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: References
+  version: "1"
+  description: >
+    What the data check finds beyond a scalar reference to another model: a list of ids (tagIds),
+    a reference to a record of the same model (parentId), an inline object nested in another, a
+    oneOf model, and a date.
+paths:
+  /pets:
+    get:
+      responses:
+        "200":
+          description: every pet
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Pet" } }
+  /pets/{petId}:
+    get:
+      parameters:
+        - { name: petId, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: one pet
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Pet" }
+  /tags:
+    get:
+      responses:
+        "200":
+          description: every tag
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Tag" } }
+  /categories:
+    get:
+      responses:
+        "200":
+          description: every category
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Category" } }
+components:
+  schemas:
+    Pet:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: integer, example: 1 }
+        name: { type: string, example: Rex }
+        born: { type: string, format: date }
+        categoryId: { type: integer }
+        tagIds: { type: array, items: { type: integer } }
+        address:
+          type: object
+          properties:
+            street: { type: string }
+            geo:
+              type: object
+              properties:
+                lat: { type: number }
+                lng: { type: number }
+        contact: { $ref: "#/components/schemas/Contact" }
+    Tag:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        name: { type: string, example: friendly }
+    Category:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        name: { type: string, example: Dogs }
+        parentId: { type: integer }
+    Contact:
+      oneOf:
+        - type: object
+          required: [email]
+          properties:
+            email: { type: string, format: email }
+        - type: object
+          required: [phone]
+          properties:
+            phone: { type: string }

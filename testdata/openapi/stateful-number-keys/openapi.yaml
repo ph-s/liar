@@ -1,0 +1,64 @@
+# A key that is a number, in an operation that declares no parameter for it, so nothing
+# checks the path segment and the create reads it itself: a gauge's id, which a replace that
+# declares 201 creates when it is not there, and a reading's station, which a create under
+# /stations/{stationId}/readings takes from the path. Written for these tests.
+openapi: 3.1.0
+info:
+  title: Number keys
+  version: "1"
+paths:
+  /gauges:
+    get:
+      operationId: listGauges
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Gauge" } } } } } }
+  /gauges/{gaugeId}:
+    get:
+      operationId: getGauge
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Gauge" } } } }
+        "404": { description: none }
+    put:
+      operationId: putGauge
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/NewGauge" } } } }
+      responses:
+        "200": { description: replaced, content: { application/json: { schema: { $ref: "#/components/schemas/Gauge" } } } }
+        "201": { description: created, content: { application/json: { schema: { $ref: "#/components/schemas/Gauge" } } } }
+  /stations/{stationId}/readings:
+    get:
+      operationId: listReadings
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Reading" } } } } } }
+    post:
+      operationId: addReading
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/NewReading" } } } }
+      responses: { "201": { description: created, content: { application/json: { schema: { $ref: "#/components/schemas/Reading" } } } } }
+  /stations/{stationId}/readings/{readingId}:
+    get:
+      operationId: getReading
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Reading" } } } }
+        "404": { description: none }
+components:
+  schemas:
+    Gauge:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: number, minimum: 1 }
+        label: { type: string }
+    NewGauge:
+      type: object
+      required: [label]
+      properties:
+        label: { type: string }
+    Reading:
+      type: object
+      required: [id, stationId, value]
+      properties:
+        id: { type: integer, minimum: 1, readOnly: true }
+        stationId: { type: number, minimum: 1 }
+        value: { type: number }
+    NewReading:
+      type: object
+      required: [value]
+      properties:
+        value: { type: number }

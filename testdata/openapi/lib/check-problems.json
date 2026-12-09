@@ -1,0 +1,11 @@
+[
+  "data/Order.json[0].shipDate: format: \"next week\" is not an RFC 3339 date-time such as 2025-01-01T12:00:00Z",
+  "data/Order.json[1].petId: no record in data/Pet.json has id 9",
+  "data/Pet.json[2].nmae: not a field of Pet",
+  "data/Pet.json[3].category.nam: not a field of Category",
+  "data/Pet.json[3].tags[0].label: not a field of Tag",
+  "data/Pet.json[4].id: type: four has type \"string\", want \"integer\"",
+  "data/Pet.json[5]: a record must be an object, got string",
+  "data/Pet.json[1].id: 1 is also the id of data/Pet.json[0], and a lookup finds only that one"
+]
+

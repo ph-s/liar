@@ -1,0 +1,13 @@
+{
+  "$id": "NewShipping.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "city": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "city"
+  ],
+  "type": "object"
+}

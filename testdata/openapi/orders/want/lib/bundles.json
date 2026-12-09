@@ -1,0 +1,23 @@
+{
+  "Customer": [
+    "Customer.json",
+    "Tier.json"
+  ],
+  "Order": [
+    "Order.json",
+    "OrderLine.json",
+    "OrderStatus.json"
+  ],
+  "OrderCreate": [
+    "OrderCreate.json",
+    "OrderLineCreate.json"
+  ],
+  "OrderUpdate": [
+    "OrderUpdate.json",
+    "OrderStatus.json"
+  ],
+  "Product": [
+    "Product.json",
+    "Category.json"
+  ]
+}

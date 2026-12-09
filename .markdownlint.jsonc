@@ -1,0 +1,35 @@
+// What the markdownlint extension marks in an editor, and what
+// `just lint` holds every Markdown file to (.markdownlint-cli2.jsonc says which). This file
+// turns off only the defaults the pages do not follow on purpose, so that what is still
+// reported is worth a look. systest/docs.sh and systest/prose.sh hold a page to more.
+{
+  "default": true,
+
+  // A table's delimiter row is written `|---|---|`, as the generators in cmd/liar write it
+  // and as nearly every table here has it; this rule wants `| --- | --- |`. Style only.
+  "MD060": false,
+
+  // A code block shows what a command printed, and Jsonnet's error output is passed through
+  // verbatim, tab characters included.
+  "MD010": { "code_blocks": false },
+
+  // A block that a page marks to run shows "$ cmd" lines, and some commands print nothing.
+  "MD014": false,
+
+  // A message prefix such as `liar: hint: ` ends in the space that precedes what follows it.
+  "MD038": false,
+
+  // The same heading under different parents is not a repeat.
+  "MD024": { "siblings_only": true },
+
+  // No page is held to a line length. Prose wraps near 100 columns; a link, a table row and a
+  // sentence in a record run as long as they are.
+  "MD013": false,
+
+  // The front page centres its lockup and swaps it by colour scheme, which Markdown cannot do.
+  "MD033": { "allowed_elements": ["p", "picture", "source", "img"] },
+
+  // The front page opens with that lockup and the pull request template with its two
+  // second-level headings: neither has a first-level heading to open with.
+  "MD041": false
+}

@@ -1,0 +1,8 @@
+stateful Account at /accounts and /accounts/{accountId}, keyed by id (a create without one takes the next integer), from data/Account.json: GET /accounts lists; POST /accounts creates; GET /accounts/{accountId} reads; PUT /accounts/{accountId} replaces; PATCH /accounts/{accountId} merges; DELETE /accounts/{accountId} removes
+stateless GET /labels: it is on no resource's paths
+stateless GET /pets: no item path below /pets reads one Pet back by its key
+stateless POST /pets: no item path below /pets reads one Pet back by its key
+to do on GET /accounts: use the X-Tenant header in this answer.
+to do on POST /pets: if a later request reads what this request changes, keep the change in the store here.
+liar's own 400, 404, 405 and 413 answer as Problem, drawn from its schema; liar's message is left out, since Problem has no required string property to put it in
+4 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

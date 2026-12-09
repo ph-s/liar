@@ -1,0 +1,5 @@
+stateful Vehicle at /vehicles and /vehicles/{vin}, keyed by vin (a create without one takes the next integer, as a string), from data/Vehicle.json: GET /vehicles lists (pages by limit); POST /vehicles creates; GET /vehicles/{vin} reads
+stateless PUT /vehicles/{vin}/trips: an action on one Vehicle, whose effect the spec does not say
+to do on PUT /vehicles/{vin}/trips: if a later request reads what this request changes, keep the change in the store here.
+liar's own 400, 404, 405 and 413 answer as Error, with liar's message in error
+2 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

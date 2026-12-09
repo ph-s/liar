@@ -1,0 +1,12 @@
+{
+  "$id": "issueVoucherBody.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "amount": {
+      "description": "a sum in words",
+      "type": "string",
+      "where a Voucher holds a number": null
+    }
+  },
+  "type": "object"
+}

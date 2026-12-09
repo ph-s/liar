@@ -1,0 +1,1 @@
+{ "tests": [{ "name": "a route that never answers", "steps": [{ "method": "GET", "path": "/forever", "status": 200 }] }] }

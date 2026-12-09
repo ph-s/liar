@@ -1,0 +1,638 @@
+{
+  "commands": [
+    {
+      "name": "liar",
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        },
+        {
+          "name": "version",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar init",
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar import",
+      "flags": [
+        {
+          "name": "stateless",
+          "type": "bool",
+          "default": "false"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false"
+        },
+        {
+          "name": "dry-run",
+          "type": "bool",
+          "default": "false"
+        },
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar serve",
+      "file_env": "LIAR_FILE",
+      "flags": [
+        {
+          "name": "host",
+          "type": "string",
+          "default": "127.0.0.1",
+          "env": "LIAR_HOST"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "default": "8080",
+          "env": "LIAR_PORT"
+        },
+        {
+          "name": "strict",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_STRICT"
+        },
+        {
+          "name": "quiet",
+          "shorthand": "q",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_QUIET"
+        },
+        {
+          "name": "verbose",
+          "shorthand": "v",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_VERBOSE"
+        },
+        {
+          "name": "no-reload",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_NO_RELOAD"
+        },
+        {
+          "name": "cors-none",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_CORS_NONE"
+        },
+        {
+          "name": "cors-any",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_CORS_ANY"
+        },
+        {
+          "name": "send-to",
+          "type": "hosts",
+          "default": "[]",
+          "env": "LIAR_SEND_TO"
+        },
+        {
+          "name": "send-to-any",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_SEND_TO_ANY"
+        },
+        {
+          "name": "tls",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_TLS"
+        },
+        {
+          "name": "tls-cert",
+          "type": "string",
+          "default": "",
+          "env": "LIAR_TLS_CERT"
+        },
+        {
+          "name": "tls-key",
+          "type": "string",
+          "default": "",
+          "env": "LIAR_TLS_KEY"
+        },
+        {
+          "name": "tls-ca",
+          "type": "string",
+          "default": "",
+          "env": "LIAR_TLS_CA"
+        },
+        {
+          "name": "tls-ca-key",
+          "type": "string",
+          "default": "",
+          "env": "LIAR_TLS_CA_KEY"
+        },
+        {
+          "name": "var",
+          "type": "stringArray",
+          "default": "[]",
+          "env": "LIAR_VAR_\u003cname\u003e"
+        },
+        {
+          "name": "var-file",
+          "type": "stringArray",
+          "default": "[]",
+          "env": "LIAR_VAR_FILE_\u003cname\u003e"
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "default": "30s",
+          "env": "LIAR_TIMEOUT"
+        },
+        {
+          "name": "clock",
+          "type": "string",
+          "default": "2025-04-01T12:34:56Z",
+          "env": "LIAR_CLOCK"
+        },
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar mcp",
+      "file_env": "LIAR_FILE",
+      "flags": [
+        {
+          "name": "host",
+          "type": "string",
+          "default": "127.0.0.1",
+          "env": "LIAR_HOST"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "default": "0",
+          "env": "LIAR_PORT"
+        },
+        {
+          "name": "strict",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_STRICT"
+        },
+        {
+          "name": "quiet",
+          "shorthand": "q",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_QUIET"
+        },
+        {
+          "name": "verbose",
+          "shorthand": "v",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_VERBOSE"
+        },
+        {
+          "name": "no-reload",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_NO_RELOAD"
+        },
+        {
+          "name": "cors-none",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_CORS_NONE"
+        },
+        {
+          "name": "cors-any",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_CORS_ANY"
+        },
+        {
+          "name": "send-to",
+          "type": "hosts",
+          "default": "[]",
+          "env": "LIAR_SEND_TO"
+        },
+        {
+          "name": "send-to-any",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_SEND_TO_ANY"
+        },
+        {
+          "name": "tls",
+          "type": "bool",
+          "default": "false",
+          "env": "LIAR_TLS"
+        },
+        {
+          "name": "tls-cert",
+          "type": "string",
+          "default": "",
+          "env": "LIAR_TLS_CERT"
+        },
+        {
+          "name": "tls-key",
+          "type": "string",
+          "default": "",
+          "env": "LIAR_TLS_KEY"
+        },
+        {
+          "name": "tls-ca",
+          "type": "string",
+          "default": "",
+          "env": "LIAR_TLS_CA"
+        },
+        {
+          "name": "tls-ca-key",
+          "type": "string",
+          "default": "",
+          "env": "LIAR_TLS_CA_KEY"
+        },
+        {
+          "name": "var",
+          "type": "stringArray",
+          "default": "[]",
+          "env": "LIAR_VAR_\u003cname\u003e"
+        },
+        {
+          "name": "var-file",
+          "type": "stringArray",
+          "default": "[]",
+          "env": "LIAR_VAR_FILE_\u003cname\u003e"
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "default": "30s",
+          "env": "LIAR_TIMEOUT"
+        },
+        {
+          "name": "clock",
+          "type": "string",
+          "default": "2025-04-01T12:34:56Z",
+          "env": "LIAR_CLOCK"
+        },
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar check",
+      "file_env": "LIAR_FILE",
+      "flags": [
+        {
+          "name": "json",
+          "type": "bool",
+          "default": "false"
+        },
+        {
+          "name": "var",
+          "type": "stringArray",
+          "default": "[]",
+          "env": "LIAR_VAR_\u003cname\u003e"
+        },
+        {
+          "name": "var-file",
+          "type": "stringArray",
+          "default": "[]",
+          "env": "LIAR_VAR_FILE_\u003cname\u003e"
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "default": "30s"
+        },
+        {
+          "name": "clock",
+          "type": "string",
+          "default": "2025-04-01T12:34:56Z"
+        },
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar test",
+      "file_env": "LIAR_FILE",
+      "flags": [
+        {
+          "name": "coverage",
+          "type": "bool",
+          "default": "false"
+        },
+        {
+          "name": "spec",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "var",
+          "type": "stringArray",
+          "default": "[]",
+          "env": "LIAR_VAR_\u003cname\u003e"
+        },
+        {
+          "name": "var-file",
+          "type": "stringArray",
+          "default": "[]",
+          "env": "LIAR_VAR_FILE_\u003cname\u003e"
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "default": "30s"
+        },
+        {
+          "name": "clock",
+          "type": "string",
+          "default": "2025-04-01T12:34:56Z"
+        },
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar routes",
+      "file_env": "LIAR_FILE",
+      "flags": [
+        {
+          "name": "json",
+          "type": "bool",
+          "default": "false"
+        },
+        {
+          "name": "var",
+          "type": "stringArray",
+          "default": "[]",
+          "env": "LIAR_VAR_\u003cname\u003e"
+        },
+        {
+          "name": "var-file",
+          "type": "stringArray",
+          "default": "[]",
+          "env": "LIAR_VAR_FILE_\u003cname\u003e"
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "default": "30s"
+        },
+        {
+          "name": "clock",
+          "type": "string",
+          "default": "2025-04-01T12:34:56Z"
+        },
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar eval",
+      "file_env": "LIAR_FILE",
+      "flags": [
+        {
+          "name": "var",
+          "type": "stringArray",
+          "default": "[]",
+          "env": "LIAR_VAR_\u003cname\u003e"
+        },
+        {
+          "name": "var-file",
+          "type": "stringArray",
+          "default": "[]",
+          "env": "LIAR_VAR_FILE_\u003cname\u003e"
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "default": "30s"
+        },
+        {
+          "name": "clock",
+          "type": "string",
+          "default": "2025-04-01T12:34:56Z"
+        },
+        {
+          "name": "store",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar docs",
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar export",
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar export skill",
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar export libs",
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar version",
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar help",
+      "hidden": true,
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar completion",
+      "hidden": true,
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar completion bash",
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        },
+        {
+          "name": "no-descriptions",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar completion zsh",
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        },
+        {
+          "name": "no-descriptions",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar completion fish",
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        },
+        {
+          "name": "no-descriptions",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "liar completion powershell",
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false"
+        },
+        {
+          "name": "no-descriptions",
+          "type": "bool",
+          "default": "false"
+        }
+      ]
+    }
+  ],
+  "libraries": [
+    "liar/api.libsonnet",
+    "liar/crypto.libsonnet",
+    "liar/errors.libsonnet",
+    "liar/http.libsonnet",
+    "liar/jsonpatch.libsonnet",
+    "liar/jwt.libsonnet",
+    "liar/rand.libsonnet",
+    "liar/schema.libsonnet",
+    "liar/store.libsonnet",
+    "liar/time.libsonnet",
+    "liar/url.libsonnet",
+    "liar/uuid.libsonnet"
+  ],
+  "tools": [
+    "routes",
+    "log",
+    "store",
+    "test",
+    "docs"
+  ]
+}

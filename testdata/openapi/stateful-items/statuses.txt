@@ -1,0 +1,61 @@
+GET /authors as walked: 200
+GET /authors Prefer: code=200: 200
+GET /authors Prefer: code=418: 400
+GET /authors/authorresource1 as walked: 200
+GET /authors/authorresource1 Prefer: code=200: 200
+GET /authors/authorresource1 Prefer: code=404: 404
+GET /authors/authorresource1 Prefer: code=418: 400
+GET /notes as walked: 200
+GET /notes Prefer: code=200: 200
+GET /notes Prefer: code=418: 400
+GET /notes/1 as walked: 200
+GET /notes/1 Prefer: code=200: 200
+GET /notes/1 Prefer: code=404: 404
+GET /notes/1 Prefer: code=418: 400
+GET /notes/abc bad path noteId: 404
+GET /tasks as walked: 200
+GET /tasks Prefer: code=200: 200
+GET /tasks Prefer: code=418: 400
+GET /tasks/1 as walked: 200
+GET /tasks/1 Prefer: code=200: 200
+GET /tasks/1 Prefer: code=404: 404
+GET /tasks/1 Prefer: code=418: 400
+GET /tasks/abc bad path taskId: 404
+POST /authors as walked: 201
+POST /authors Prefer: code=201: 201
+POST /authors Prefer: code=418: 400
+POST /authors body []: 400
+DELETE /authors/authorresource1 as walked: 204
+DELETE /authors/authorresource1 Prefer: code=204: 204
+DELETE /authors/authorresource1 Prefer: code=404: 404
+DELETE /authors/authorresource1 Prefer: code=418: 400
+POST /notes as walked: 201
+POST /notes Prefer: code=201: 201
+POST /notes Prefer: code=418: 400
+POST /notes body []: 400
+PUT /notes/1 as walked: 200
+PUT /notes/1 Prefer: code=200: 200
+PUT /notes/1 Prefer: code=404: 404
+PUT /notes/1 Prefer: code=418: 400
+PUT /notes/abc bad path noteId: 404
+PUT /notes/1 body []: 404
+DELETE /notes/1 as walked: 204
+DELETE /notes/1 Prefer: code=204: 204
+DELETE /notes/1 Prefer: code=404: 404
+DELETE /notes/1 Prefer: code=418: 400
+DELETE /notes/abc bad path noteId: 404
+POST /tasks as walked: 201
+POST /tasks Prefer: code=201: 201
+POST /tasks Prefer: code=418: 400
+POST /tasks body []: 400
+PATCH /tasks/1 as walked: 200
+PATCH /tasks/1 Prefer: code=200: 200
+PATCH /tasks/1 Prefer: code=404: 404
+PATCH /tasks/1 Prefer: code=418: 400
+PATCH /tasks/abc bad path taskId: 404
+PATCH /tasks/1 body []: 404
+DELETE /tasks/1 as walked: 204
+DELETE /tasks/1 Prefer: code=204: 204
+DELETE /tasks/1 Prefer: code=404: 404
+DELETE /tasks/1 Prefer: code=418: 400
+DELETE /tasks/abc bad path taskId: 404

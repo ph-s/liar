@@ -1,0 +1,6 @@
+stateful Apple at /apples and /apples/{appleId}, keyed by id (a create without one takes the next integer), from data/Apple.json: GET /apples lists; POST /apples creates; GET /apples/{appleId} reads
+stateful Fig at /figs and /figs/{figId}, keyed by id (a create without one takes the next integer), from data/Fig.json: GET /figs lists; POST /figs creates; GET /figs/{figId} reads
+stateful Lime at /limes and /limes/{code}, keyed by code (a create without one takes the next integer, as a string), from data/Lime.json: GET /limes lists; POST /limes creates; GET /limes/{code} reads
+stateful Pear at /pears and /pears/{pearId}, keyed by id (a create without one takes the next integer), from data/Pear.json: GET /pears lists; POST /pears creates; GET /pears/{pearId} reads
+stateful Plum at /plums and /plums/{plumId}, keyed by id (a create without one takes the next integer), from data/Plum.json: GET /plums lists; POST /plums creates; GET /plums/{plumId} reads
+5 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

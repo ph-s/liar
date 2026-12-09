@@ -1,0 +1,22 @@
+{
+  "$id": "Person.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "active": {
+      "type": "boolean"
+    },
+    "email": {
+      "format": "email",
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "rating": {
+      "exclusiveMaximum": 5,
+      "minimum": 0,
+      "type": "number"
+    }
+  },
+  "type": "object"
+}

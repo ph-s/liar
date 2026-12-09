@@ -1,0 +1,49 @@
+GET /cups as walked: 200
+GET /cups Prefer: code=200: 200
+GET /cups Prefer: code=418: 400
+GET /cups/1 as walked: 200
+GET /cups/1 Prefer: code=200: 200
+GET /cups/1 Prefer: code=404: 404
+GET /cups/1 Prefer: code=418: 400
+GET /cups/abc bad path cupId: 404
+GET /jugs as walked: 200
+GET /jugs Prefer: code=200: 200
+GET /jugs Prefer: code=418: 400
+GET /jugs/jug_1 as walked: 200
+GET /jugs/jug_1 Prefer: code=200: 200
+GET /jugs/jug_1 Prefer: code=404: 404
+GET /jugs/jug_1 Prefer: code=418: 400
+GET /mugs as walked: 200
+GET /mugs Prefer: code=200: 200
+GET /mugs Prefer: code=418: 400
+GET /mugs/1 as walked: 200
+GET /mugs/1 Prefer: code=200: 200
+GET /mugs/1 Prefer: code=404: 404
+GET /mugs/1 Prefer: code=418: 400
+GET /mugs/abc bad path mugId: 404
+POST /cups as walked: 201
+POST /cups Prefer: code=201: 201
+POST /cups Prefer: code=418: 400
+POST /cups body []: 400
+DELETE /cups/1 as walked: 204
+DELETE /cups/1 Prefer: code=204: 204
+DELETE /cups/1 Prefer: code=404: 404
+DELETE /cups/1 Prefer: code=418: 400
+DELETE /cups/abc bad path cupId: 404
+POST /jugs as walked: 201
+POST /jugs Prefer: code=201: 201
+POST /jugs Prefer: code=418: 400
+POST /jugs body []: 400
+DELETE /jugs/jug_1 as walked: 200
+DELETE /jugs/jug_1 Prefer: code=200: 500
+DELETE /jugs/jug_1 Prefer: code=404: 404
+DELETE /jugs/jug_1 Prefer: code=418: 400
+POST /mugs as walked: 201
+POST /mugs Prefer: code=201: 201
+POST /mugs Prefer: code=418: 400
+POST /mugs body []: 400
+DELETE /mugs/1 as walked: 200
+DELETE /mugs/1 Prefer: code=200: 500
+DELETE /mugs/1 Prefer: code=404: 404
+DELETE /mugs/1 Prefer: code=418: 400
+DELETE /mugs/abc bad path mugId: 404

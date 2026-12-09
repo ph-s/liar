@@ -1,0 +1,50 @@
+{
+  "$id": "Customer.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "example": {
+    "country": "GB",
+    "created_at": "2023-02-14T09:30:00Z",
+    "email": "alice.archer@example.com",
+    "id": 1,
+    "name": "Alice Archer",
+    "tier": "gold"
+  },
+  "properties": {
+    "country": {
+      "description": "ISO 3166-1 alpha-2.",
+      "pattern": "^[A-Z]{2}$",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "email": {
+      "format": "email",
+      "type": "string"
+    },
+    "id": {
+      "minimum": 1,
+      "readOnly": true,
+      "type": "integer"
+    },
+    "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "tier": {
+      "$ref": "Tier.json"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "email",
+    "tier",
+    "country",
+    "created_at"
+  ],
+  "type": "object"
+}

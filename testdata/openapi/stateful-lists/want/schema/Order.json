@@ -1,0 +1,15 @@
+{
+  "$id": "Order.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "readOnly": true,
+      "type": "integer"
+    },
+    "total": {
+      "example": 9.5,
+      "type": "number"
+    }
+  },
+  "type": "object"
+}

@@ -1,0 +1,39 @@
+GET /accounts as walked: 200
+GET /accounts Prefer: code=200: 200
+GET /accounts Prefer: code=418: 400
+GET /accounts no query or headers: 400
+GET /accounts/1 as walked: 200
+GET /accounts/1 Prefer: code=200: 200
+GET /accounts/1 Prefer: code=404: 404
+GET /accounts/1 Prefer: code=418: 400
+GET /accounts/abc bad path accountId: 404
+GET /labels as walked: 200
+GET /labels Prefer: code=200: 200
+GET /labels Prefer: code=418: 400
+GET /pets as walked: 200
+GET /pets Prefer: code=200: 200
+GET /pets Prefer: code=418: 400
+POST /accounts as walked: 201
+POST /accounts Prefer: code=201: 201
+POST /accounts Prefer: code=422: 422
+POST /accounts Prefer: code=418: 400
+POST /accounts body []: 422
+PUT /accounts/1 as walked: 200
+PUT /accounts/1 Prefer: code=200: 200
+PUT /accounts/1 Prefer: code=404: 404
+PUT /accounts/1 Prefer: code=418: 400
+PUT /accounts/abc bad path accountId: 404
+PUT /accounts/1 body []: 404
+PATCH /accounts/1 as walked: 200
+PATCH /accounts/1 Prefer: code=200: 200
+PATCH /accounts/1 Prefer: code=418: 400
+PATCH /accounts/abc bad path accountId: 404
+PATCH /accounts/1 body []: 400
+DELETE /accounts/1 as walked: 204
+DELETE /accounts/1 Prefer: code=204: 204
+DELETE /accounts/1 Prefer: code=418: 400
+DELETE /accounts/abc bad path accountId: 404
+POST /pets as walked: 200
+POST /pets Prefer: code=200: 200
+POST /pets Prefer: code=418: 400
+POST /pets body []: 400

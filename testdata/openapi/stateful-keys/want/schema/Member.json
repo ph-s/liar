@@ -1,0 +1,18 @@
+{
+  "$id": "Member.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "username": {
+      "example": "alice",
+      "pattern": "^[a-z]{3,12}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "username"
+  ],
+  "type": "object"
+}

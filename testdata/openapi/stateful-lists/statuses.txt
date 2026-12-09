@@ -1,0 +1,97 @@
+GET /articles as walked: 200
+GET /articles Prefer: code=200: 200
+GET /articles Prefer: code=418: 400
+GET /articles/1 as walked: 200
+GET /articles/1 Prefer: code=200: 200
+GET /articles/1 Prefer: code=404: 404
+GET /articles/1 Prefer: code=418: 400
+GET /books as walked: 200
+GET /books Prefer: code=200: 200
+GET /books Prefer: code=418: 400
+GET /books?page=abc bad query page: 400
+GET /books?page_size=abc bad query page_size: 400
+GET /books/1 as walked: 200
+GET /books/1 Prefer: code=200: 200
+GET /books/1 Prefer: code=418: 400
+GET /books/abc bad path id: 404
+GET /charges as walked: 200
+GET /charges Prefer: code=200: 200
+GET /charges Prefer: code=418: 400
+GET /charges?limit=abc bad query limit: 400
+GET /charges/ch_1 as walked: 200
+GET /charges/ch_1 Prefer: code=200: 200
+GET /charges/ch_1 Prefer: code=404: 404
+GET /charges/ch_1 Prefer: code=418: 400
+GET /orders as walked: 200
+GET /orders Prefer: code=200: 200
+GET /orders Prefer: code=418: 400
+GET /orders/1 as walked: 200
+GET /orders/1 Prefer: code=200: 200
+GET /orders/1 Prefer: code=418: 400
+GET /orders/abc bad path orderId: 404
+GET /things as walked: 200
+GET /things Prefer: code=200: 200
+GET /things Prefer: code=418: 400
+GET /things/1 as walked: 200
+GET /things/1 Prefer: code=200: 200
+GET /things/1 Prefer: code=404: 404
+GET /things/1 Prefer: code=418: 400
+GET /things/abc bad path id: 404
+GET /widgets as walked: 200
+GET /widgets Prefer: code=200: 200
+GET /widgets Prefer: code=418: 400
+GET /widgets?offset=abc bad query offset: 400
+GET /widgets?limit=abc bad query limit: 400
+GET /widgets/1 as walked: 200
+GET /widgets/1 Prefer: code=200: 200
+GET /widgets/1 Prefer: code=418: 400
+GET /widgets/abc bad path widgetId: 404
+POST /articles as walked: 201
+POST /articles Prefer: code=201: 201
+POST /articles Prefer: code=418: 400
+POST /articles body []: 400
+PATCH /articles/1 as walked: 200
+PATCH /articles/1 Prefer: code=200: 200
+PATCH /articles/1 Prefer: code=418: 400
+PATCH /articles/1 body []: 400
+DELETE /articles/1 as walked: 204
+DELETE /articles/1 Prefer: code=204: 204
+DELETE /articles/1 Prefer: code=418: 400
+POST /books as walked: 201
+POST /books Prefer: code=201: 201
+POST /books Prefer: code=418: 400
+POST /books body []: 400
+PUT /books/1 as walked: 200
+PUT /books/1 Prefer: code=200: 200
+PUT /books/1 Prefer: code=418: 400
+PUT /books/abc bad path id: 404
+PUT /books/1 body []: 400
+POST /charges as walked: 200
+POST /charges Prefer: code=200: 200
+POST /charges Prefer: code=418: 400
+POST /charges body []: 400
+POST /charges/ch_1 as walked: 200
+POST /charges/ch_1 Prefer: code=200: 200
+POST /charges/ch_1 Prefer: code=418: 400
+POST /charges/ch_1 body []: 400
+POST /orders as walked: 201
+POST /orders Prefer: code=201: 201
+POST /orders Prefer: code=418: 400
+POST /orders body []: 400
+DELETE /orders/1 as walked: 204
+DELETE /orders/1 Prefer: code=204: 204
+DELETE /orders/1 Prefer: code=418: 400
+DELETE /orders/abc bad path orderId: 404
+POST /things as walked: 201
+POST /things Prefer: code=201: 201
+POST /things Prefer: code=418: 400
+POST /things body []: 400
+DELETE /things/1 as walked: 204
+DELETE /things/1 Prefer: code=204: 204
+DELETE /things/1 Prefer: code=404: 404
+DELETE /things/1 Prefer: code=418: 400
+DELETE /things/abc bad path id: 404
+POST /widgets as walked: 201
+POST /widgets Prefer: code=201: 201
+POST /widgets Prefer: code=418: 400
+POST /widgets body []: 400

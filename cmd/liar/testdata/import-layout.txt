@@ -1,0 +1,13 @@
+data/<Model>.json
+liar.jsonnet
+lib/authorize.libsonnet
+lib/bundles.json
+lib/check.libsonnet
+lib/errors.jsonnet
+lib/schemas.libsonnet
+lib/webhooks.libsonnet
+model/<Model>.libsonnet
+routes/<resource>.jsonnet
+schema/<Model>.json
+tests/<resource>.example.json
+tests/<resource>.seed.json

@@ -1,0 +1,19 @@
+liar docs: print the agent skill, or one reference topic.
+
+With no topic, liar docs prints the skill an AI coding agent reads before
+driving liar: the same text 'liar mcp' sends as its instructions at
+initialize, from the same copy embedded in this binary. It is there for an
+agent with a shell and no MCP client.
+
+A topic prints one reference page instead: detail the skill names but does
+not carry on every turn. Topics: builtins, import, router.
+
+The MCP 'docs' tool answers both the same way.
+
+Exit codes: 0 ok, 2 usage, an unknown topic included.
+
+Usage:
+  liar docs [topic] [flags]
+
+Flags:
+  -h, --help   help for docs

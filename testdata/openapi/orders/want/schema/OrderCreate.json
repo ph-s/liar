@@ -1,0 +1,22 @@
+{
+  "$id": "OrderCreate.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "customer_id": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "lines": {
+      "items": {
+        "$ref": "OrderLineCreate.json"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "customer_id",
+    "lines"
+  ],
+  "type": "object"
+}

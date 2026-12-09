@@ -1,0 +1,10 @@
+[
+  {"name": "body", "ok": true, "value": {"body": null}},
+  {"name": "headers", "ok": true, "value": {"body": {"code": 1}, "headers": {"X-A": "b"}}},
+  {"name": "ignored status", "ok": true, "value": {"body": 1, "status": "x"}},
+  {"name": "null", "value": null},
+  {"name": "string", "value": "x"},
+  {"name": "no body", "value": {"headers": {}}},
+  {"name": "delay", "value": {"body": 1, "delay": 1}},
+  {"name": "header number", "value": {"body": 1, "headers": {"X-A": 1}}}
+]

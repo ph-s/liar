@@ -1,0 +1,23 @@
+{
+  "$id": "Device.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "group": {
+      "$ref": "Group.json"
+    },
+    "id": {
+      "readOnly": true,
+      "type": "integer"
+    },
+    "name": {
+      "examples": [
+        "phone"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "type": "object"
+}

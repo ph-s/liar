@@ -1,0 +1,15 @@
+{
+  "$id": "addDeviceBody.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "group": {
+      "description": "the group's id",
+      "type": "integer",
+      "where a Device holds the group": null
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

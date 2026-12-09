@@ -1,0 +1,53 @@
+name: fuzz
+
+# The seeds of each fuzz target run in `go test` on every change; this searches beyond
+# them for a while, once a week, where no pull request waits on it. Nothing opens an
+# issue: a failure is a red run, and its crasher is in the artifact.
+#
+# The fix for a crasher adds it as a seed in the package's testdata/fuzz/, so the
+# ordinary test run holds it from then on.
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      fuzztime:
+        description: How long each target runs (a Go duration, under about 20m)
+        default: 10m
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {target: FuzzParsePattern, pkg: ./internal/router}
+          - {target: FuzzDecodeEnvelope, pkg: ./internal/server}
+          - {target: FuzzParse, pkg: ./internal/openapi}
+    runs-on: ubuntu-latest
+    # The default 10m of fuzzing, the build, and the minute Go takes to minimize a find.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - name: fuzz ${{ matrix.target }}
+        env:
+          TARGET: ${{ matrix.target }}
+          PKG: ${{ matrix.pkg }}
+          FUZZTIME: ${{ inputs.fuzztime || '10m' }}
+        run: go test "$PKG" -run '^$' -fuzz "^${TARGET}\$" -fuzztime "$FUZZTIME"
+      # Go writes a crasher under the package's testdata/fuzz/<target>/ before it fails.
+      - name: keep the crasher
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: crasher-${{ matrix.target }}
+          path: ${{ matrix.pkg }}/testdata/fuzz/
+          if-no-files-found: ignore

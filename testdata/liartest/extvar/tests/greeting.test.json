@@ -1,0 +1,1 @@
+{ "tests": [{ "name": "the greeting is served", "steps": [{ "method": "GET", "path": "/v1/greeting", "status": 200 }] }] }

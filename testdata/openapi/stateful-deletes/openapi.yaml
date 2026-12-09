@@ -1,0 +1,72 @@
+# One resource per way a delete answers: 204 empty, 200 with the deleted record, and 200 with
+# a status object. Written for these tests.
+openapi: 3.1.0
+info:
+  title: Deletes
+  version: "1"
+paths:
+  /cups:
+    get:
+      operationId: listCups
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Cup" } } } } } }
+    post:
+      operationId: addCup
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Cup" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Cup" } } } } }
+  /cups/{cupId}:
+    parameters: [{ name: cupId, in: path, required: true, schema: { type: integer } }]
+    get:
+      operationId: getCup
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Cup" } } } }, "404": { description: none } }
+    delete:
+      operationId: deleteCup
+      responses: { "204": { description: empty }, "404": { description: none } }
+  /mugs:
+    get:
+      operationId: listMugs
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Mug" } } } } } }
+    post:
+      operationId: addMug
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Mug" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Mug" } } } } }
+  /mugs/{mugId}:
+    parameters: [{ name: mugId, in: path, required: true, schema: { type: integer } }]
+    get:
+      operationId: getMug
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Mug" } } } }, "404": { description: none } }
+    delete:
+      operationId: deleteMug
+      responses: { "200": { description: the record deleted, content: { application/json: { schema: { $ref: "#/components/schemas/Mug" } } } }, "404": { description: none } }
+  /jugs:
+    get:
+      operationId: listJugs
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Jug" } } } } } }
+    post:
+      operationId: addJug
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Jug" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Jug" } } } } }
+  /jugs/{jug}:
+    parameters: [{ name: jug, in: path, required: true, schema: { type: string } }]
+    get:
+      operationId: getJug
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Jug" } } } }, "404": { description: none } }
+    delete:
+      operationId: deleteJug
+      responses:
+        "200":
+          description: a status object
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, object, deleted]
+                properties:
+                  id: { type: string }
+                  object: { type: string, enum: [jug] }
+                  deleted: { type: boolean, enum: [true] }
+        "404": { description: none }
+components:
+  schemas:
+    Cup: { type: object, properties: { id: { type: integer, readOnly: true }, size: { type: string, example: small } } }
+    Mug: { type: object, properties: { id: { type: integer, readOnly: true }, colour: { type: string, example: red } } }
+    Jug: { type: object, properties: { id: { type: string, readOnly: true, example: jug_1 }, litres: { type: number, example: 1.5 } } }

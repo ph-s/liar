@@ -1,0 +1,24 @@
+{
+  "$id": "NewItem.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "price": {
+      "maximum": 50000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "quantity": {
+      "maximum": 9,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "sku": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "sku",
+    "quantity"
+  ],
+  "type": "object"
+}

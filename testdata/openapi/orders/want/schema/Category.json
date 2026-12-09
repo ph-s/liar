@@ -1,0 +1,13 @@
+{
+  "$id": "Category.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "enum": [
+    "electronics",
+    "books",
+    "home",
+    "garden",
+    "toys",
+    "sports"
+  ],
+  "type": "string"
+}

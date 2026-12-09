@@ -1,0 +1,13 @@
+{
+  "$id": "OrderUpdate.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "status": {
+      "$ref": "OrderStatus.json"
+    }
+  },
+  "required": [
+    "status"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,19 @@
+{
+  "$id": "Audiobook.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "format": {
+      "type": "string"
+    },
+    "minutes": {
+      "example": 1260,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "format",
+    "minutes"
+  ],
+  "type": "object"
+}

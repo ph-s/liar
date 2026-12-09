@@ -1,0 +1,4 @@
+[
+  { "user": "alice", "password": "s3cret", "name": "Alice Archer" },
+  { "user": "bob", "password": "b4ker:2024", "name": "Bob Baker" }
+]

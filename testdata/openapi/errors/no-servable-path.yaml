@@ -1,0 +1,7 @@
+openapi: 3.1.0
+info: { title: nothing to serve, version: "1" }
+paths:
+  /files/{name}.json:
+    get:
+      responses:
+        "200": { description: ok }

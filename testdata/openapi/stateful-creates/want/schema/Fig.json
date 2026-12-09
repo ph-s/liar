@@ -1,0 +1,14 @@
+{
+  "$id": "Fig.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "readOnly": true,
+      "type": "integer"
+    },
+    "weight": {
+      "type": "number"
+    }
+  },
+  "type": "object"
+}

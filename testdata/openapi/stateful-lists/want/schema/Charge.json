@@ -1,0 +1,39 @@
+{
+  "$id": "Charge.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "amount": {
+      "example": 500,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "currency": {
+      "example": "eur",
+      "type": "string"
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "example": "ch_1",
+      "readOnly": true,
+      "type": "string"
+    },
+    "object": {
+      "enum": [
+        "charge"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "object",
+    "amount",
+    "currency"
+  ],
+  "type": "object"
+}

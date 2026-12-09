@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A question, or an idea that is not a request yet
+    url: https://github.com/ph-s/liar/discussions
+    about: Ask in Discussions. Open an issue for a bug, or for a change you are ready to describe.
+  - name: A security vulnerability
+    url: https://github.com/ph-s/liar/security/policy
+    about: Report it privately, as the security policy says. Do not open a public issue.

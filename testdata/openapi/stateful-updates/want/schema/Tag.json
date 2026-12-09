@@ -1,0 +1,19 @@
+{
+  "$id": "Tag.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "hidden": {
+      "example": false,
+      "type": "boolean"
+    },
+    "id": {
+      "readOnly": true,
+      "type": "integer"
+    },
+    "label": {
+      "example": "red",
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

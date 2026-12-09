@@ -1,0 +1,69 @@
+operation GET /items
+  at #/paths/~1items/get (line 10)
+  in routes/items.jsonnet: a request to it
+response GET /items 200 application/json
+  at #/paths/~1items/get/responses/200/content/application~1json (line 21)
+  in routes/items.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /items query limit
+  at #/paths/~1items/get/parameters/0 (line 13)
+  in routes/items.jsonnet: enough records that limit changes the answer
+parameter GET /items query offset
+  at #/paths/~1items/get/parameters/1 (line 14)
+  in routes/items.jsonnet: enough records that offset changes the answer
+parameter GET /items query color
+  at #/paths/~1items/get/parameters/2 (line 15)
+  in routes/items.jsonnet: enough records that color changes the answer
+parameter GET /items query q
+  at #/paths/~1items/get/parameters/3 (line 16)
+  in routes/items.jsonnet: a request whose query q changes the answer
+parameter GET /items query since_page
+  at #/paths/~1items/get/parameters/4 (line 17)
+  in routes/items.jsonnet: a request whose query since_page changes the answer
+list GET /items page
+  at #/paths/~1items/get (line 10)
+  in data/Item.json: more records of Item than one page holds, and a request for the second (offset)
+list GET /items filter color
+  at #/paths/~1items/get (line 10)
+  in data/Item.json: records of Item some of which color leaves out, and a request that sends it
+operation POST /items
+  at #/paths/~1items/post (line 22)
+  in routes/items.jsonnet: a request to it
+response POST /items 201 application/json
+  at #/paths/~1items/post/responses/201/content/application~1json (line 27)
+  in routes/items.jsonnet: a request it answers 201 without Prefer: code=
+request body POST /items application/json
+  at #/paths/~1items/post/requestBody/content/application~1json (line 26)
+  in routes/items.jsonnet: a request whose body is application/json, answered as the spec says
+parameter POST /items query dry_run
+  at #/paths/~1items/post/parameters/0 (line 25)
+  in routes/items.jsonnet: a request whose query dry_run breaks its schema, refused
+operation GET /items/{id}
+  at #/paths/~1items~1{id}/get (line 30)
+  in routes/items.jsonnet: a request to it
+response GET /items/{id} 200 application/json
+  at #/paths/~1items~1{id}/get/responses/200/content/application~1json (line 34)
+  in routes/items.jsonnet: a request it answers 200 without Prefer: code=
+response GET /items/{id} 404
+  at #/paths/~1items~1{id}/get/responses/404 (line 34)
+  in routes/items.jsonnet: a request naming a record that is not there
+parameter GET /items/{id} query expand
+  at #/paths/~1items~1{id}/get/parameters/0 (line 33)
+  in routes/items.jsonnet: a request whose query expand changes the answer
+parameter GET /items/{id} path id
+  at #/paths/~1items~1{id}/parameters/0 (line 29)
+  in routes/items.jsonnet: a request to it
+operation GET /stats
+  at #/paths/~1stats/get (line 36)
+  in routes/stats.jsonnet: a request to it
+response GET /stats 200 application/json
+  at #/paths/~1stats/get/responses/200/content/application~1json (line 45)
+  in routes/stats.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /stats query from
+  at #/paths/~1stats/get/parameters/0 (line 39)
+  in routes/stats.jsonnet: a request whose query from changes the answer
+parameter GET /stats query to
+  at #/paths/~1stats/get/parameters/1 (line 40)
+  in routes/stats.jsonnet: a request whose query to changes the answer
+parameter GET /stats header X-Region
+  at #/paths/~1stats/get/parameters/2 (line 41)
+  in routes/stats.jsonnet: a request whose header X-Region changes the answer

@@ -1,0 +1,141 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Fleet", "version": "0.3" },
+  "paths": {
+    "/vehicles": {
+      "post": {
+        "tags": ["Fleet Vehicles"],
+        "operationId": "addVehicle",
+        "requestBody": { "$ref": "#/components/requestBodies/NewVehicle" },
+        "responses": {
+          "201": { "$ref": "#/components/responses/OneVehicle" },
+          "400": {
+            "description": "rejected",
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+          }
+        }
+      },
+      "get": {
+        "tags": ["Fleet Vehicles"],
+        "operationId": "listVehicles",
+        "parameters": [
+          { "name": "kind", "in": "query", "schema": { "type": "string", "enum": ["car", "van", "truck"] } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "the fleet",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Vehicle" } },
+                "examples": {
+                  "two": { "$ref": "#/components/examples/TwoVehicles" }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "down",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+          }
+        }
+      }
+    },
+    "/vehicles/{vin}": {
+      "get": {
+        "tags": ["Fleet Vehicles"],
+        "operationId": "getVehicle",
+        "parameters": [{ "name": "vin", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/OneVehicle" }
+        }
+      }
+    },
+    "/vehicles/{vin}/trips": {
+      "put": {
+        "tags": ["Fleet Vehicles"],
+        "operationId": "recordTrips",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/components/schemas/Trip" }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": { "description": "recorded" },
+          "422": {
+            "description": "a trip is wrong",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "requestBodies": {
+      "NewVehicle": {
+        "required": true,
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Vehicle" } } }
+      }
+    },
+    "responses": {
+      "OneVehicle": {
+        "description": "a vehicle",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Vehicle" } } },
+        "links": { "GetVehicle": { "operationId": "getVehicle", "parameters": { "vin": "$response.body#/vin" } } }
+      }
+    },
+    "examples": {
+      "TwoVehicles": {
+        "value": [
+          { "vin": "1HGCM82633A004352", "kind": "van" },
+          { "vin": "5YJSA1E26HF000337", "kind": "car", "plate": null }
+        ]
+      }
+    },
+    "schemas": {
+      "Vehicle": {
+        "type": "object",
+        "required": ["vin", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "vin": { "type": "string", "minLength": 17, "maxLength": 17, "examples": ["1HGCM82633A004352"] },
+          "kind": { "enum": ["car", "van", "truck"] },
+          "plate": { "type": ["string", "null"] },
+          "schema": { "const": 1 },
+          "depot": { "$ref": "#/components/schemas/Depot" }
+        }
+      },
+      "Depot": {
+        "type": "object",
+        "properties": {
+          "city": { "type": "string" },
+          "region": { "$ref": "#/components/schemas/Region" }
+        }
+      },
+      "Region": {
+        "type": "string",
+        "enum": ["north", "south"]
+      },
+      "Trip": {
+        "type": "object",
+        "required": ["km"],
+        "properties": {
+          "km": { "type": "number", "exclusiveMinimum": 0 },
+          "vehicle": { "$ref": "#/components/schemas/Vehicle" }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": { "error": { "type": "string" } }
+      }
+    }
+  }
+}

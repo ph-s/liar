@@ -1,0 +1,11 @@
+[
+  {
+    "channel": "web",
+    "id": 1,
+    "shipping": {
+      "city": "Lyon",
+      "method": "post",
+      "zone": "eu"
+    }
+  }
+]

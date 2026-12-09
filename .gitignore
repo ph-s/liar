@@ -1,0 +1,28 @@
+# Build output
+/liar
+/dist/
+*.test
+*.out
+*.prof
+# Go coverage profiles, by name and at the root: a bare coverage* would hide internal/coverage
+# and its fixture.
+/coverage.html
+/coverage.txt
+
+# Agent sessions' live checkouts of this repo, their plans, and personal agent settings
+/.claude/worktrees/
+/.claude/plans/
+/.claude/settings.local.json
+# What the Playwright MCP server saves while an agent looks at a page: snapshots and screenshots
+/.playwright-mcp/
+
+# Editors and OS
+.idea/
+*.swp
+.DS_Store
+*.bak
+
+.env
+
+# What scripts/licenses.sh saves for a release (.goreleaser.yaml)
+/THIRD_PARTY_LICENSES/

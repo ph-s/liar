@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Order a lamp</title>
+<h1 id="name">…</h1>
+<p><span id="price"></span> each</p>
+<form id="order">
+  <label>Quantity <input id="qty" name="qty" type="number" min="1" value="1"></label>
+  <button>Order</button>
+</form>
+<p id="result" role="status"></p>
+<script>
+  let product;
+
+  fetch('/api/product')
+    .then((r) => r.json())
+    .then((p) => {
+      product = p;
+      document.getElementById('name').textContent = p.name;
+      document.getElementById('price').textContent = (p.priceCents / 100).toFixed(2);
+    });
+
+  document.getElementById('order').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const qty = Number(document.getElementById('qty').value);
+    const r = await fetch('/api/orders', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Idempotency-Key': crypto.randomUUID(),
+      },
+      body: JSON.stringify({ sku: product.sku, qty, totalCents: qty * product.priceCents }),
+    });
+    document.getElementById('result').textContent =
+      r.ok ? 'Ordered.' : 'The order failed (' + r.status + ').';
+  });
+</script>
+</html>

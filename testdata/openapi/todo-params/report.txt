@@ -1,0 +1,8 @@
+stateful Item at /items and /items/{id}, keyed by id (a create without one takes the next integer), from data/Item.json: GET /items lists (pages by limit and offset; does not read since_page, so it answers every record); POST /items creates; GET /items/{id} reads
+stateless GET /stats: it is on no resource's paths
+to do on GET /items: use q and since_page in this answer.
+to do on POST /items: use dry_run in this answer.
+to do on GET /items/{id}: use expand in this answer.
+to do on GET /stats: use from and to in this answer.
+to do on GET /stats: use the X-Region header in this answer.
+6 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

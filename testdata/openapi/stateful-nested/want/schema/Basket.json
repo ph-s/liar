@@ -1,0 +1,58 @@
+{
+  "$id": "Basket.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "channel": {
+      "default": "web",
+      "enum": [
+        "web",
+        "app"
+      ],
+      "type": "string"
+    },
+    "createdAt": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "minimum": 1,
+      "readOnly": true,
+      "type": "integer"
+    },
+    "items": {
+      "items": {
+        "$ref": "Item.json"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "note": {
+      "type": "string"
+    },
+    "shipping": {
+      "$ref": "Shipping.json"
+    },
+    "status": {
+      "enum": [
+        "open",
+        "paid"
+      ],
+      "type": "string"
+    },
+    "total": {
+      "minimum": 0,
+      "readOnly": true,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "status",
+    "channel",
+    "total",
+    "createdAt",
+    "items"
+  ],
+  "type": "object"
+}

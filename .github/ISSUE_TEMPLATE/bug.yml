@@ -1,0 +1,38 @@
+name: Bug
+description: liar answered something it should not have, or failed.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem and do not attach a patch: the maintainer writes every change from the report.
+  - type: textarea
+    id: router
+    attributes:
+      label: The liar file
+      description: The smallest `liar.jsonnet`, and any file it imports, that shows the problem. Paste it whole.
+      render: jsonnet
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: The request
+      description: The command or `curl` that sends it, with the flags `liar` was started with.
+      render: sh
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What came back
+      description: The status, the headers and the body, or liar's output verbatim, and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `liar version`, and your operating system.
+    validations:
+      required: true

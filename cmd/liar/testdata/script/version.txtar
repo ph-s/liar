@@ -1,0 +1,18 @@
+# What a script reads of liar version is the bare version string on one line, as
+# it was before the face: stdout here is a pipe, so no brace and no escape comes
+# with it, whatever the environment says about colour.
+
+exitcode 0 liar version
+stdout '^[^ ]+( [0-9a-f]{12}( \(modified\))?)?\n$'
+! stdout '\x1b'
+! stdout 'liar'
+! stderr .
+
+exitcode 0 liar --version
+stdout '^[^ ]+( [0-9a-f]{12}( \(modified\))?)?\n$'
+! stdout '\x1b'
+
+env TERM=xterm-256color
+exitcode 0 liar version
+stdout '^[^ ]+( [0-9a-f]{12}( \(modified\))?)?\n$'
+! stdout '\x1b'

@@ -1,0 +1,26 @@
+[
+  { "code": 200, "text": "OK", "class": "2xx", "description": "The request succeeded." },
+  { "code": 201, "text": "Created", "class": "2xx", "description": "The request succeeded and a new resource was created." },
+  { "code": 202, "text": "Accepted", "class": "2xx", "description": "The request was accepted for processing but is not yet complete." },
+  { "code": 204, "text": "No Content", "class": "2xx", "description": "The request succeeded and there is no body to return." },
+
+  { "code": 301, "text": "Moved Permanently", "class": "3xx", "description": "The resource has moved permanently to the URL in Location.", "headers": { "Location": "/status/200" } },
+  { "code": 302, "text": "Found", "class": "3xx", "description": "The resource is temporarily at the URL in Location.", "headers": { "Location": "/status/200" } },
+  { "code": 304, "text": "Not Modified", "class": "3xx", "description": "The cached copy is still fresh and no body is returned." },
+
+  { "code": 400, "text": "Bad Request", "class": "4xx", "description": "The server could not parse the request." },
+  { "code": 401, "text": "Unauthorized", "class": "4xx", "description": "Authentication is missing or has failed.", "headers": { "WWW-Authenticate": "Bearer" } },
+  { "code": 403, "text": "Forbidden", "class": "4xx", "description": "The server understood the request but refuses to fulfil it." },
+  { "code": 404, "text": "Not Found", "class": "4xx", "description": "There is no resource at this URL." },
+  { "code": 405, "text": "Method Not Allowed", "class": "4xx", "description": "The method is not allowed for this resource; see Allow.", "headers": { "Allow": "GET" } },
+  { "code": 409, "text": "Conflict", "class": "4xx", "description": "The request conflicts with the current state of the resource." },
+  { "code": 410, "text": "Gone", "class": "4xx", "description": "The resource was here once and is now permanently gone." },
+  { "code": 418, "text": "I'm a teapot", "class": "4xx", "description": "The server is a teapot and cannot brew coffee." },
+  { "code": 422, "text": "Unprocessable Entity", "class": "4xx", "description": "The request was well-formed but is semantically invalid." },
+  { "code": 429, "text": "Too Many Requests", "class": "4xx", "description": "The client has sent too many requests; see Retry-After.", "headers": { "Retry-After": "1" } },
+
+  { "code": 500, "text": "Internal Server Error", "class": "5xx", "description": "The server hit an unhandled error." },
+  { "code": 502, "text": "Bad Gateway", "class": "5xx", "description": "An upstream server returned an invalid response." },
+  { "code": 503, "text": "Service Unavailable", "class": "5xx", "description": "The server is temporarily unable to handle the request; see Retry-After.", "headers": { "Retry-After": "5" } },
+  { "code": 504, "text": "Gateway Timeout", "class": "5xx", "description": "An upstream server did not respond in time." }
+]

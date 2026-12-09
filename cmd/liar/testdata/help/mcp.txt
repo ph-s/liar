@@ -1,0 +1,130 @@
+liar mcp: serve the mock to an AI coding agent, over MCP on stdio.
+
+liar mcp serves a liar file over HTTP the way 'liar serve' does (on a free
+loopback port unless --port names one, rebuilding when a file changes) and
+speaks the Model Context Protocol on stdin and stdout. It exits when the
+client closes stdin, once every call read before then is answered. stdout
+carries only the protocol; the request log and every error go to stderr.
+
+Tools, each the twin of a command a shell can run:
+  routes   the route table, as 'liar routes' prints it, the warnings it prints
+           beside it, whether there are none (the exit 0 of 'liar check'), any
+           load error verbatim, and the base URL the mock is served on
+  log      the requests the mock answered after a cursor, the exchange 'liar
+           serve --verbose' prints, as JSON; the last 200 are kept
+  store    the data the mock has stored, as 'curl <base>/_liar/store' answers
+           it; with reset, put back to the initial store first, as 'curl -X
+           DELETE <base>/_liar/store' does
+  test     the mock's tests/ run, as 'liar test' prints it: each step that
+           failed and the count; with coverage, as 'liar test --coverage' prints
+           it, also each element of the OpenAPI spec still open, what shows it
+           and the file to write it in
+  docs     the agent skill, or one reference topic, as 'liar docs' prints it
+
+The instructions it sends at initialize are a few lines naming the file it
+serves and where, saying that it reloads on every save and must not be
+started again or stopped, and that the log tool shows what a client sent
+(with, when the file does not exist yet, what 'liar serve' prints about that)
+and then the text 'liar docs' prints.
+
+Takes every flag 'liar serve' does.
+
+Exit codes: 0 the client ended the session, 1 a failure on liar's side, an
+internal error under --strict included, 2 usage, 3 under --strict, a router
+that is missing or does not load, at startup or later, 5 under --strict, a
+route rejected a request.
+
+Usage:
+  liar mcp [file] [flags]
+
+Server flags:
+      --host address         listen on this address; 0.0.0.0 accepts connections
+                             from other machines (default 127.0.0.1)
+                             [$LIAR_HOST]
+      --port port            listen on this port; by default any free one, which
+                             the routes tool names [$LIAR_PORT]
+      --strict               end the server on a router's error, at startup or
+                             at a later request, which still gets the error as
+                             its 500, and exit 3; or on a request a route
+                             rejected, and exit 5; or on an internal error of
+                             liar's, and exit 1 [$LIAR_STRICT]
+  -q, --quiet                do not log requests [$LIAR_QUIET]
+  -v, --verbose              log each request's headers, bodies and std.trace
+                             output as one block; prints Authorization and every
+                             other header verbatim, so keep it to a loopback
+                             mock; cannot be combined with --quiet
+                             [$LIAR_VERBOSE]
+      --no-reload            do not watch the liar file and its imports; serve
+                             the snapshot loaded at startup [$LIAR_NO_RELOAD]
+      --cors-none            answer no CORS preflight and add no CORS headers;
+                             by default a browser app on a loopback origin, such
+                             as http://localhost:3000, can call the mock and a
+                             page from any other site cannot; cannot be combined
+                             with --cors-any [$LIAR_CORS_NONE]
+      --cors-any             answer CORS for a browser app on every origin, not
+                             only loopback, so any web page that can reach the
+                             mock can read its routes, though never /_liar/;
+                             cannot be combined with --cors-none
+                             [$LIAR_CORS_ANY]
+      --send-to host         let a route's send reach this host as well as
+                             loopback, on any port, or on one as host:port such
+                             as app:3000; comma-separated or repeated
+                             [$LIAR_SEND_TO]
+      --send-to-any          let a route's send reach every host, not only
+                             loopback; cannot be combined with --send-to
+                             [$LIAR_SEND_TO_ANY]
+
+TLS flags:
+      --tls                  serve https with a self-signed certificate
+                             generated at startup, for localhost, 127.0.0.1 and
+                             ::1; clients must skip verification (curl -k), or
+                             use --tls-ca for a certificate they can trust
+                             [$LIAR_TLS]
+      --tls-cert file        serve https with this PEM certificate file, e.g.
+                             one from mkcert; needs --tls-key [$LIAR_TLS_CERT]
+      --tls-key file         the PEM private key file for --tls-cert
+                             [$LIAR_TLS_KEY]
+      --tls-ca file          serve https with a certificate signed from this PEM
+                             certificate authority file for whatever host name a
+                             client asks for, e.g. mkcert's rootCA.pem, so a
+                             client trusting it verifies any name it reaches the
+                             mock by; needs --tls-ca-key [$LIAR_TLS_CA]
+      --tls-ca-key file      the PEM private key file for --tls-ca
+                             [$LIAR_TLS_CA_KEY]
+
+Evaluation flags:
+      --var name=value       bind std.extVar('name') to the string value, given
+                             as name=value; repeatable [$LIAR_VAR_<name>]
+      --var-file name=file   bind std.extVar('name') to the value of file, which
+                             is evaluated as Jsonnet (JSON is Jsonnet), not read
+                             as text; given as name=file, the path relative to
+                             where liar runs; repeatable [$LIAR_VAR_FILE_<name>]
+      --timeout d            stop a request's evaluation after this long and
+                             answer 504, and bound loading the router the same
+                             way, as a duration d such as 5s; 0 for no timeout
+                             (default 30s) [$LIAR_TIMEOUT]
+      --clock instant        what time.now() answers and jwt.verify checks exp
+                             and nbf against, frozen at an RFC 3339 instant;
+                             start freezes it when liar starts, and real follows
+                             the machine's clock, so a route that reads it no
+                             longer answers the same request with the same bytes
+                             (default 2025-04-01T12:34:56Z) [$LIAR_CLOCK]
+
+Flags:
+  -h, --help                 help for mcp
+
+Environment:
+  A flag with a variable in brackets after it can also be set by that variable.
+  The command line wins over a variable, and an empty variable is unset; a LIAR_
+  variable liar does not read is a warning.
+
+  A flag on the command line also sets aside the variables of the flags it
+  cannot be combined with: --quiet and --verbose; --tls, --tls-cert, --tls-key,
+  --tls-ca and --tls-ca-key; --cors-none and --cors-any; --send-to and
+  --send-to-any.
+
+  LIAR_VAR_<name> and LIAR_VAR_FILE_<name> bind std.extVar('<name>'), the name
+  as written, case kept; a variable starting LIAR_VAR_FILE_ is always a file.
+  --var and --var-file on the command line win name by name.
+
+  LIAR_FILE is the file when none is named, ahead of the default liar files.

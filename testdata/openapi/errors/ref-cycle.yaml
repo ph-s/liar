@@ -1,0 +1,11 @@
+openapi: 3.1.0
+info: { title: Loop, version: "1" }
+paths:
+  /a:
+    get:
+      responses:
+        "200": { $ref: "#/components/responses/First" }
+components:
+  responses:
+    First: { $ref: "#/components/responses/Second" }
+    Second: { $ref: "#/components/responses/First" }

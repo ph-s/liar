@@ -1,0 +1,18 @@
+stateless GET /books: the resource at /books and /books/{isbn} is not stateful: nothing on /books or /books/{isbn} writes a Book
+stateless QUERY /books: the resource at /books and /books/{isbn} is not stateful: nothing on /books or /books/{isbn} writes a Book
+stateless PURGE /books: the resource at /books and /books/{isbn} is not stateful: nothing on /books or /books/{isbn} writes a Book
+stateless GET /books/{isbn}: the resource at /books and /books/{isbn} is not stateful: nothing on /books or /books/{isbn} writes a Book
+stateless LOCK /books/{isbn}: the resource at /books and /books/{isbn} is not stateful: nothing on /books or /books/{isbn} writes a Book
+stateless GET /counts: it is on no resource's paths
+stateless POST /editions: it is on no resource's paths
+stateless GET /events: it is on no resource's paths
+stateless GET /feed: it is on no resource's paths
+stateless GET /health: it is on no resource's paths
+stateless GET /log: it is on no resource's paths
+stateless GET /parts: it is on no resource's paths
+stateless GET /seq: it is on no resource's paths
+to do on POST /editions: if a later request reads what this request changes, keep the change in the store here.
+unstreamed GET /counts 200 (text/plain): its items are not strings, and text/plain is written as text, so it answers a body as if there were no itemSchema
+unstreamed GET /parts 200 (multipart/mixed): each item of multipart/mixed is a part with headers of its own, which a stream does not write, so it answers a body as if there were no itemSchema
+liar's own 400, 404, 405 and 413 answer as Problem, with liar's message in title
+2 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

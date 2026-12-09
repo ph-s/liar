@@ -1,0 +1,47 @@
+# Dependabot keeps the Go modules, the actions' pinned commits and the release image's base
+# current, a week's updates in one pull request each. Each title starts "chore(deps):", a
+# Conventional Commit the pull request title check accepts and the release notes leave out.
+#
+# A release has to be a week old before Dependabot proposes it (zizmor's dependabot-cooldown):
+# a compromised release is usually pulled within days. Security updates ignore the cooldown.
+#
+# It cannot read versions.env, where every tool CI installs is pinned with its checksums. The
+# tools workflow proposes those bumps, with the same week's wait.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      go-modules:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # The Dockerfile's base image, pinned by digest.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      release-image:
+        patterns: ["*"]

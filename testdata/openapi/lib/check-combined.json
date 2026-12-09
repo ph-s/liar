@@ -1,0 +1,20 @@
+[
+  "data/Invoice.json[0].b1: type: 1 has type \"integer\", want \"string\"",
+  "data/Invoice.json[0].b2: type: 2 has type \"integer\", want \"string\"",
+  "data/Invoice.json[0].b3: type: 3 has type \"integer\", want \"string\"",
+  "data/Invoice.json[0].b4: type: 4 has type \"integer\", want \"string\"",
+  "data/Invoice.json[0].s1: type: x has type \"string\", want \"integer\"",
+  "data/Invoice.json[0].s2: type: x has type \"string\", want \"integer\"",
+  "data/Invoice.json[0].s3: type: x has type \"string\", want \"integer\"",
+  "data/Invoice.json[0].s4: type: x has type \"string\", want \"integer\"",
+  "data/Invoice.json[0].payer: anyOf: none of its 2 alternatives accepts it: alternative 0 (@.age: type: x has type \"string\", want \"integer\"; @.name: type: 5 has type \"integer\", want \"string\"), alternative 1 (@.employees: type: y has type \"string\", want \"integer\"; @.name: type: 5 has type \"integer\", want \"string\")",
+  "data/Invoice.json[1].b1: type: true has type \"boolean\", want \"string\"",
+  "data/Invoice.json[1].b2: type: true has type \"boolean\", want \"string\"",
+  "data/Invoice.json[1].b3: type: true has type \"boolean\", want \"string\"",
+  "data/Invoice.json[1].b4: type: true has type \"boolean\", want \"string\"",
+  "data/Invoice.json[1].s1: type: y has type \"string\", want \"integer\"",
+  "data/Invoice.json[1].s2: type: y has type \"string\", want \"integer\"",
+  "data/Invoice.json[1].s3: type: y has type \"string\", want \"integer\"",
+  "data/Invoice.json[1].s4: type: y has type \"string\", want \"integer\""
+]
+

@@ -1,0 +1,56 @@
+# The spec the book's page on the framework imports: a model reached only through its records, with no
+# write that names it, so its route file binds it for the records alone.
+openapi: 3.1.0
+info: { title: Shop, version: "1" }
+paths:
+  /products:
+    get:
+      tags: [catalogue]
+      parameters:
+        - { name: category, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: the catalogue
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Product" } }
+  /products/{productId}:
+    get:
+      tags: [catalogue]
+      responses:
+        "200":
+          description: one product
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Product" }
+        "404":
+          description: no such product
+  /orders:
+    post:
+      tags: [orders]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Order" }
+      responses:
+        "201":
+          description: placed
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Order" }
+components:
+  schemas:
+    Product:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: integer, examples: [1] }
+        name: { type: string, examples: [Desk lamp] }
+        category: { type: string, examples: [lighting] }
+    Order:
+      type: object
+      required: [productId, qty]
+      properties:
+        productId: { type: integer }
+        qty: { type: integer, minimum: 1 }

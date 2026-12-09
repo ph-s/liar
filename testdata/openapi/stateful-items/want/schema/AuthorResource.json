@@ -1,0 +1,35 @@
+{
+  "$id": "AuthorResource.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "attributes": {
+      "properties": {
+        "name": {
+          "examples": [
+            "Ursula"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "id": {
+      "readOnly": true,
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "authors"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "attributes"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "liar request object",
+  "description": "What liar passes to a route that is a function, as JSON. The hidden field req.store is not in it, because a hidden field is never written out. Its shape is $defs/store.",
+  "type": "object",
+  "required": [
+    "method", "host", "authority", "scheme", "target", "route", "path", "query", "queryAll",
+    "headers", "headersAll", "cookies", "body", "count"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "method": {
+      "description": "the method, `HEAD` included when a `GET` route answers it",
+      "type": "string",
+      "examples": ["POST"]
+    },
+    "host": {
+      "description": "the host name the client used, lowercased and without a port",
+      "type": "string",
+      "examples": ["billing.example.com"]
+    },
+    "authority": {
+      "description": "the `Host` header as the client sent it, lowercased, with its port and an IPv6 address's brackets",
+      "type": "string",
+      "examples": ["localhost:8080"]
+    },
+    "scheme": {
+      "description": "`https` when the client connected over TLS, otherwise `http`",
+      "enum": ["http", "https"],
+      "examples": ["http"]
+    },
+    "target": {
+      "description": "the path and query string as the client sent them, still escaped, ready for a `Location` header",
+      "type": "string",
+      "examples": ["/users/a%2Fb?page=2"]
+    },
+    "route": {
+      "description": "the pattern that matched, as the liar file spells it",
+      "type": "string",
+      "examples": ["/users/{id}"]
+    },
+    "path": {
+      "description": "the parameters the pattern captured, by name; each is a string",
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "examples": [{ "id": "a/b" }]
+    },
+    "query": {
+      "description": "the query string as strings; the first value wins",
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "examples": [{ "page": "2" }]
+    },
+    "queryAll": {
+      "description": "the same, with every value",
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } },
+      "examples": [{ "tag": ["a", "b"] }]
+    },
+    "headers": {
+      "description": "request headers as strings, keyed as `Content-Type`; the first value wins",
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "examples": [{ "Accept": "text/html" }]
+    },
+    "headersAll": {
+      "description": "the same, with every value",
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } },
+      "examples": [{ "Accept": ["text/html", "text/plain"] }]
+    },
+    "cookies": {
+      "description": "the cookies, by name; the first value wins. Every value is still in `req.headersAll.Cookie`",
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "examples": [{ "theme": "dark" }]
+    },
+    "body": {
+      "description": "the parsed value under a JSON `Content-Type`, the text under any other, and `null` when the request has no body",
+      "examples": [{ "qty": 2 }]
+    },
+    "count": {
+      "description": "this request's number among those that reached a route. A `404`, `405`, `400` or `413` takes no number",
+      "$ref": "#/$defs/count",
+      "examples": [{ "server": 7, "route": 3, "method": 2 }]
+    }
+  },
+  "$defs": {
+    "count": {
+      "type": "object",
+      "required": ["server", "route", "method"],
+      "additionalProperties": false,
+      "properties": {
+        "server": {
+          "description": "its number among the requests that reached any route",
+          "type": "integer",
+          "minimum": 1,
+          "examples": [7]
+        },
+        "route": {
+          "description": "its number among the requests that reached this pattern",
+          "type": "integer",
+          "minimum": 1,
+          "examples": [3]
+        },
+        "method": {
+          "description": "its number among the requests that reached this pattern with this method",
+          "type": "integer",
+          "minimum": 1,
+          "examples": [2]
+        }
+      }
+    },
+    "store": {
+      "description": "req.store, the data clients have written: each collection maps a record's key to the record.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "not": { "type": "null" } }
+      },
+      "examples": [{ "notes": { "1": { "id": 1, "text": "first" } } }]
+    }
+  }
+}

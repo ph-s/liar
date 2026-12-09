@@ -1,0 +1,7 @@
+GET /widgets as walked: 200
+GET /widgets Prefer: code=200: 200
+GET /widgets Prefer: code=418: 418
+GET /widgets/1 as walked: 200
+GET /widgets/1 Prefer: code=200: 200
+GET /widgets/1 Prefer: code=418: 418
+GET /widgets/abc bad path id: 404

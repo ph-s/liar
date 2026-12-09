@@ -1,0 +1,52 @@
+GET /devices as walked: 200
+GET /devices Prefer: code=200: 200
+GET /devices Prefer: code=418: 400
+GET /devices/1 as walked: 200
+GET /devices/1 Prefer: code=200: 200
+GET /devices/1 Prefer: code=404: 404
+GET /devices/1 Prefer: code=418: 400
+GET /devices/abc bad path deviceId: 404
+GET /pets as walked: 200
+GET /pets Prefer: code=200: 200
+GET /pets Prefer: code=418: 400
+GET /pets?status=not-in-the-enum bad query status: 400
+GET /pets/1 as walked: 200
+GET /pets/1 Prefer: code=200: 200
+GET /pets/1 Prefer: code=404: 404
+GET /pets/1 Prefer: code=418: 400
+GET /pets/abc bad path petId: 404
+GET /sessions as walked: 200
+GET /sessions Prefer: code=200: 200
+GET /sessions Prefer: code=418: 400
+GET /sessions/00000000-0000-4000-8000-000000000001 as walked: 200
+GET /sessions/00000000-0000-4000-8000-000000000001 Prefer: code=200: 200
+GET /sessions/00000000-0000-4000-8000-000000000001 Prefer: code=404: 404
+GET /sessions/00000000-0000-4000-8000-000000000001 Prefer: code=418: 400
+POST /devices as walked: 201
+POST /devices Prefer: code=201: 201
+POST /devices Prefer: code=418: 400
+POST /devices body []: 400
+PUT /devices/1 as walked: 200
+PUT /devices/1 Prefer: code=200: 200
+PUT /devices/1 Prefer: code=404: 404
+PUT /devices/1 Prefer: code=418: 400
+PUT /devices/abc bad path deviceId: 404
+PUT /devices/1 body []: 404
+POST /pets as walked: 201
+POST /pets Prefer: code=201: 201
+POST /pets Prefer: code=418: 400
+POST /pets body []: 400
+PATCH /pets/1 as walked: 200
+PATCH /pets/1 Prefer: code=200: 200
+PATCH /pets/1 Prefer: code=404: 404
+PATCH /pets/1 Prefer: code=418: 400
+PATCH /pets/abc bad path petId: 404
+PATCH /pets/1 body []: 404
+POST /sessions as walked: 201
+POST /sessions Prefer: code=201: 201
+POST /sessions Prefer: code=418: 400
+POST /sessions body []: 400
+DELETE /sessions/00000000-0000-4000-8000-000000000001 as walked: 204
+DELETE /sessions/00000000-0000-4000-8000-000000000001 Prefer: code=204: 204
+DELETE /sessions/00000000-0000-4000-8000-000000000001 Prefer: code=404: 404
+DELETE /sessions/00000000-0000-4000-8000-000000000001 Prefer: code=418: 400

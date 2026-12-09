@@ -1,0 +1,102 @@
+operation GET /authors
+  at #/paths/~1authors/get (line 52)
+  in routes/authors.jsonnet: a request to it
+response GET /authors 200 application/json
+  at #/paths/~1authors/get/responses/200/content/application~1json (line 60)
+  in routes/authors.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /authors query sort
+  at #/paths/~1authors/get/parameters/0 (line 55)
+  in routes/authors.jsonnet: a request whose query sort breaks its schema, refused
+parameter GET /authors query direction
+  at #/paths/~1authors/get/parameters/1 (line 56)
+  in routes/authors.jsonnet: a request whose query direction breaks its schema, refused
+operation GET /books
+  at #/paths/~1books/get (line 12)
+  in routes/books.jsonnet: a request to it
+response GET /books 200 application/json
+  at #/paths/~1books/get/responses/200/content/application~1json (line 22)
+  in routes/books.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /books query sort
+  at #/paths/~1books/get/parameters/0 (line 15)
+  in routes/books.jsonnet: enough records that sort changes the answer
+list GET /books sort sort
+  at #/paths/~1books/get (line 12)
+  in data/Book.json: records of Book in an order sort changes, and a request that sends it
+operation POST /books
+  at #/paths/~1books/post (line 29)
+  in routes/books.jsonnet: a request to it
+response POST /books 201 application/json
+  at #/paths/~1books/post/responses/201/content/application~1json (line 32)
+  in routes/books.jsonnet: a request it answers 201 without Prefer: code=
+request body POST /books application/json
+  at #/paths/~1books/post/requestBody/content/application~1json (line 31)
+  in routes/books.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /books/{id}
+  at #/paths/~1books~1{id}/get (line 35)
+  in routes/books.jsonnet: a request to it
+response GET /books/{id} 200 application/json
+  at #/paths/~1books~1{id}/get/responses/200/content/application~1json (line 36)
+  in routes/books.jsonnet: a request it answers 200 without Prefer: code=
+response GET /books/{id} 404
+  at #/paths/~1books~1{id}/get/responses/404 (line 36)
+  in routes/books.jsonnet: a request naming a record that is not there
+parameter GET /books/{id} path id
+  at #/paths/~1books~1{id}/parameters/0 (line 34)
+  in routes/books.jsonnet: a request to it
+operation GET /chapters
+  at #/paths/~1chapters/get (line 71)
+  in routes/chapters.jsonnet: a request to it
+response GET /chapters 200 application/json
+  at #/paths/~1chapters/get/responses/200/content/application~1json (line 79)
+  in routes/chapters.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /chapters query orderBy
+  at #/paths/~1chapters/get/parameters/0 (line 74)
+  in routes/chapters.jsonnet: a request whose query orderBy changes the answer
+parameter GET /chapters query order
+  at #/paths/~1chapters/get/parameters/1 (line 75)
+  in routes/chapters.jsonnet: a request whose query order breaks its schema, refused
+operation GET /shelves
+  at #/paths/~1shelves/get (line 62)
+  in routes/shelves.jsonnet: a request to it
+response GET /shelves 200 application/json
+  at #/paths/~1shelves/get/responses/200/content/application~1json (line 69)
+  in routes/shelves.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /shelves query sort
+  at #/paths/~1shelves/get/parameters/0 (line 65)
+  in routes/shelves.jsonnet: a request whose query sort breaks its schema, refused
+operation GET /tags
+  at #/paths/~1tags/get (line 38)
+  in routes/tags.jsonnet: a request to it
+response GET /tags 200 application/json
+  at #/paths/~1tags/get/responses/200/content/application~1json (line 46)
+  in routes/tags.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /tags query sort_by
+  at #/paths/~1tags/get/parameters/0 (line 41)
+  in routes/tags.jsonnet: enough records that sort_by changes the answer
+list GET /tags sort sort_by
+  at #/paths/~1tags/get (line 38)
+  in data/Tag.json: records of Tag in an order sort_by changes, and a request that sends it
+operation GET /views
+  at #/paths/~1views/get (line 81)
+  in routes/views.jsonnet: a request to it
+response GET /views 200 application/json
+  at #/paths/~1views/get/responses/200/content/application~1json (line 88)
+  in routes/views.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /views query direction
+  at #/paths/~1views/get/parameters/0 (line 84)
+  in routes/views.jsonnet: enough records that direction changes the answer
+list GET /views filter direction
+  at #/paths/~1views/get (line 81)
+  in data/View.json: records of View some of which direction leaves out, and a request that sends it
+variation Chapter order=null
+  at #/components/schemas/Chapter/properties/order (line 123)
+  in data/Chapter.json: a record of Chapter whose order is null
+variation Chapter order left out
+  at #/components/schemas/Chapter/properties/order (line 123)
+  in data/Chapter.json: a record of Chapter without order
+variation View direction=asc
+  at #/components/schemas/View/properties/direction (line 129)
+  in data/View.json: a record of View whose direction is asc
+variation View direction=desc
+  at #/components/schemas/View/properties/direction (line 129)
+  in data/View.json: a record of View whose direction is desc

@@ -1,0 +1,13 @@
+stateful Subscription at /subscriptions and /subscriptions/{id}, keyed by id (a create without one takes the next integer), from data/Subscription.json: GET /subscriptions lists; POST /subscriptions creates; GET /subscriptions/{id} reads
+stateless POST /jobs/{jobId}/run: it is on no resource's paths
+to do on POST /jobs/{jobId}/run: if a later request reads what this request changes, keep the change in the store here.
+callback audit of POST /jobs/{jobId}/run: NOTIFY {$request.header.X-Audit}/audit/{$method}, sent after its 202
+callback echo of POST /jobs/{jobId}/run: POST {$request.query.notify}/echo?of={$url}, sent after its 202
+callback progress of POST /jobs/{jobId}/run: POST {$request.query.notify}/jobs/{$request.path.jobId}, sent after its 202
+callback progress of POST /jobs/{jobId}/run: QUERY {$request.query.notify}/jobs/{$request.path.jobId}, sent after its 202
+skipped callback status of POST /jobs/{jobId}/run ({$request.query.notify}/status/{$statusCode}): it uses $statusCode, which liar does not read
+skipped callback stream POST of POST /jobs/{jobId}/run ({$request.query.notify}/stream): its request body (application/jsonl) is only an itemSchema, a stream, and a request liar sends has none
+callback created of POST /subscriptions: POST {$request.body#/callbackUrl}/created, sent after its 201
+callback stored of POST /subscriptions: PUT {$request.body#/callbackUrl}{$response.header.Location}?id={$response.body#/id}, sent after its 201
+webhook jobFinished: POST from lib/webhooks.libsonnet, sent by the route that should fire it with send: [webhooks.jobFinished(url)]
+3 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

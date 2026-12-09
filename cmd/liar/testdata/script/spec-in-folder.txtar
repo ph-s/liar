@@ -1,0 +1,21 @@
+# Listing the examples where an OpenAPI spec lies ends naming it, with the
+# liar import command for it; where none does, the list ends as it always has.
+
+cd spec
+exitcode 0 liar init
+stdout '^liar init <example> \[dir\] copies one into this folder, or into dir\.$'
+stdout '^openapi\.yaml here is an OpenAPI spec; liar import openapi\.yaml writes a mock of it into this folder\.$'
+! stdout 'notes\.json'
+
+cd ../plain
+exitcode 0 liar init
+! stdout 'OpenAPI'
+
+-- spec/openapi.yaml --
+openapi: 3.0.3
+info: { title: pets, version: "1" }
+paths: {}
+-- spec/notes.json --
+[{ "id": 1 }]
+-- plain/users.json --
+[{ "id": 1 }]

@@ -1,0 +1,94 @@
+GET /a as walked: 200
+GET /a Prefer: code=200: 200
+GET /a Prefer: code=418: 400
+GET /a?limit=abc bad query limit: 400
+GET /a?offset=abc bad query offset: 400
+GET /a/1 as walked: 200
+GET /a/1 Prefer: code=200: 200
+GET /a/1 Prefer: code=404: 404
+GET /a/1 Prefer: code=418: 400
+GET /a/abc bad path id: 404
+GET /b as walked: 200
+GET /b Prefer: code=200: 200
+GET /b Prefer: code=418: 400
+GET /b?page=abc bad query page: 400
+GET /b?per_page=abc bad query per_page: 400
+GET /b/1 as walked: 200
+GET /b/1 Prefer: code=200: 200
+GET /b/1 Prefer: code=404: 404
+GET /b/1 Prefer: code=418: 400
+GET /b/abc bad path id: 404
+GET /c as walked: 200
+GET /c Prefer: code=200: 200
+GET /c Prefer: code=418: 400
+GET /c?page=abc bad query page: 400
+GET /c?size=abc bad query size: 400
+GET /c/1 as walked: 200
+GET /c/1 Prefer: code=200: 200
+GET /c/1 Prefer: code=404: 404
+GET /c/1 Prefer: code=418: 400
+GET /c/abc bad path id: 404
+GET /d as walked: 200
+GET /d Prefer: code=200: 200
+GET /d Prefer: code=418: 400
+GET /d?limit=abc bad query limit: 400
+GET /d/1 as walked: 200
+GET /d/1 Prefer: code=200: 200
+GET /d/1 Prefer: code=404: 404
+GET /d/1 Prefer: code=418: 400
+GET /d/abc bad path id: 404
+GET /e as walked: 200
+GET /e Prefer: code=200: 200
+GET /e Prefer: code=418: 400
+GET /e?limit=abc bad query limit: 400
+GET /e/1 as walked: 200
+GET /e/1 Prefer: code=200: 200
+GET /e/1 Prefer: code=404: 404
+GET /e/1 Prefer: code=418: 400
+GET /e/abc bad path id: 404
+GET /f as walked: 200
+GET /f Prefer: code=200: 200
+GET /f Prefer: code=418: 400
+GET /f?pageSize=abc bad query pageSize: 400
+GET /f/1 as walked: 200
+GET /f/1 Prefer: code=200: 200
+GET /f/1 Prefer: code=404: 404
+GET /f/1 Prefer: code=418: 400
+GET /f/abc bad path id: 404
+GET /g as walked: 200
+GET /g Prefer: code=200: 200
+GET /g Prefer: code=418: 400
+GET /g?since=abc bad query since: 400
+GET /g/1 as walked: 200
+GET /g/1 Prefer: code=200: 200
+GET /g/1 Prefer: code=404: 404
+GET /g/1 Prefer: code=418: 400
+GET /g/abc bad path id: 404
+POST /a as walked: 201
+POST /a Prefer: code=201: 201
+POST /a Prefer: code=418: 400
+POST /a body []: 400
+POST /b as walked: 201
+POST /b Prefer: code=201: 201
+POST /b Prefer: code=418: 400
+POST /b body []: 400
+POST /c as walked: 201
+POST /c Prefer: code=201: 201
+POST /c Prefer: code=418: 400
+POST /c body []: 400
+POST /d as walked: 201
+POST /d Prefer: code=201: 201
+POST /d Prefer: code=418: 400
+POST /d body []: 400
+POST /e as walked: 201
+POST /e Prefer: code=201: 201
+POST /e Prefer: code=418: 400
+POST /e body []: 400
+POST /f as walked: 201
+POST /f Prefer: code=201: 201
+POST /f Prefer: code=418: 400
+POST /f body []: 400
+POST /g as walked: 201
+POST /g Prefer: code=201: 201
+POST /g Prefer: code=418: 400
+POST /g body []: 400

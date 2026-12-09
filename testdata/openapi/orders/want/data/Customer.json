@@ -1,0 +1,10 @@
+[
+  {
+    "country": "GB",
+    "created_at": "2023-02-14T09:30:00Z",
+    "email": "alice.archer@example.com",
+    "id": 1,
+    "name": "Alice Archer",
+    "tier": "gold"
+  }
+]

@@ -1,0 +1,31 @@
+name: vuln
+
+# govulncheck over the module and the standard library it is built with. ci.yml calls this
+# on every push and pull request. The schedule is for an advisory published while nothing
+# is pushed: without it, the first to see it is whoever opens the next pull request, on a
+# change that has nothing to do with it.
+#
+# A finding in the standard library is fixed by the `go` line in go.mod, which is the
+# toolchain CI installs and the floor a user's `go install` needs.
+on:
+  workflow_call:
+  schedule:
+    - cron: "37 4 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  govulncheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10 # a stated guess, as in ci.yml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - run: grep -E '^[A-Za-z_][A-Za-z0-9_]*=' versions.env >> "$GITHUB_ENV"
+      - run: go install "golang.org/x/vuln/cmd/govulncheck@v$GOVULNCHECK_VERSION"
+      - run: govulncheck ./...

@@ -1,0 +1,211 @@
+openapi: 3.1.0
+info:
+  title: "Injection\nPUT: { body: 'INJECTED' }, #"
+  summary: "x\nPUT: { body: 'INJECTED' }, #"
+  description: "x\nPUT: { body: 'INJECTED' }, #"
+  version: "1\nPUT: { body: 'INJECTED' }, #"
+servers:
+  - url: "http://localhost/{version}"
+    description: "x\nPUT: { body: 'INJECTED' }, #"
+    variables:
+      version:
+        default: "v1\nPUT: { body: 'INJECTED' }, #"
+        description: "x\nPUT: { body: 'INJECTED' }, #"
+tags:
+  - name: "pets\nPUT: { body: 'INJECTED' }, #"
+    description: "x\nPUT: { body: 'INJECTED' }, #"
+security:
+  - "key\nPUT: { body: 'INJECTED' }, #": []
+paths:
+  /pets:
+    summary: "x\nPUT: { body: 'INJECTED' }, #"
+    description: "x\nPUT: { body: 'INJECTED' }, #"
+    get:
+      tags: ["pets\nPUT: { body: 'INJECTED' }, #"]
+      operationId: "listPets\nPUT: { body: 'INJECTED' }, #"
+      summary: "x\nPUT: { body: 'INJECTED' }, #"
+      description: "x\nPUT: { body: 'INJECTED' }, #"
+      parameters:
+        - name: "q\nPUT: { body: 'INJECTED' }, #"
+          in: query
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+          schema:
+            type: string
+            example: "x\nPUT: { body: 'INJECTED' }, #"
+        - name: "X-Trace\nPUT: { body: 'INJECTED' }, #"
+          in: header
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+          schema:
+            type: string
+        - name: "session\nPUT: { body: 'INJECTED' }, #"
+          in: cookie
+          schema:
+            type: string
+      responses:
+        "200":
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+          headers:
+            "X-Count\nPUT: { body: 'INJECTED' }, #":
+              description: "x\nPUT: { body: 'INJECTED' }, #"
+              schema:
+                type: string
+                example: "x\nPUT: { body: 'INJECTED' }, #"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Pet\nPUT: { body: 'INJECTED' }, #"
+            text/plain:
+              schema:
+                type: string
+              example: "x\nPUT: { body: 'INJECTED' }, #"
+        "400":
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Problem\nPUT: { body: 'INJECTED' }, #"
+    post:
+      tags: ["pets\nPUT: { body: 'INJECTED' }, #"]
+      operationId: "createPet\nPUT: { body: 'INJECTED' }, #"
+      summary: "x\nPUT: { body: 'INJECTED' }, #"
+      requestBody:
+        description: "x\nPUT: { body: 'INJECTED' }, #"
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Pet\nPUT: { body: 'INJECTED' }, #"
+            example:
+              id: "x\nPUT: { body: 'INJECTED' }, #"
+              name: "x\nPUT: { body: 'INJECTED' }, #"
+      responses:
+        "201":
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pet\nPUT: { body: 'INJECTED' }, #"
+        "400":
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Problem\nPUT: { body: 'INJECTED' }, #"
+      callbacks:
+        "created\nPUT: { body: 'INJECTED' }, #":
+          "{$request.body#/name}":
+            post:
+              summary: "x\nPUT: { body: 'INJECTED' }, #"
+              requestBody:
+                description: "x\nPUT: { body: 'INJECTED' }, #"
+                content:
+                  application/json:
+                    schema:
+                      $ref: "#/components/schemas/Pet\nPUT: { body: 'INJECTED' }, #"
+              responses:
+                "200":
+                  description: "x\nPUT: { body: 'INJECTED' }, #"
+  /pets/{id}:
+    get:
+      tags: ["pets\nPUT: { body: 'INJECTED' }, #"]
+      operationId: "getPet\nPUT: { body: 'INJECTED' }, #"
+      summary: "x\nPUT: { body: 'INJECTED' }, #"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pet\nPUT: { body: 'INJECTED' }, #"
+              examples:
+                "one\nPUT: { body: 'INJECTED' }, #":
+                  summary: "x\nPUT: { body: 'INJECTED' }, #"
+                  description: "x\nPUT: { body: 'INJECTED' }, #"
+                  value:
+                    id: "x\nPUT: { body: 'INJECTED' }, #"
+                    name: "x\nPUT: { body: 'INJECTED' }, #"
+        "404":
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Problem\nPUT: { body: 'INJECTED' }, #"
+    delete:
+      tags: ["pets\nPUT: { body: 'INJECTED' }, #"]
+      operationId: "deletePet\nPUT: { body: 'INJECTED' }, #"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+        "404":
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Problem\nPUT: { body: 'INJECTED' }, #"
+webhooks:
+  "petAdopted\nPUT: { body: 'INJECTED' }, #":
+    post:
+      operationId: "petAdopted\nPUT: { body: 'INJECTED' }, #"
+      summary: "x\nPUT: { body: 'INJECTED' }, #"
+      description: "x\nPUT: { body: 'INJECTED' }, #"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Pet\nPUT: { body: 'INJECTED' }, #"
+      responses:
+        "200":
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+components:
+  securitySchemes:
+    "key\nPUT: { body: 'INJECTED' }, #":
+      type: apiKey
+      in: header
+      name: "X-Key\nPUT: { body: 'INJECTED' }, #"
+      description: "x\nPUT: { body: 'INJECTED' }, #"
+  schemas:
+    "Pet\nPUT: { body: 'INJECTED' }, #":
+      type: object
+      title: "x\nPUT: { body: 'INJECTED' }, #"
+      description: "x\nPUT: { body: 'INJECTED' }, #"
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+        name:
+          type: string
+          title: "x\nPUT: { body: 'INJECTED' }, #"
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+          example: "x\nPUT: { body: 'INJECTED' }, #"
+          default: "x\nPUT: { body: 'INJECTED' }, #"
+        "tag\nPUT: { body: 'INJECTED' }, #":
+          type: string
+          enum: ["x\nPUT: { body: 'INJECTED' }, #"]
+        "secret\nPUT: { body: 'INJECTED' }, #":
+          type: string
+          writeOnly: true
+          description: "x\nPUT: { body: 'INJECTED' }, #"
+    "Problem\nPUT: { body: 'INJECTED' }, #":
+      type: object
+      description: "x\nPUT: { body: 'INJECTED' }, #"
+      properties:
+        "code\nPUT: { body: 'INJECTED' }, #":
+          type: string
+        "message\nPUT: { body: 'INJECTED' }, #":
+          type: string

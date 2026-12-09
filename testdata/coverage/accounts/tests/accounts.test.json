@@ -1,0 +1,47 @@
+{
+  "cast": "Ada holds account1 in euros. The bank holds acc-bank, which it never closes. Bo opens a dollar account.",
+  "tests": [
+    { "name": "every account is listed", "steps": [{ "method": "GET", "path": "/accounts", "status": 200 }] },
+    {
+      "name": "Bo opens an account, then reads it back",
+      "steps": [
+        { "method": "POST", "path": "/accounts", "headers": { "Authorization": "Bearer bo" }, "body": { "id": "acc-bo", "owner": "Bo", "currency": "USD" }, "status": 201 },
+        { "method": "GET", "path": "/accounts/acc-bo", "status": 200 }
+      ]
+    },
+    { "name": "an account opened with no credentials is refused", "steps": [{ "method": "POST", "path": "/accounts", "body": { "id": "acc-x", "owner": "X", "currency": "EUR" }, "status": 401 }] },
+    { "name": "a body that is no account is refused", "steps": [{ "method": "POST", "path": "/accounts", "headers": { "Authorization": "Bearer bo" }, "body": "not an account", "status": 400 }] },
+    { "name": "Ada's id is taken", "steps": [{ "method": "POST", "path": "/accounts", "headers": { "Authorization": "Bearer ada" }, "body": { "id": "account1", "owner": "Ada", "currency": "EUR" }, "status": 409 }] },
+    {
+      "name": "a currency the bank does not hold is refused",
+      "assumed": "the bank holds EUR and USD; the spec does not list its currencies",
+      "steps": [{ "method": "POST", "path": "/accounts", "headers": { "Authorization": "Bearer bo" }, "body": { "id": "acc-yen", "owner": "Bo", "currency": "JPY" }, "status": 422 }]
+    },
+    { "name": "an account that is not there", "steps": [{ "method": "GET", "path": "/accounts/nope", "status": 404 }] },
+    {
+      "name": "Ada changes her owner name",
+      "steps": [{ "method": "PATCH", "path": "/accounts/account1", "headers": { "Content-Type": "application/merge-patch+json" }, "body": { "id": "account1", "owner": "Ada L.", "currency": "EUR" }, "status": 200 }]
+    },
+    {
+      "name": "a change to an account that is not there",
+      "steps": [{ "method": "PATCH", "path": "/accounts/nope", "headers": { "Content-Type": "application/merge-patch+json" }, "body": { "id": "nope", "owner": "X", "currency": "EUR" }, "status": 404 }]
+    },
+    {
+      "name": "a change whose If-Match names another account",
+      "assumed": "an account's entity tag is its id in quotes; the spec names no ETag",
+      "steps": [{ "method": "PATCH", "path": "/accounts/account1", "headers": { "Content-Type": "application/merge-patch+json", "If-Match": "\"acc-bank\"" }, "body": { "id": "account1", "owner": "Ada", "currency": "EUR" }, "status": 412 }]
+    },
+    {
+      "name": "Ada closes her account, and a second close finds nothing",
+      "steps": [
+        { "method": "DELETE", "path": "/accounts/account1", "status": 204 },
+        { "method": "DELETE", "path": "/accounts/account1", "status": 404 }
+      ]
+    },
+    {
+      "name": "the bank's account cannot be closed",
+      "assumed": "an account the bank itself owns is the one a close conflicts with",
+      "steps": [{ "method": "DELETE", "path": "/accounts/acc-bank", "status": 409 }]
+    }
+  ]
+}

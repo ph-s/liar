@@ -1,0 +1,4 @@
+[
+  { "key": "k_live_alice", "principal": "alice", "plan": "pro" },
+  { "key": "k_live_bob", "principal": "bob", "plan": "free" }
+]

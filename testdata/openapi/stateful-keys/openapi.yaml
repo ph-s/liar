@@ -1,0 +1,186 @@
+# One resource per way an item path's parameter names the record's key. Written for these
+# tests.
+openapi: 3.1.0
+info:
+  title: Keys
+  version: "1"
+paths:
+  /gadgets:
+    get:
+      operationId: listGadgets
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Gadget" } } } } } }
+    post:
+      operationId: addGadget
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Gadget" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Gadget" } } } } }
+  /gadgets/{id}:
+    get:
+      operationId: getGadget
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: "{id} is the field of the same name", content: { application/json: { schema: { $ref: "#/components/schemas/Gadget" } } } } }
+    delete:
+      operationId: deleteGadget
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses: { "204": { description: gone } }
+  /toys:
+    get:
+      operationId: listToys
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Toy" } } } } } }
+    post:
+      operationId: addToy
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Toy" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Toy" } } } } }
+  /toys/{toyId}:
+    get:
+      operationId: getToy
+      parameters: [{ name: toyId, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: "{toyId} is the model's name and the field", content: { application/json: { schema: { $ref: "#/components/schemas/Toy" } } } } }
+    delete:
+      operationId: deleteToy
+      parameters: [{ name: toyId, in: path, required: true, schema: { type: integer } }]
+      responses: { "204": { description: gone } }
+  /crates:
+    get:
+      operationId: listCrates
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Crate" } } } } } }
+    post:
+      operationId: addCrate
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Crate" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Crate" } } } } }
+  /crates/{crate_id}:
+    get:
+      operationId: getCrate
+      parameters: [{ name: crate_id, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: "{crate_id}, snake case", content: { application/json: { schema: { $ref: "#/components/schemas/Crate" } } } } }
+    delete:
+      operationId: deleteCrate
+      parameters: [{ name: crate_id, in: path, required: true, schema: { type: integer } }]
+      responses: { "204": { description: gone } }
+  /boxes:
+    get:
+      operationId: listBoxes
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Box" } } } } } }
+    post:
+      operationId: addBox
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Box" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Box" } } } } }
+  /boxes/{BoxID}:
+    get:
+      operationId: getBox
+      parameters: [{ name: BoxID, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: "{BoxID}, any case", content: { application/json: { schema: { $ref: "#/components/schemas/Box" } } } } }
+    delete:
+      operationId: deleteBox
+      parameters: [{ name: BoxID, in: path, required: true, schema: { type: integer } }]
+      responses: { "204": { description: gone } }
+  /members:
+    get:
+      operationId: listMembers
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Member" } } } } } }
+    post:
+      operationId: addMember
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Member" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Member" } } } } }
+  /members/{username}:
+    get:
+      operationId: getMember
+      parameters: [{ name: username, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: "a unique field that is not id", content: { application/json: { schema: { $ref: "#/components/schemas/Member" } } } } }
+    put:
+      operationId: replaceMember
+      parameters: [{ name: username, in: path, required: true, schema: { type: string } }]
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Member" } } } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Member" } } } } }
+    delete:
+      operationId: deleteMember
+      parameters: [{ name: username, in: path, required: true, schema: { type: string } }]
+      responses: { "204": { description: gone } }
+  /pages:
+    get:
+      operationId: listPages
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Page" } } } } } }
+    post:
+      operationId: addPage
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Page" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Page" } } } } }
+  /pages/{slug}:
+    get:
+      operationId: getPage
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: a slug, content: { application/json: { schema: { $ref: "#/components/schemas/Page" } } } } }
+    delete:
+      operationId: deletePage
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      responses: { "204": { description: gone } }
+  /devices:
+    get:
+      operationId: listDevices
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Device" } } } } } }
+    post:
+      operationId: addDevice
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Device" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Device" } } } } }
+  /devices/{deviceId}:
+    get:
+      operationId: getDevice
+      parameters: [{ name: deviceId, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses: { "200": { description: a uuid key, content: { application/json: { schema: { $ref: "#/components/schemas/Device" } } } } }
+    delete:
+      operationId: deleteDevice
+      parameters: [{ name: deviceId, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses: { "204": { description: gone } }
+  /animals:
+    get:
+      operationId: listAnimals
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Creature" } } } } } }
+    post:
+      operationId: addAnimal
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Creature" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Creature" } } } } }
+  /animals/{animalId}:
+    get:
+      operationId: getAnimal
+      parameters: [{ name: animalId, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: "{animalId} names the collection, not the model", content: { application/json: { schema: { $ref: "#/components/schemas/Creature" } } } } }
+    delete:
+      operationId: deleteAnimal
+      parameters: [{ name: animalId, in: path, required: true, schema: { type: integer } }]
+      responses: { "204": { description: gone } }
+  /plants:
+    get:
+      operationId: listPlants
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Plant" } } } } } }
+    post:
+      operationId: addPlant
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Plant" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Plant" } } } } }
+  /plants/{ref}:
+    get:
+      operationId: getPlant
+      parameters: [{ name: ref, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: "{ref} names no field: a miss", content: { application/json: { schema: { $ref: "#/components/schemas/Plant" } } } } }
+components:
+  schemas:
+    Gadget: { type: object, properties: { id: { type: integer, readOnly: true }, name: { type: string } } }
+    Toy: { type: object, properties: { id: { type: integer, readOnly: true }, name: { type: string } } }
+    Crate: { type: object, properties: { id: { type: integer, readOnly: true }, size: { type: integer } } }
+    Box: { type: object, properties: { id: { type: integer, readOnly: true }, size: { type: integer } } }
+    Member:
+      type: object
+      required: [username]
+      properties:
+        username: { type: string, pattern: "^[a-z]{3,12}$", example: alice }
+        name: { type: string }
+    Page:
+      type: object
+      required: [slug, title]
+      properties:
+        slug: { type: string, example: about-us }
+        title: { type: string }
+    Device:
+      type: object
+      properties:
+        id: { type: string, format: uuid, readOnly: true }
+        label: { type: string }
+    Creature: { type: object, properties: { id: { type: integer, readOnly: true }, species: { type: string } } }
+    Plant: { type: object, properties: { id: { type: integer }, name: { type: string } } }

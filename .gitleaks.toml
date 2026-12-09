@@ -1,0 +1,24 @@
+title = "liar"
+
+[extend]
+useDefault = true
+
+# Every entry below is a demo credential: a JSON Web Token signed over a secret printed
+# beside it ('secret', or the example's own) or published by an RFC. None opens anything.
+# Each names a path, and not a rule alone, so a real token elsewhere still fails the scan.
+
+[[allowlists]]
+description = "a script test of the frozen clock: tokens signed with 'secret' at two instants"
+paths = ['''^cmd/liar/testdata/script/clock\.txtar$''']
+
+[[allowlists]]
+description = "examples/auth-jwt: the tokens its tests send, signed with the example's own secret"
+paths = ['''^examples/auth-jwt/data/tokens\.json$''', '''^systest/auth-jwt\.hurl$''']
+
+[[allowlists]]
+description = "the verifier's test: RFC 7515 appendix A.1's example token, public"
+paths = ['''^internal/jwt/jwt_test\.go$''']
+
+[[allowlists]]
+description = "the std.native jwt cases: wanted outputs of signing with 'secret'"
+paths = ['''^testdata/natives/jwt\.json$''']

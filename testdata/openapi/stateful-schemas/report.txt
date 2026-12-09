@@ -1,0 +1,6 @@
+stateful Animal at /pets and /pets/{petId}, keyed by id (a create without one takes the next integer), from data/Animal.json: GET /pets lists; POST /pets creates; GET /pets/{petId} reads; PATCH /pets/{petId} merges
+stateful Device at /devices and /devices/{deviceId}, keyed by id, from data/Device.json: GET /devices lists; GET /devices/{deviceId} reads; PUT /devices/{deviceId} replaces
+stateful Session at /sessions and /sessions/{sessionId}, keyed by id (a create without one takes a uuid seeded by its body), from data/Session.json: GET /sessions lists; POST /sessions creates; GET /sessions/{sessionId} reads; DELETE /sessions/{sessionId} removes
+stateless POST /devices: its request body is not a Device, nor the fields of one
+to do on POST /devices: if a later request reads what this request changes, keep the change in the store here.
+4 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

@@ -1,0 +1,34 @@
+# mdBook, a single pinned binary, where mkdocs or Hugo would add a Python or Node
+# toolchain to the docs check.
+[book]
+title = "liar"
+language = "en"
+# The pages sit in docs/ itself, not docs/src/: moving them would change every
+# relative link's depth and fix nothing. A link out of the docs names its target
+# by URL, since Pages publishes only the docs and the landing page (systest/docs-built.sh
+# fails on any other).
+src = "."
+
+[build]
+# Outside the docs root so mdBook never copies its own output back into a
+# source directory the justfile's systest walks,
+# and so the source tree stays exactly what GitHub renders. /dist/
+# is already gitignored.
+build-dir = "../dist/docs"
+
+[output.html]
+git-repository-url = "https://github.com/ph-s/liar"
+additional-css = ["theme/liar.css"]
+additional-js = ["theme/liar.js"]
+# Auto follows the reader's system between these two; theme/liar.js drops the other three from the picker.
+default-theme = "light"
+preferred-dark-theme = "coal"
+# site-url is not set here: the justfile's site recipe sets it, /docs/ by default and what
+# pages.yml passes from the base path Pages reports, and a second value here would only have
+# to be kept equal to it.
+
+[output.html.redirect]
+# mdBook builds the introduction, docs/README.md, as index.html, but writes a link to README.md
+# as README.html, which would be a 404. This page sends it, with its #anchor, to index.html, so
+# a chapter can link README.md#install (systest/docs-built.sh follows the redirect to check the anchor).
+"/README.html" = "index.html"

@@ -1,0 +1,60 @@
+# One link: creating an order answers 201, and the link names the operation that reads the order
+# back. A test shows it by creating an order and then reading one. Written for these tests.
+openapi: 3.1.0
+info:
+  title: Orders with a link
+  version: "1"
+paths:
+  /orders:
+    post:
+      operationId: createOrder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewOrder" }
+      responses:
+        "201":
+          description: created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Order" }
+          links:
+            ReadOrder:
+              operationId: getOrder
+              parameters:
+                orderId: $response.body#/id
+        "400": { description: refused }
+    get:
+      operationId: listOrders
+      responses:
+        "200":
+          description: every order
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Order" } }
+  /orders/{orderId}:
+    parameters:
+      - { name: orderId, in: path, required: true, schema: { type: integer, minimum: 1 } }
+    get:
+      operationId: getOrder
+      responses:
+        "200":
+          description: one order
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Order" }
+        "404": { description: none }
+components:
+  schemas:
+    Order:
+      type: object
+      required: [id, item]
+      properties:
+        id: { type: integer, minimum: 1, readOnly: true }
+        item: { type: string, example: lamp }
+    NewOrder:
+      type: object
+      required: [item]
+      properties:
+        item: { type: string }

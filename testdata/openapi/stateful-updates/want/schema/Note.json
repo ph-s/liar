@@ -1,0 +1,22 @@
+{
+  "$id": "Note.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "readOnly": true,
+      "type": "integer"
+    },
+    "pinned": {
+      "example": false,
+      "type": "boolean"
+    },
+    "text": {
+      "example": "hello",
+      "type": "string"
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "type": "object"
+}

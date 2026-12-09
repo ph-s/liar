@@ -1,0 +1,10 @@
+stateful Dog at /dog and /dog/{dogId}, keyed by id (a create without one takes the next integer), from data/Dog.json: GET /dog lists; POST /dog creates; GET /dog/{dogId} reads; DELETE /dog/{dogId} removes
+stateful Owner at /owners and /owners/{ownerId}, keyed by id (a create without one takes the next integer), from data/Owner.json: GET /owners lists; POST /owners creates; GET /owners/{ownerId} reads
+stateful Pet at /owners/{ownerId}/pets and /owners/{ownerId}/pets/{petId}, keyed by id (a create without one takes the next integer), from data/Pet.json: GET /owners/{ownerId}/pets lists; POST /owners/{ownerId}/pets creates; GET /owners/{ownerId}/pets/{petId} reads; PUT /owners/{ownerId}/pets/{petId} replaces; DELETE /owners/{ownerId}/pets/{petId} removes
+stateful Settings at /settings, one record, from data/Settings.json: GET /settings reads; PUT /settings replaces; PATCH /settings merges
+stateless GET /me: /me is not a stateful singleton: Owner is a keyed resource, and /me names none of its records
+stateless PATCH /me: /me is not a stateful singleton: Owner is a keyed resource, and /me names none of its records
+stateless POST /owners/{ownerId}/pets/{petId}/vaccinate: an action on one Pet, whose effect the spec does not say
+to do on PATCH /me: if a later request reads what this request changes, keep the change in the store here.
+to do on POST /owners/{ownerId}/pets/{petId}/vaccinate: if a later request reads what this request changes, keep the change in the store here.
+6 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

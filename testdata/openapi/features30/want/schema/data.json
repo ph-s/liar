@@ -1,0 +1,8 @@
+{
+  "$id": "data.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "examples": [
+    "a model whose name a generated file also binds"
+  ],
+  "type": "string"
+}

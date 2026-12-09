@@ -1,0 +1,48 @@
+{
+  "$id": "OrderSummary.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "by_status": {
+      "properties": {
+        "cancelled": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "paid": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pending": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "shipped": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pending",
+        "paid",
+        "shipped",
+        "cancelled"
+      ],
+      "type": "object"
+    },
+    "order_count": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "revenue_cents": {
+      "description": "The sum of `total_cents` over the orders that are not `cancelled`.",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "order_count",
+    "by_status",
+    "revenue_cents"
+  ],
+  "type": "object"
+}

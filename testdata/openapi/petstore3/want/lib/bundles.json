@@ -1,0 +1,11 @@
+{
+  "Pet": [
+    "Pet.json",
+    "Category.json",
+    "Tag.json"
+  ],
+  "createUsersWithListInputBody": [
+    "createUsersWithListInputBody.json",
+    "User.json"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$id": "ChargeCreate.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "amount": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "amount",
+    "currency"
+  ],
+  "type": "object"
+}

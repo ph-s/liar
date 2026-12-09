@@ -1,0 +1,17 @@
+{
+  "$id": "ChangeBasket.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "open",
+        "paid"
+      ],
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

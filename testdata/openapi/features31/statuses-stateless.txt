@@ -1,0 +1,19 @@
+GET /vehicles as walked: 200
+GET /vehicles Prefer: code=200: 200
+GET /vehicles Prefer: code=503: 503
+GET /vehicles Prefer: code=418: 400
+GET /vehicles?kind=not-in-the-enum bad query kind: 400
+GET /vehicles?limit=abc bad query limit: 400
+GET /vehicles/1HGCM82633A004352 as walked: 200
+GET /vehicles/1HGCM82633A004352 Prefer: code=200: 200
+GET /vehicles/1HGCM82633A004352 Prefer: code=418: 400
+POST /vehicles as walked: 201
+POST /vehicles Prefer: code=201: 201
+POST /vehicles Prefer: code=400: 400
+POST /vehicles Prefer: code=418: 400
+POST /vehicles body []: 400
+PUT /vehicles/1/trips as walked: 204
+PUT /vehicles/1/trips Prefer: code=204: 204
+PUT /vehicles/1/trips Prefer: code=422: 422
+PUT /vehicles/1/trips Prefer: code=418: 400
+PUT /vehicles/1/trips body []: 422

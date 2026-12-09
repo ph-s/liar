@@ -1,0 +1,1467 @@
+# One schema for each name a generated file binds for itself, the ones a stateful route binds
+# among them, each with a paged list and a PATCH that takes a JSON Patch or a merge patch; and
+# an Owner that requires every one of them, so Owner's model file imports all of them next to
+# its own parameters, and a route and the check use them. status is also the errors' shared
+# shape, which lib/errors.jsonnet uses inside at(status). A schema is named as the spec names
+# it, and the generated mock must still load, answer and check clean.
+openapi: 3.1.0
+info: { title: Collisions, version: "1" }
+paths:
+  /owners:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Owner" } }
+  /owners/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Owner" }
+        "404":
+          description: none, in the shared error shape, a schema named status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/status" }
+  /std:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/std" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/std" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/std" }
+  /std/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/std" }
+        "404":
+          description: none
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/status" }
+  /respond:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/respond" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/respond" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/respond" }
+  /respond/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/respond" }
+  /data:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/data" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/data" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/data" }
+  /data/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/data" }
+  /errors:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/errors" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/errors" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/errors" }
+  /errors/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/errors" }
+  /schemas:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/schemas" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/schemas" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/schemas" }
+  /schemas/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/schemas" }
+  /between:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/between" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/between" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/between" }
+  /between/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/between" }
+  /derive:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/derive" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/derive" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/derive" }
+  /derive/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/derive" }
+  /pick:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/pick" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/pick" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/pick" }
+  /pick/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/pick" }
+  /records:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/records" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/records" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/records" }
+  /records/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/records" }
+  /found:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/found" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/found" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/found" }
+  /found/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/found" }
+  /req:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/req" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/req" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/req" }
+  /req/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/req" }
+  /r:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/r" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/r" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/r" }
+  /r/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/r" }
+  /seed:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/seed" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/seed" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/seed" }
+  /seed/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/seed" }
+  /fields:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/fields" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/fields" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/fields" }
+  /fields/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/fields" }
+  /models:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/models" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/models" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/models" }
+  /models/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/models" }
+  /validate:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/validate" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/validate" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/validate" }
+  /validate/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/validate" }
+  /served:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/served" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/served" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/served" }
+  /served/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/served" }
+  /keySet:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/keySet" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/keySet" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/keySet" }
+  /keySet/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/keySet" }
+  /undeclared:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/undeclared" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/undeclared" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/undeclared" }
+  /undeclared/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/undeclared" }
+  /duplicates:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/duplicates" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/duplicates" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/duplicates" }
+  /duplicates/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/duplicates" }
+  /problems:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/problems" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/problems" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/problems" }
+  /problems/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/problems" }
+  /indexes:
+    get:
+      responses:
+        "200":
+          description: the list
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/indexes" } }
+              example: [{ id: 1, label: first }]
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/indexes" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/indexes" }
+  /indexes/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/indexes" }
+  /store:
+    get:
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        "200":
+          description: a page of the list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/store" } }
+                  total: { type: integer }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/store" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/store" }
+  /store/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/store" }
+        "404":
+          description: none
+    patch:
+      requestBody:
+        content:
+          application/json-patch+json:
+            schema: { type: array, items: { type: object } }
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/store" }
+      responses:
+        "200":
+          description: patched
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/store" }
+  /time:
+    get:
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        "200":
+          description: a page of the list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/time" } }
+                  total: { type: integer }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/time" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/time" }
+  /time/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/time" }
+        "404":
+          description: none
+    patch:
+      requestBody:
+        content:
+          application/json-patch+json:
+            schema: { type: array, items: { type: object } }
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/time" }
+      responses:
+        "200":
+          description: patched
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/time" }
+  /jsonpatch:
+    get:
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        "200":
+          description: a page of the list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/jsonpatch" } }
+                  total: { type: integer }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/jsonpatch" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/jsonpatch" }
+  /jsonpatch/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/jsonpatch" }
+        "404":
+          description: none
+    patch:
+      requestBody:
+        content:
+          application/json-patch+json:
+            schema: { type: array, items: { type: object } }
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/jsonpatch" }
+      responses:
+        "200":
+          description: patched
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/jsonpatch" }
+  /stored:
+    get:
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        "200":
+          description: a page of the list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/stored" } }
+                  total: { type: integer }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/stored" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/stored" }
+  /stored/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/stored" }
+        "404":
+          description: none
+    patch:
+      requestBody:
+        content:
+          application/json-patch+json:
+            schema: { type: array, items: { type: object } }
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/stored" }
+      responses:
+        "200":
+          description: patched
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/stored" }
+  /rec:
+    get:
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        "200":
+          description: a page of the list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/rec" } }
+                  total: { type: integer }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/rec" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/rec" }
+  /rec/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/rec" }
+        "404":
+          description: none
+    patch:
+      requestBody:
+        content:
+          application/json-patch+json:
+            schema: { type: array, items: { type: object } }
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/rec" }
+      responses:
+        "200":
+          description: patched
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/rec" }
+  /patched:
+    get:
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        "200":
+          description: a page of the list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/patched" } }
+                  total: { type: integer }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/patched" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/patched" }
+  /patched/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/patched" }
+        "404":
+          description: none
+    patch:
+      requestBody:
+        content:
+          application/json-patch+json:
+            schema: { type: array, items: { type: object } }
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/patched" }
+      responses:
+        "200":
+          description: patched
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/patched" }
+  /page:
+    get:
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        "200":
+          description: a page of the list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/page" } }
+                  total: { type: integer }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/page" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/page" }
+  /page/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/page" }
+        "404":
+          description: none
+    patch:
+      requestBody:
+        content:
+          application/json-patch+json:
+            schema: { type: array, items: { type: object } }
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/page" }
+      responses:
+        "200":
+          description: patched
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/page" }
+  /http:
+    get:
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        "200":
+          description: a page of the list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/http" } }
+                  total: { type: integer }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/http" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/http" }
+  /http/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/http" }
+        "404":
+          description: none
+    patch:
+      requestBody:
+        content:
+          application/json-patch+json:
+            schema: { type: array, items: { type: object } }
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/http" }
+      responses:
+        "200":
+          description: patched
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/http" }
+  /url:
+    get:
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        "200":
+          description: a page of the list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/url" } }
+                  total: { type: integer }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/url" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/url" }
+  /url/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/url" }
+        "404":
+          description: none
+    patch:
+      requestBody:
+        content:
+          application/json-patch+json:
+            schema: { type: array, items: { type: object } }
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/url" }
+      responses:
+        "200":
+          description: patched
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/url" }
+  /response:
+    get:
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        "200":
+          description: a page of the list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/response" } }
+                  total: { type: integer }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/response" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/response" }
+  /response/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/response" }
+        "404":
+          description: none
+    patch:
+      requestBody:
+        content:
+          application/json-patch+json:
+            schema: { type: array, items: { type: object } }
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/response" }
+      responses:
+        "200":
+          description: patched
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/response" }
+  /responses:
+    get:
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        "200":
+          description: a page of the list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/responses" } }
+                  total: { type: integer }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/responses" }
+      responses:
+        "201":
+          description: made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/responses" }
+  /responses/{id}:
+    get:
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/responses" }
+        "404":
+          description: none
+    patch:
+      requestBody:
+        content:
+          application/json-patch+json:
+            schema: { type: array, items: { type: object } }
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/responses" }
+      responses:
+        "200":
+          description: patched
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/responses" }
+components:
+  schemas:
+    Owner:
+      type: object
+      required: [id, std, respond, data, errors, schemas, between, derive, pick, records, found, req, r, seed, fields, models, validate, served, keySet, undeclared, duplicates, problems, indexes, status, store, time, jsonpatch, stored, rec, patched, page, http, url, response, responses]
+      properties:
+        id: { type: integer, examples: [1] }
+        std: { $ref: "#/components/schemas/std" }
+        respond: { $ref: "#/components/schemas/respond" }
+        data: { $ref: "#/components/schemas/data" }
+        errors: { $ref: "#/components/schemas/errors" }
+        schemas: { $ref: "#/components/schemas/schemas" }
+        between: { $ref: "#/components/schemas/between" }
+        derive: { $ref: "#/components/schemas/derive" }
+        pick: { $ref: "#/components/schemas/pick" }
+        records: { $ref: "#/components/schemas/records" }
+        found: { $ref: "#/components/schemas/found" }
+        req: { $ref: "#/components/schemas/req" }
+        r: { $ref: "#/components/schemas/r" }
+        seed: { $ref: "#/components/schemas/seed" }
+        fields: { $ref: "#/components/schemas/fields" }
+        models: { $ref: "#/components/schemas/models" }
+        validate: { $ref: "#/components/schemas/validate" }
+        served: { $ref: "#/components/schemas/served" }
+        keySet: { $ref: "#/components/schemas/keySet" }
+        undeclared: { $ref: "#/components/schemas/undeclared" }
+        duplicates: { $ref: "#/components/schemas/duplicates" }
+        problems: { $ref: "#/components/schemas/problems" }
+        indexes: { $ref: "#/components/schemas/indexes" }
+        status: { $ref: "#/components/schemas/status" }
+        store: { $ref: "#/components/schemas/store" }
+        time: { $ref: "#/components/schemas/time" }
+        jsonpatch: { $ref: "#/components/schemas/jsonpatch" }
+        stored: { $ref: "#/components/schemas/stored" }
+        rec: { $ref: "#/components/schemas/rec" }
+        patched: { $ref: "#/components/schemas/patched" }
+        page: { $ref: "#/components/schemas/page" }
+        http: { $ref: "#/components/schemas/http" }
+        url: { $ref: "#/components/schemas/url" }
+        response: { $ref: "#/components/schemas/response" }
+        responses: { $ref: "#/components/schemas/responses" }
+    std:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [std] }
+    respond:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [respond] }
+    data:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [data] }
+    errors:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [errors] }
+    schemas:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [schemas] }
+    between:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [between] }
+    derive:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [derive] }
+    pick:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [pick] }
+    records:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [records] }
+    found:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [found] }
+    req:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [req] }
+    r:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [r] }
+    seed:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [seed] }
+    fields:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [fields] }
+    models:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [models] }
+    validate:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [validate] }
+    served:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [served] }
+    keySet:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [keySet] }
+    undeclared:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [undeclared] }
+    duplicates:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [duplicates] }
+    problems:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [problems] }
+    indexes:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [indexes] }
+    status:
+      type: object
+      required: [message]
+      properties:
+        message: { type: string, examples: [no such record] }
+    store:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [store] }
+    time:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [time] }
+    jsonpatch:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [jsonpatch] }
+    stored:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [stored] }
+    rec:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [rec] }
+    patched:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [patched] }
+    page:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [page] }
+    http:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [http] }
+    url:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [url] }
+    response:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [response] }
+    responses:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer, examples: [1] }
+        label: { type: string, examples: [responses] }

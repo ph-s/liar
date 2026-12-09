@@ -1,0 +1,4 @@
+stateful Cup at /cups and /cups/{cupId}, keyed by id (a create without one takes the next integer), from data/Cup.json: GET /cups lists; POST /cups creates; GET /cups/{cupId} reads; DELETE /cups/{cupId} removes
+stateful Jug at /jugs and /jugs/{jug}, keyed by id (a create without one takes the next integer, as a string), from data/Jug.json: GET /jugs lists; POST /jugs creates; GET /jugs/{jug} reads; DELETE /jugs/{jug} removes
+stateful Mug at /mugs and /mugs/{mugId}, keyed by id (a create without one takes the next integer), from data/Mug.json: GET /mugs lists; POST /mugs creates; GET /mugs/{mugId} reads; DELETE /mugs/{mugId} removes
+3 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

@@ -1,0 +1,27 @@
+{
+  "$id": "Session.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "device": {
+      "examples": [
+        "phone"
+      ],
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": "string"
+    },
+    "startedOn": {
+      "format": "date",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "startedOn"
+  ],
+  "type": "object"
+}

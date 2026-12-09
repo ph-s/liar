@@ -1,0 +1,80 @@
+liar test: run a mock's tests, and say what of its spec they do not show.
+
+liar test loads a liar file the way 'liar serve' does (by default the
+first that exists of liar.jsonnet, liar.json, .liar/liar.jsonnet and
+.liar/liar.json) and runs every test in the tests/ folder beside it. A
+test is a request, or several, and the status each must get:
+
+  {"cast": "who and what exists in the API's world",
+   "tests": [{"name": "...", "assumed": "what the spec does not say",
+              "steps": [{"method": "POST", "path": "/pets",
+                         "headers": {}, "body": {}, "status": 201}]}]}
+
+Each test runs against the mock as liar serve answers it, from a store
+reset to data/. A step that runs past --timeout gets the 504 liar serve
+answers, and its test fails.
+
+With --coverage, it also lists every element of the OpenAPI spec the mock
+was imported from: each operation, each response by status and media type,
+each request body, parameter, security requirement, enum value,
+alternative, relation between models, list's paging, sort and filter,
+callback, webhook and link. An element is covered when a test that passes
+shows it, or, for an enum value, an alternative or a relation, a record in
+the data/ folder beside the router does. A response counts with the status
+it declares, without Prefer: code=, and a body its schema accepts. The spec
+is the one the router names, the copy liar import kept, and a mock imported
+--stateless is read as one. --spec names another spec, a YAML or JSON file
+or the http or https URL of one, to see what a new version added; it reads
+the spec published there now and writes nothing. A liar.json names no
+spec, so give --spec.
+
+liar test prints each step that failed and each file of tests/ or data/
+that does not read. With --coverage it then prints each element still open,
+what shows it and the file to write it in, and each element liar cannot
+serve. Last come the count of tests, and with --coverage the count of
+elements. The MCP tool test answers the same.
+
+Exit codes: 0 every test passed and, with --coverage, nothing is open, 1 a
+failure on liar's side, 2 usage, 3 a test failed, tests/ holds no test, a
+file of tests/ does not read, the router is missing or does not load, or,
+with --coverage, an element is open or the spec does not read or is not
+named, 4 loading ran past --timeout.
+
+Usage:
+  liar test [file] [flags]
+
+Evaluation flags:
+      --var name=value       bind std.extVar('name') to the string value, given
+                             as name=value; repeatable [$LIAR_VAR_<name>]
+      --var-file name=file   bind std.extVar('name') to the value of file, which
+                             is evaluated as Jsonnet (JSON is Jsonnet), not read
+                             as text; given as name=file, the path relative to
+                             where liar runs; repeatable [$LIAR_VAR_FILE_<name>]
+      --timeout d            stop loading the router after this long and exit 4,
+                             and answer a step that runs this long 504, as a
+                             duration d such as 5s; 0 for no timeout (default
+                             30s)
+      --clock instant        what time.now() answers and jwt.verify checks exp
+                             and nbf against, frozen at an RFC 3339 instant;
+                             start freezes it when liar starts, and real follows
+                             the machine's clock, so a route that reads it no
+                             longer answers the same request with the same bytes
+                             (default 2025-04-01T12:34:56Z)
+
+Flags:
+      --coverage             also list each element of the OpenAPI spec no test
+                             or record shows, and exit 3 while one is open
+      --spec file            with --coverage, read this spec, a file or an http
+                             or https URL, in place of the one the router names
+  -h, --help                 help for test
+
+Environment:
+  A flag with a variable in brackets after it can also be set by that variable.
+  The command line wins over a variable, and an empty variable is unset; a LIAR_
+  variable liar does not read is a warning.
+
+  LIAR_VAR_<name> and LIAR_VAR_FILE_<name> bind std.extVar('<name>'), the name
+  as written, case kept; a variable starting LIAR_VAR_FILE_ is always a file.
+  --var and --var-file on the command line win name by name.
+
+  LIAR_FILE is the file when none is named, ahead of the default liar files.

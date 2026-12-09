@@ -1,0 +1,5 @@
+[
+  { "sku": "SKU-1001", "name": "Ergonomic Chair", "priceCents": 24900, "stock": 4 },
+  { "sku": "SKU-1002", "name": "Standing Desk", "priceCents": 48000, "stock": 2 },
+  { "sku": "SKU-1003", "name": "Desk Lamp", "priceCents": 3450, "stock": 37 }
+]

@@ -1,0 +1,18 @@
+{
+  "$id": "Bird.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "example": 1,
+      "type": "integer"
+    },
+    "name": {
+      "example": "robin",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "type": "object"
+}

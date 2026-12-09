@@ -1,0 +1,31 @@
+# A spec whose own example breaks its schema: the status of the pet it lists is not one the
+# enum allows. liar import writes it into data/ as given and reports it.
+openapi: 3.0.3
+info:
+  title: Bad example
+  version: "1"
+paths:
+  /pets:
+    get:
+      responses:
+        "200":
+          description: The pets.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Pet"
+              example:
+                - id: 1
+                  status: lost
+components:
+  schemas:
+    Pet:
+      type: object
+      properties:
+        id:
+          type: integer
+        status:
+          type: string
+          enum: [available, sold]

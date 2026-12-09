@@ -1,0 +1,6 @@
+stateful Host at /hosts and /hosts/{name}, keyed by hostname (a create without one takes the next integer, as a string), from data/Host.json: GET /hosts lists; POST /hosts creates; GET /hosts/{name} reads; DELETE /hosts/{name} removes
+stateful tickets at /tickets and /tickets/{ticketId}, keyed by id (a create without one takes the next integer), from data/Ticket.json: POST /tickets creates; GET /tickets/{ticketId} reads; PUT /tickets/{ticketId} replaces
+stateless GET /logs: the resource at /logs and /logs/{logId} is not stateful: x-liar-resource is false
+stateless POST /logs: the resource at /logs and /logs/{logId} is not stateful: x-liar-resource is false
+stateless GET /logs/{logId}: the resource at /logs and /logs/{logId} is not stateful: x-liar-resource is false
+3 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

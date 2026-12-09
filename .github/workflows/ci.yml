@@ -1,0 +1,230 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# One run per workflow and ref. A newer push to a pull request cancels the older run;
+# a run on main never is cancelled, so every commit there keeps its own result.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# timeout-minutes is a stated guess, about three times what each job should take: the
+# repository had never been pushed when this was written, so there was no run to
+# measure. Tighten it from `gh run list` once there are runs.
+jobs:
+  # Path handling differs per OS (separators, symlinks, rename semantics under
+  # hot reload), so the suite runs on all three.
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - run: go build ./...
+      - run: go test ./...
+
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - name: install just
+        run: |
+          scripts/install-tool.sh just "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: just fmt-check
+      - run: just vet
+      - run: just guard
+
+  # What `just lint` runs on a contributor's machine: golangci-lint, shellcheck,
+  # shfmt, markdownlint-cli2, and actionlint and zizmor over the workflows. One job, so the two cannot
+  # drift apart.
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      # The version comes from versions.env, which `just doctor` holds a local install to, so
+      # what CI enforces and what a contributor runs locally cannot drift apart.
+      - run: grep -E '^[A-Za-z_][A-Za-z0-9_]*=' versions.env >> "$GITHUB_ENV"
+      - run: go install "github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v$GOLANGCI_LINT_VERSION"
+      # The one npm package: pinned by version in versions.env, not by lockfile. A lockfile
+      # would also pin its dependencies, which a linter
+      # whose output a line of config can settle does not warrant.
+      - name: install the shell, Markdown and workflow linters, and just
+        run: | # zizmor: ignore[adhoc-packages]
+          for tool in just shellcheck shfmt actionlint zizmor; do
+            scripts/install-tool.sh "$tool" "$RUNNER_TEMP/bin"
+          done
+          # npm puts a global install's binaries in <prefix>/bin, the directory above.
+          npm install --global --ignore-scripts --prefix "$RUNNER_TEMP" "markdownlint-cli2@$NPM_MARKDOWNLINT_CLI2"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: just lint
+        env:
+          # zizmor's online audits (an action's pinned commit against its tags) read
+          # the API; the token only reads this repository's public dependencies.
+          GH_TOKEN: ${{ github.token }}
+
+  # Not in the pre-commit hook, where it roughly triples the suite's wall
+  # time, but CI has the time, and internal/server's VM pool and timeout
+  # handoff are the only things in the project that -race can speak to at all.
+  # Shuffled, as `just race` is, so a test that leans on what another left behind
+  # fails here; the log names the seed that reproduces the order.
+  race:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - run: go test -race -shuffle=on ./...
+        env:
+          CGO_ENABLED: "1"
+
+  # Its own workflow, called here: vuln.yml also runs on a schedule, so an advisory
+  # published while nothing is pushed is a red run of its own.
+  # `./`, where zizmor asks for `$/`: actionlint 1.7.12 rejects the newer form, and both
+  # run in `just lint`. Change it, and drop the ignore, once actionlint reads it.
+  vuln:
+    uses: ./.github/workflows/vuln.yml # zizmor: ignore[self-repository]
+
+  # What is committed, not what was ever committed: a pull request's own commits and the
+  # tree, and on main the pushed commits and the tree. The tokens rotated before the
+  # launch are in older history, which the launch's squash removes and its own scan
+  # covers once. Fixtures that look like secrets are allowed by path in .gitleaks.toml.
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The range below needs the history it names.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: install gitleaks
+        run: |
+          scripts/install-tool.sh gitleaks "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: scan the commits
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            range="$PR_BASE..$PR_HEAD"
+          elif [ "$BEFORE" = 0000000000000000000000000000000000000000 ]; then
+            # A first push has no "before": the one commit it brought.
+            range="-1 $AFTER"
+          else
+            range="$BEFORE..$AFTER"
+          fi
+          gitleaks git --redact --verbose --log-opts="$range" .
+      - name: scan the tree
+        run: gitleaks dir --redact --verbose .
+
+  # This repository's served artifacts: examples/ driven through a real server
+  # with Hurl. Its own job, never a dependency of `test`/`format`: `just
+  # check` must run with neither tool. Installed by the same script and pin
+  # as a contributor's, so CI and local cannot drift.
+  systest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - name: install hurl and just
+        run: |
+          scripts/install-tool.sh hurl "$RUNNER_TEMP/bin"
+          scripts/install-tool.sh just "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/hurl" --version
+      - run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - run: just systest
+
+  # What the privacy page of the docs promises of the binary, and SECURITY.md counts a breach
+  # of as a vulnerability: no linked package that could reach the network goes unread, and no
+  # command connects past loopback. Its own job: it needs strace, which systest does not.
+  privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - name: install strace and just
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends strace
+          scripts/install-tool.sh just "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - run: just privacy
+
+  # The licences of what the binary links, on every system a release is built for: a
+  # dependency under a forbidden or restricted licence (GPL and the like) fails the pull
+  # request. Not in `just check`, so the gate runs without go-licenses.
+  licenses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - run: scripts/licenses.sh check
+
+  # The one check a ruleset on main requires. A required check that a workflow's path
+  # filter skips never reports, and its pull request waits for good;
+  # this job always reports, and fails unless every job above passed. A job added to this
+  # file is added to `needs` here.
+  ci-ok:
+    if: always()
+    needs: [test, format, lint, race, vuln, secrets, systest, privacy, licenses]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: every job passed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$RESULTS" | jq -e 'all(.[]; .result == "success")' >/dev/null

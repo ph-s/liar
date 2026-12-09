@@ -1,0 +1,13 @@
+stateful Box at /boxes and /boxes/{BoxID}, keyed by id (a create without one takes the next integer), from data/Box.json: GET /boxes lists; POST /boxes creates; GET /boxes/{BoxID} reads; DELETE /boxes/{BoxID} removes
+stateful Crate at /crates and /crates/{crate_id}, keyed by id (a create without one takes the next integer), from data/Crate.json: GET /crates lists; POST /crates creates; GET /crates/{crate_id} reads; DELETE /crates/{crate_id} removes
+stateful Creature at /animals and /animals/{animalId}, keyed by id (a create without one takes the next integer), from data/Creature.json: GET /animals lists; POST /animals creates; GET /animals/{animalId} reads; DELETE /animals/{animalId} removes
+stateful Device at /devices and /devices/{deviceId}, keyed by id (a create without one takes a uuid seeded by its body), from data/Device.json: GET /devices lists; POST /devices creates; GET /devices/{deviceId} reads; DELETE /devices/{deviceId} removes
+stateful Gadget at /gadgets and /gadgets/{id}, keyed by id (a create without one takes the next integer), from data/Gadget.json: GET /gadgets lists; POST /gadgets creates; GET /gadgets/{id} reads; DELETE /gadgets/{id} removes
+stateful Member at /members and /members/{username}, keyed by username (a create without one takes the next integer, as a string), from data/Member.json: GET /members lists; POST /members creates; GET /members/{username} reads; PUT /members/{username} replaces; DELETE /members/{username} removes
+stateful Page at /pages and /pages/{slug}, keyed by slug (a create without one takes the next integer, as a string), from data/Page.json: GET /pages lists; POST /pages creates; GET /pages/{slug} reads; DELETE /pages/{slug} removes
+stateful Toy at /toys and /toys/{toyId}, keyed by id (a create without one takes the next integer), from data/Toy.json: GET /toys lists; POST /toys creates; GET /toys/{toyId} reads; DELETE /toys/{toyId} removes
+stateless GET /plants: the resource at /plants and /plants/{ref} is not stateful: {ref} names no field of Plant; x-liar-key on the path names the one it is
+stateless POST /plants: the resource at /plants and /plants/{ref} is not stateful: {ref} names no field of Plant; x-liar-key on the path names the one it is
+stateless GET /plants/{ref}: the resource at /plants and /plants/{ref} is not stateful: {ref} names no field of Plant; x-liar-key on the path names the one it is
+to do on POST /plants: if a later request reads what this request changes, keep the change in the store here.
+10 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

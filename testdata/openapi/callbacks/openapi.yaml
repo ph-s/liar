@@ -1,0 +1,265 @@
+openapi: 3.2.0
+info:
+  title: Callbacks
+  version: 1.0.0
+  description: |
+    Every way liar import reads an operation's callbacks and the document's webhooks: each
+    runtime expression it supports and one it does not, an expression inside a longer string,
+    a callback of two operations given as a $ref to components/pathItems, one whose body is
+    only an itemSchema, a callback on a stateful create, and a webhook.
+paths:
+  /subscriptions:
+    get:
+      operationId: listSubscriptions
+      responses:
+        "200":
+          description: Every subscription.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Subscription"
+    post:
+      operationId: subscribe
+      summary: Subscribe to a topic
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Subscription"
+      responses:
+        "201":
+          description: Subscribed.
+          headers:
+            Location:
+              description: Where the subscription is.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+        "422":
+          description: Not a subscription.
+      callbacks:
+        # The request's own field, inside a longer string.
+        created:
+          "{$request.body#/callbackUrl}/created":
+            post:
+              requestBody:
+                content:
+                  application/json:
+                    schema:
+                      $ref: "#/components/schemas/Event"
+                    example:
+                      kind: subscription.created
+              responses:
+                "200":
+                  description: Received.
+        # The Location the create answered with, and the stored record's id.
+        stored:
+          "{$request.body#/callbackUrl}{$response.header.Location}?id={$response.body#/id}":
+            put:
+              requestBody:
+                content:
+                  application/json:
+                    schema:
+                      $ref: "#/components/schemas/Subscription"
+              responses:
+                "204":
+                  description: Received.
+  /subscriptions/{id}:
+    get:
+      operationId: getSubscription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: The subscription.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+        "404":
+          description: No such subscription.
+  /jobs/{jobId}/run:
+    post:
+      operationId: runJob
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: notify
+          in: query
+          schema:
+            type: string
+        - name: X-Audit
+          in: header
+          schema:
+            type: string
+      responses:
+        "202":
+          description: Started.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+              example:
+                id: job-1
+                state: running
+      callbacks:
+        # The request's method and a header; the operation is one of additionalOperations.
+        audit:
+          "{$request.header.X-Audit}/audit/{$method}":
+            additionalOperations:
+              NOTIFY:
+                requestBody:
+                  content:
+                    text/plain:
+                      schema:
+                        type: string
+                      example: job started
+                responses:
+                  "200":
+                    description: Noted.
+        # The request's own URL, as a query value.
+        echo:
+          "{$request.query.notify}/echo?of={$url}":
+            post:
+              responses:
+                "200":
+                  description: Received.
+        # A path parameter, and two operations of a path item from components.
+        progress:
+          "{$request.query.notify}/jobs/{$request.path.jobId}":
+            $ref: "#/components/pathItems/Progress"
+        # An expression liar does not read.
+        status:
+          "{$request.query.notify}/status/{$statusCode}":
+            post:
+              responses:
+                "200":
+                  description: Received.
+        # A body that is a stream of items, which a request liar sends cannot be.
+        stream:
+          "{$request.query.notify}/stream":
+            post:
+              requestBody:
+                content:
+                  application/jsonl:
+                    itemSchema:
+                      $ref: "#/components/schemas/Event"
+              responses:
+                "200":
+                  description: Received.
+webhooks:
+  jobFinished:
+    post:
+      summary: A job finished
+      parameters:
+        - name: X-Signature
+          in: header
+          required: true
+          example: t=1,v1=abc
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Job"
+            example:
+              id: job-1
+              state: done
+      responses:
+        "200":
+          description: Received.
+components:
+  pathItems:
+    Progress:
+      post:
+        parameters:
+          - name: X-Signature
+            in: header
+            required: true
+            example: t=1,v1=abc
+            schema:
+              type: string
+          - name: X-Attempt
+            in: header
+            required: true
+            schema:
+              type: integer
+              minimum: 1
+              maximum: 1
+          - name: X-Trace
+            in: header
+            schema:
+              type: string
+        requestBody:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+              examples:
+                halfway:
+                  dataValue:
+                    id: job-1
+                    state: running
+                    percent: 50
+        responses:
+          "200":
+            description: Received.
+      query:
+        requestBody:
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  since:
+                    type: integer
+              example:
+                since: 0
+        responses:
+          "200":
+            description: What changed since.
+  schemas:
+    Subscription:
+      type: object
+      required: [topic]
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        topic:
+          type: string
+          example: orders
+        callbackUrl:
+          type: string
+          format: uri
+    Event:
+      type: object
+      properties:
+        kind:
+          type: string
+          example: subscription.updated
+    Job:
+      type: object
+      properties:
+        id:
+          type: string
+          example: job-1
+        state:
+          type: string
+          enum: [running, done]
+        percent:
+          type: integer

@@ -1,0 +1,10 @@
+{
+  "Basket": [
+    "Basket.json",
+    "Item.json"
+  ],
+  "NewBasket": [
+    "NewBasket.json",
+    "NewItem.json"
+  ]
+}

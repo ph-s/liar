@@ -1,0 +1,13 @@
+openapi: 3.1.0
+info:
+  title: Twice
+  version: "1"
+paths:
+  /a:
+    get:
+      responses:
+        "200": { description: first }
+  /a:
+    get:
+      responses:
+        "404": { description: second }

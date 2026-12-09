@@ -1,0 +1,129 @@
+name: pages
+
+# Builds the landing page (site/), the docs of the latest release under /docs/ and the docs of
+# main under /docs/dev/ into one tree (scripts/build-pages.sh, `just pages`), and publishes it to
+# GitHub Pages. mdBook is one pinned binary and the page has no build step, so building the site
+# needs no Node or Python toolchain. Pages itself is enabled in the repository's settings; until
+# it is, this workflow deploys nothing.
+#
+# Every run builds both, so neither deploy loses the other's output: a push to main changes
+# /docs/dev/ and the landing page, and a published release changes /docs/.
+#
+# A pull request only builds and checks; a push to main or a published release deploys, so a
+# PR from a fork can never publish anything.
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/**
+      - site/**
+      - justfile
+      - versions.env
+      - systest/docs-built.sh
+      - systest/pages.sh
+      - scripts/build-pages.sh
+      - .github/workflows/pages.yml
+  pull_request:
+    paths:
+      - docs/**
+      - site/**
+      - justfile
+      - versions.env
+      - systest/docs-built.sh
+      - systest/pages.sh
+      - scripts/build-pages.sh
+      - .github/workflows/pages.yml
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # a stated guess, as in ci.yml
+    permissions:
+      contents: read
+      # configure-pages reads the site's settings for its base path. Read, not write: the
+      # deploy job alone may publish.
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The release's docs are built from a worktree of its tag.
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Installed by the same script and pin as a contributor's, so CI and local cannot drift.
+      - name: install mdbook and just
+        run: |
+          scripts/install-tool.sh mdbook "$RUNNER_TEMP/bin"
+          scripts/install-tool.sh just "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/mdbook" --version
+
+      # Not on a pull request: its Pages config may not exist yet (or ever, on a fork), and
+      # this step would fail before the build even runs.
+      - name: configure pages
+        if: github.event_name != 'pull_request'
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      # The latest published release: GitHub's "latest" skips drafts and prereleases, so a tag
+      # whose draft is not published yet never becomes /docs/. None yet, before the first
+      # release: main's docs are /docs/ too. A pull request builds main's docs at both, as a
+      # check.
+      - name: find the latest release
+        id: release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Only "no release" (a 404) falls back to main: any other error fails the run, so a
+        # failed request never publishes main's docs as the release's.
+        run: |
+          if out="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>&1)"; then
+            tag="$out"
+          elif grep -q 'HTTP 404' <<<"$out"; then
+            tag=
+          else
+            echo "$out" >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      # BASE: where the site sits on the host, /liar for a project site and empty under a custom
+      # domain or on a pull request, so the docs still resolve their own absolute asset paths
+      # and 404.html.
+      - name: build the landing page and the docs
+        env:
+          BASE: ${{ steps.pages.outputs.base_path }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: just pages "$TAG"
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist/pages
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10 # a stated guess, as in ci.yml
+    # Only a deploy queues. A pull request's build never waits behind one, and a deploy is
+    # never cancelled halfway, so the site is never left half replaced.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: deploy to github pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

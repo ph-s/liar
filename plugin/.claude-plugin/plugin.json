@@ -1,0 +1,13 @@
+{
+  "name": "liar",
+  "description": "Skills that run liar's own commands: install liar, start a mock from an example or an OpenAPI spec, take in a new version of the spec, check the mock, and serve it from the binary or a container in place of the real API.",
+  "author": {
+    "name": "ph-s",
+    "url": "https://github.com/ph-s"
+  },
+  "homepage": "https://liar.ph-s.ch/docs/with-the-plugin.html",
+  "repository": "https://github.com/ph-s/liar",
+  "license": "Apache-2.0",
+  "keywords": ["mock", "http", "openapi", "testing", "jsonnet"],
+  "icon": "./assets/icon-light.png"
+}

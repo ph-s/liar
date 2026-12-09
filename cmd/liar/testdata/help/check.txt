@@ -1,0 +1,54 @@
+liar check: say whether a mock is right, for CI and agents.
+
+liar check loads a liar file the way 'liar serve' does (by default the
+first that exists of liar.jsonnet, liar.json, .liar/liar.jsonnet and
+.liar/liar.json) and exits 3 if anything is wrong with it: the router does
+not load, a route probably means something other than what was written, or the
+router's checks:: field reports a problem, such as a record in data/ that
+breaks its schema. Each is printed on stderr; stdout stays empty. The sample
+calls of onError:: are run as part of the load.
+
+It says nothing about an OpenAPI spec: 'liar test --coverage' does that.
+
+With --json it prints the answer the MCP tool routes gives on stdout, the
+route table included, and nothing on stderr.
+
+Exit codes: 0 nothing is wrong, 1 a failure on liar's side, 2 usage, 3 the
+router is missing or does not load, or something was reported, 4 loading ran
+past --timeout.
+
+Usage:
+  liar check [file] [flags]
+
+Evaluation flags:
+      --var name=value       bind std.extVar('name') to the string value, given
+                             as name=value; repeatable [$LIAR_VAR_<name>]
+      --var-file name=file   bind std.extVar('name') to the value of file, which
+                             is evaluated as Jsonnet (JSON is Jsonnet), not read
+                             as text; given as name=file, the path relative to
+                             where liar runs; repeatable [$LIAR_VAR_FILE_<name>]
+      --timeout d            stop loading the router after this long and exit 4,
+                             as a duration d such as 5s; 0 for no timeout
+                             (default 30s)
+      --clock instant        what time.now() answers and jwt.verify checks exp
+                             and nbf against, frozen at an RFC 3339 instant;
+                             start freezes it when liar starts, and real follows
+                             the machine's clock, so a route that reads it no
+                             longer answers the same request with the same bytes
+                             (default 2025-04-01T12:34:56Z)
+
+Flags:
+      --json                 print the answer the MCP tool routes gives, as
+                             JSON, on stdout
+  -h, --help                 help for check
+
+Environment:
+  A flag with a variable in brackets after it can also be set by that variable.
+  The command line wins over a variable, and an empty variable is unset; a LIAR_
+  variable liar does not read is a warning.
+
+  LIAR_VAR_<name> and LIAR_VAR_FILE_<name> bind std.extVar('<name>'), the name
+  as written, case kept; a variable starting LIAR_VAR_FILE_ is always a file.
+  --var and --var-file on the command line win name by name.
+
+  LIAR_FILE is the file when none is named, ahead of the default liar files.

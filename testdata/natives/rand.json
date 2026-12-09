@@ -1,0 +1,27 @@
+[
+  {
+    "name": "int is the md5 of the seed, read as hex, modulo n",
+    "expr": "[rand.int(42, 100), std.parseHex(std.substr(std.md5('42'), 0, 8)) % 100]",
+    "want": [84, 84]
+  },
+  {
+    "name": "derive is int over the seed and the salt",
+    "expr": "[rand.derive(42, 1), rand.int(42 * 1000003 + 1, 2147483647)]",
+    "want": [1575545648, 1575545648]
+  },
+  {
+    "name": "pick chooses by the seed",
+    "expr": "rand.pick(42, ['a', 'b', 'c'])",
+    "want": "b"
+  },
+  {
+    "name": "between includes both ends",
+    "expr": "rand.between(42, 10, 20)",
+    "want": 15
+  },
+  {
+    "name": "pick of an empty list is an error",
+    "expr": "rand.pick(42, [])",
+    "error": "empty"
+  }
+]

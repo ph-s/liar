@@ -1,0 +1,8 @@
+{
+  "Edition": [
+    "Edition.json",
+    "Audiobook.json",
+    "OtherEdition.json",
+    "Paperback.json"
+  ]
+}

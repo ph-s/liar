@@ -1,0 +1,72 @@
+[
+  {
+    "name": "one field ascending",
+    "expr": "api.sortBy(orders, 'total')",
+    "want": [{"id": 4, "total": 5, "status": "paid"}, {"id": 1, "total": 10, "status": "paid"}, {"id": 3, "total": 10, "status": "shipped"}, {"id": 2, "total": 30, "status": "paid"}]
+  },
+  {
+    "name": "a tie keeps the order the rows came in, ascending",
+    "expr": "[o.id for o in api.sortBy(std.reverse(orders), 'total')]",
+    "want": [4, 3, 1, 2]
+  },
+  {
+    "name": "one field descending, ties in the order they came in",
+    "expr": "[o.id for o in api.sortBy(orders, '-total')]",
+    "want": [2, 1, 3, 4]
+  },
+  {
+    "name": "a descending tie keeps the order the rows came in, not its reverse",
+    "expr": "[o.id for o in api.sortBy(std.reverse(orders), '-total')]",
+    "want": [2, 3, 1, 4]
+  },
+  {
+    "name": "mixed directions: total descending, then id ascending",
+    "expr": "[o.id for o in api.sortBy(std.reverse(orders), ['-total', 'id'])]",
+    "want": [2, 1, 3, 4]
+  },
+  {
+    "name": "mixed directions: status ascending, then total descending",
+    "expr": "[o.id for o in api.sortBy(orders, ['status', '-total'])]",
+    "want": [2, 1, 4, 3]
+  },
+  {
+    "name": "three keys, the last breaking what the first two leave tied",
+    "expr": "[o.id for o in api.sortBy(orders + [{id: 0, total: 10, status: 'paid'}], ['status', '-total', '-id'])]",
+    "want": [2, 1, 0, 4, 3]
+  },
+  {
+    "name": "a function of a row, ascending",
+    "expr": "[u.name for u in api.sortBy(users, function(u) std.asciiLower(u.name))]",
+    "want": ["al", "Bob", "cy"]
+  },
+  {
+    "name": "an object key: a function, descending",
+    "expr": "[u.name for u in api.sortBy(users, { key: function(u) std.asciiLower(u.name), desc: true })]",
+    "want": ["cy", "Bob", "al"]
+  },
+  {
+    "name": "an object key names a field that starts with '-'",
+    "expr": "[r.n for r in api.sortBy([{ n: 1, '-x': 2 }, { n: 2, '-x': 1 }], { key: '-x' })]",
+    "want": [2, 1]
+  },
+  {
+    "name": "no keys leaves the rows as they came",
+    "expr": "[o.id for o in api.sortBy(orders, [])]",
+    "want": [1, 2, 3, 4]
+  },
+  {
+    "name": "no rows is no rows",
+    "expr": "api.sortBy([], '-total')",
+    "want": []
+  },
+  {
+    "name": "a row without the field names the field and the row",
+    "expr": "api.sortBy(orders + [{ id: 9 }], 'total')",
+    "error": "liar/api.libsonnet: sortBy: a row has no field \"total\": {\"id\":9}"
+  },
+  {
+    "name": "a comparator is not a key",
+    "expr": "api.sortBy(orders, 7)",
+    "error": "liar/api.libsonnet: sortBy: a key is a field name, '-' and a name, a function of a row, or { key, desc }, not 7"
+  }
+]

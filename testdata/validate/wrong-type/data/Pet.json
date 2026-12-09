@@ -1,0 +1,4 @@
+[
+  { "id": 10, "name": "doggie", "photoUrls": [] },
+  { "id": "eleven", "name": "cat", "photoUrls": "none", "status": "lost" }
+]

@@ -1,0 +1,18 @@
+{
+  "$id": "Order.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "productId": {
+      "type": "integer"
+    },
+    "qty": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "productId",
+    "qty"
+  ],
+  "type": "object"
+}

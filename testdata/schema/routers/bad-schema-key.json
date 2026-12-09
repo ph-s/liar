@@ -1,0 +1,1 @@
+{"$schema": "router.schema.json", "/users": {"GET": {"body": []}}}

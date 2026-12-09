@@ -1,0 +1,48 @@
+{
+  "$id": "Pet.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "category": {
+      "$ref": "Category.json"
+    },
+    "id": {
+      "examples": [
+        10
+      ],
+      "format": "int64",
+      "type": "integer"
+    },
+    "name": {
+      "examples": [
+        "doggie"
+      ],
+      "type": "string"
+    },
+    "photoUrls": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "status": {
+      "description": "pet status in the store",
+      "enum": [
+        "available",
+        "pending",
+        "sold"
+      ],
+      "type": "string"
+    },
+    "tags": {
+      "items": {
+        "$ref": "Tag.json"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "photoUrls"
+  ],
+  "type": "object"
+}

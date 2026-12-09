@@ -1,0 +1,4 @@
+[
+  { "id": 1, "name": "Rex", "born": "2024-03-01", "categoryId": 1, "tagIds": [1, 2], "address": { "street": "Main", "geo": { "lat": 1, "lng": 2 } }, "contact": { "email": "rex@example.com" } },
+  { "id": 2, "name": "Tom", "born": "next week", "categoryId": 1, "tagIds": [2, 99, 1, 98], "address": { "street": "Elm", "zip": "123", "geo": { "lat": 1, "alt": 3 } }, "contact": { "phone": "555", "fax": "556" } }
+]

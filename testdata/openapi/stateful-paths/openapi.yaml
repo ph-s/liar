@@ -1,0 +1,131 @@
+# One resource per shape of path: a plural and a singular collection, a resource nested under
+# another, a singleton, an action and a "current user" path that is not a singleton. Written
+# for these tests.
+openapi: 3.1.0
+info:
+  title: Path shapes
+  version: "1"
+servers:
+  - url: https://api.example.com/v2
+paths:
+  /owners:
+    get:
+      operationId: listOwners
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Owner" } } } } } }
+    post:
+      operationId: addOwner
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/Owner" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Owner" } } } } }
+  /owners/{ownerId}:
+    parameters: [{ name: ownerId, in: path, required: true, schema: { type: integer } }]
+    get:
+      operationId: getOwner
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Owner" } } } }
+        "404": { description: no such owner }
+  /owners/{ownerId}/pets:
+    parameters: [{ name: ownerId, in: path, required: true, schema: { type: integer } }]
+    get:
+      operationId: listOwnerPets
+      responses: { "200": { description: the pets of one owner, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Pet" } } } } } }
+    post:
+      operationId: addOwnerPet
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/NewPet" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Pet" } } } } }
+  /owners/{ownerId}/pets/{petId}:
+    parameters:
+      - { name: ownerId, in: path, required: true, schema: { type: integer } }
+      - { name: petId, in: path, required: true, schema: { type: integer } }
+    get:
+      operationId: getOwnerPet
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Pet" } } } }
+        "404": { description: no such pet under this owner }
+    put:
+      operationId: replaceOwnerPet
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/NewPet" } } } }
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Pet" } } } }
+        "404": { description: no such pet under this owner }
+    delete:
+      operationId: deleteOwnerPet
+      responses:
+        "204": { description: gone }
+        "404": { description: no such pet under this owner }
+  /owners/{ownerId}/pets/{petId}/vaccinate:
+    parameters:
+      - { name: ownerId, in: path, required: true, schema: { type: integer } }
+      - { name: petId, in: path, required: true, schema: { type: integer } }
+    post:
+      operationId: vaccinatePet
+      responses: { "204": { description: an action } }
+  /dog:
+    get:
+      operationId: listDogs
+      responses: { "200": { description: a singular collection, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Dog" } } } } } }
+    post:
+      operationId: addDog
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Dog" } } } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Dog" } } } } }
+  /dog/{dogId}:
+    parameters: [{ name: dogId, in: path, required: true, schema: { type: integer } }]
+    get:
+      operationId: getDog
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Dog" } } } }
+        "404": { description: no such dog }
+    delete:
+      operationId: deleteDog
+      responses:
+        "200": { description: gone }
+        "404": { description: no such dog }
+  /settings:
+    get:
+      operationId: getSettings
+      responses: { "200": { description: one record and no key, content: { application/json: { schema: { $ref: "#/components/schemas/Settings" } } } } }
+    put:
+      operationId: replaceSettings
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Settings" } } } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Settings" } } } } }
+    patch:
+      operationId: updateSettings
+      requestBody: { content: { application/merge-patch+json: { schema: { $ref: "#/components/schemas/Settings" } } } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Settings" } } } } }
+  /me:
+    get:
+      operationId: getMe
+      responses: { "200": { description: the owner signed in, content: { application/json: { schema: { $ref: "#/components/schemas/Owner" } } } } }
+    patch:
+      operationId: updateMe
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Owner" } } } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Owner" } } } } }
+components:
+  schemas:
+    Owner:
+      type: object
+      required: [name]
+      properties:
+        id: { type: integer, readOnly: true, example: 1 }
+        name: { type: string, example: Alice }
+    Pet:
+      type: object
+      required: [name]
+      properties:
+        id: { type: integer, readOnly: true, example: 1 }
+        ownerId: { type: integer, readOnly: true, example: 1 }
+        name: { type: string, example: Rex }
+    NewPet:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+    Dog:
+      type: object
+      properties:
+        id: { type: integer, readOnly: true }
+        name: { type: string }
+    Settings:
+      type: object
+      properties:
+        theme: { type: string, enum: [light, dark], example: dark }
+        language: { type: string, example: en }

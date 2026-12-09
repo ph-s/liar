@@ -1,0 +1,4 @@
+[
+  { "id": 1, "sku": "ELE-1001", "name": "Headphones", "category": "electronics", "price_cents": 24900, "stock": 37 },
+  { "id": 2, "sku": "BOO-2001", "name": "Notebook", "category": "books", "price_cents": 450, "stock": 200 }
+]

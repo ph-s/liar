@@ -1,0 +1,25 @@
+[
+  {"name": "root", "ok": true, "value": "/"},
+  {"name": "literal", "ok": true, "value": "/users/me"},
+  {"name": "parameter", "ok": true, "value": "/users/{id}/posts/{_p2}"},
+  {"name": "wildcard", "ok": true, "value": "/files/{path...}"},
+  {"name": "only a wildcard", "ok": true, "value": "/{rest...}"},
+  {"name": "other router's syntax", "ok": true, "value": "/users/:id/*"},
+  {"name": "near the reserved prefix", "ok": true, "value": "/_liars/x"},
+  {"name": "reserved word later", "ok": true, "value": "/a/_liar"},
+
+  {"name": "empty", "value": ""},
+  {"name": "no slash", "value": "users"},
+  {"name": "schema key", "value": "$schema"},
+  {"name": "trailing slash", "value": "/users/"},
+  {"name": "empty segment", "value": "/a//b"},
+  {"name": "wildcard not last", "value": "/{rest...}/a"},
+  {"name": "parameter in part of a segment", "value": "/a{id}"},
+  {"name": "parameter name with a digit first", "value": "/{1d}"},
+  {"name": "unnamed parameter", "value": "/{}"},
+  {"name": "unclosed parameter", "value": "/{id"},
+  {"name": "reserved prefix", "value": "/_liar"},
+  {"name": "under the reserved prefix", "value": "/_liar/store"},
+
+  {"name": "parameter named twice", "liarOnly": true, "value": "/{id}/{id}"}
+]

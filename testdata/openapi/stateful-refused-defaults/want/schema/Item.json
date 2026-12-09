@@ -1,0 +1,26 @@
+{
+  "$id": "Item.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "currency": {
+      "default": 7,
+      "example": "USD",
+      "type": "string"
+    },
+    "quantity": {
+      "maximum": 9,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "sku": {
+      "example": "SKU-1",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sku",
+    "quantity",
+    "currency"
+  ],
+  "type": "object"
+}

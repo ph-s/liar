@@ -1,0 +1,21 @@
+liar export: copy out what the binary holds.
+
+  liar export skill [dir]  the agent skill, into .agents/skills/liar
+  liar export libs [dir]   the built-in libraries, into .liar/lib
+
+Neither starts a mock; 'liar init' and 'liar import' do.
+
+Exit codes: 0 ok, 1 a failure, 2 usage.
+
+Usage:
+  liar export skill|libs [dir] [flags]
+
+Commands:
+  skill      write the agent skill into .agents/skills/liar, or into dir
+  libs       write the built-in libraries, for an editor's --jpath, into
+             .liar/lib, or into dir
+
+Flags:
+  -h, --help   help for export
+
+Run 'liar export <command> --help' for a command's flags.

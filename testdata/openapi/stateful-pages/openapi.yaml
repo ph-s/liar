@@ -1,0 +1,140 @@
+# One list per way a spec pages: limit and offset with X-Total-Count, page and per_page with
+# a Link header, a page and a size from 0, a key cursor with has_more, an opaque cursor and a
+# page token with the next one in the wrapper, and a parameter liar does not read. A wrapper
+# field spelt like a paging parameter echoes the page; number is not one. Written for these
+# tests.
+openapi: 3.1.0
+info:
+  title: Pages
+  version: "1"
+paths:
+  /a:
+    get:
+      operationId: listA
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, default: 2 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        "200":
+          description: limit and offset
+          headers: { X-Total-Count: { schema: { type: integer } } }
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Row" } } } }
+    post: &create
+      operationId: addA
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Row" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Row" } } } } }
+  /a/{id}: &item
+    parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+    get:
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Row" } } } }, "404": { description: none } }
+  /b:
+    get:
+      operationId: listB
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: per_page, in: query, schema: { type: integer, default: 2 } }
+      responses:
+        "200":
+          description: page and per_page
+          headers: { Link: { schema: { type: string } } }
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Row" } } } }
+    post: { <<: *create, operationId: addB }
+  /b/{id}: *item
+  /c:
+    get:
+      operationId: listC
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 0 } }
+        - { name: size, in: query, schema: { type: integer, default: 2 } }
+      responses:
+        "200":
+          description: a page from 0, and its size
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  content: { type: array, items: { $ref: "#/components/schemas/Row" } }
+                  totalElements: { type: integer }
+                  number: { type: integer }
+                  page: { type: integer }
+                  size: { type: integer }
+    post: { <<: *create, operationId: addC }
+  /c/{id}: *item
+  /d:
+    get:
+      operationId: listD
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, default: 2 } }
+        - { name: starting_after, in: query, schema: { type: string } }
+        - { name: ending_before, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: a key cursor
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, has_more]
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Row" } }
+                  has_more: { type: boolean }
+    post: { <<: *create, operationId: addD }
+  /d/{id}: *item
+  /e:
+    get:
+      operationId: listE
+      parameters:
+        - { name: cursor, in: query, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, default: 2 } }
+      responses:
+        "200":
+          description: an opaque cursor
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/Row" } }
+                  next_cursor: { type: [string, "null"] }
+                  limit: { type: integer }
+    post: { <<: *create, operationId: addE }
+  /e/{id}: *item
+  /f:
+    get:
+      operationId: listF
+      parameters:
+        - { name: pageToken, in: query, schema: { type: string } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 2 } }
+      responses:
+        "200":
+          description: a page token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  rows: { type: array, items: { $ref: "#/components/schemas/Row" } }
+                  nextPageToken: { type: string }
+    post: { <<: *create, operationId: addF }
+  /f/{id}: *item
+  /g:
+    get:
+      operationId: listG
+      parameters:
+        - { name: since, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: a style liar does not read
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Row" } } } }
+    post: { <<: *create, operationId: addG }
+  /g/{id}: *item
+components:
+  schemas:
+    Row:
+      type: object
+      properties:
+        id: { type: integer, readOnly: true }
+        n: { type: string }
+      examples:
+        - { id: 1, n: one }

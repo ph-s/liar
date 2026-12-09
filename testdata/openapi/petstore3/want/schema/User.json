@@ -1,0 +1,58 @@
+{
+  "$id": "User.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "email": {
+      "examples": [
+        "john@email.com"
+      ],
+      "type": "string"
+    },
+    "firstName": {
+      "examples": [
+        "John"
+      ],
+      "type": "string"
+    },
+    "id": {
+      "examples": [
+        10
+      ],
+      "format": "int64",
+      "type": "integer"
+    },
+    "lastName": {
+      "examples": [
+        "James"
+      ],
+      "type": "string"
+    },
+    "password": {
+      "examples": [
+        "12345"
+      ],
+      "type": "string"
+    },
+    "phone": {
+      "examples": [
+        "12345"
+      ],
+      "type": "string"
+    },
+    "userStatus": {
+      "description": "User Status",
+      "examples": [
+        1
+      ],
+      "format": "int32",
+      "type": "integer"
+    },
+    "username": {
+      "examples": [
+        "theUser"
+      ],
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

@@ -1,0 +1,12 @@
+openapi: 3.1.0
+info: { title: dangling, version: "1" }
+paths:
+  /a:
+    get:
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Missing"

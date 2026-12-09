@@ -1,0 +1,48 @@
+GET /baskets as walked: 200
+GET /baskets Prefer: code=200: 200
+GET /baskets Prefer: code=418: 400
+GET /baskets/1 as walked: 200
+GET /baskets/1 Prefer: code=200: 200
+GET /baskets/1 Prefer: code=404: 404
+GET /baskets/1 Prefer: code=418: 400
+GET /baskets/abc bad path basketId: 404
+GET /vouchers as walked: 200
+GET /vouchers Prefer: code=200: 200
+GET /vouchers Prefer: code=418: 400
+GET /vouchers/3f0c1d2e-0000-4000-8000-000000000001 as walked: 200
+GET /vouchers/3f0c1d2e-0000-4000-8000-000000000001 Prefer: code=200: 200
+GET /vouchers/3f0c1d2e-0000-4000-8000-000000000001 Prefer: code=404: 404
+GET /vouchers/3f0c1d2e-0000-4000-8000-000000000001 Prefer: code=418: 400
+POST /baskets as walked: 201
+POST /baskets Prefer: code=201: 201
+POST /baskets Prefer: code=400: 400
+POST /baskets Prefer: code=418: 400
+POST /baskets body []: 400
+PUT /baskets/1 as walked: 200
+PUT /baskets/1 Prefer: code=200: 200
+PUT /baskets/1 Prefer: code=404: 404
+PUT /baskets/1 Prefer: code=418: 400
+PUT /baskets/abc bad path basketId: 404
+PUT /baskets/1 body []: 404
+PATCH /baskets/1 as walked: 200
+PATCH /baskets/1 Prefer: code=200: 200
+PATCH /baskets/1 Prefer: code=404: 404
+PATCH /baskets/1 Prefer: code=418: 400
+PATCH /baskets/abc bad path basketId: 404
+PATCH /baskets/1 body []: 404
+DELETE /baskets/1 as walked: 204
+DELETE /baskets/1 Prefer: code=204: 204
+DELETE /baskets/1 Prefer: code=404: 404
+DELETE /baskets/1 Prefer: code=418: 400
+DELETE /baskets/abc bad path basketId: 404
+POST /exports as walked: 202
+POST /exports Prefer: code=202: 202
+POST /exports Prefer: code=418: 400
+POST /imports as walked: 201
+POST /imports Prefer: code=201: 201
+POST /imports Prefer: code=418: 400
+POST /imports body []: 400
+POST /vouchers as walked: 201
+POST /vouchers Prefer: code=201: 201
+POST /vouchers Prefer: code=418: 400
+POST /vouchers body []: 400

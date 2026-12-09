@@ -1,0 +1,3 @@
+liar: warning: data/Pet.json[0].staus: not a field of Pet
+liar: warning: data/Pet.json[0].category.nmae: not a field of Category
+liar: warning: data/Pet.json[0].tags[1].label: not a field of Tag

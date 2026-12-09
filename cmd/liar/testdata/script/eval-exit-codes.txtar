@@ -1,0 +1,41 @@
+# The exit code of each way liar eval can end, as main delivers it: 0 ok, 1 liar
+# itself, 2 usage, 3 the file is missing or raised, 4 the evaluation ran past --timeout.
+
+# ok
+exitcode 0 liar eval $ROOT/testdata/eval/data.json
+
+# missing file
+exitcode 3 liar eval $ROOT/testdata/eval/does-not-exist.jsonnet
+
+# unknown flag
+exitcode 2 liar eval --bogus
+
+# a long flag with one dash
+exitcode 2 liar eval $ROOT/testdata/eval/greeting.jsonnet -var who=x
+stderr '^liar eval: unknown flag: -var$'
+
+# two files
+exitcode 2 liar eval $ROOT/testdata/eval/data.json $ROOT/testdata/eval/greeting.jsonnet
+
+# the file raises
+exitcode 3 liar eval $ROOT/testdata/eval/raises.jsonnet
+
+# the evaluation ran past --timeout
+exitcode 4 liar eval $ROOT/testdata/eval/forever.jsonnet --timeout 20ms
+stderr 'did not finish within 20ms and was stopped'
+
+# a bare --var is a usage error
+exitcode 2 liar eval $ROOT/testdata/eval/greeting.jsonnet --var who
+
+# a name bound twice is a usage error
+exitcode 2 liar eval $ROOT/testdata/eval/greeting.jsonnet --var who=a --var who=b
+
+# --stack-limit is no flag: the stack limit is a fixed rule
+exitcode 2 liar eval $ROOT/testdata/eval/greeting.jsonnet --stack-limit 900
+stderr '^liar eval: unknown flag: --stack-limit$'
+
+# a route that reads the data, given it with --store
+exitcode 0 liar eval $ROOT/testdata/eval/stored-probe.jsonnet --store $ROOT/testdata/eval/stored-data.json
+
+# a --store file that is not data
+exitcode 3 liar eval $ROOT/testdata/eval/stored-probe.jsonnet --store $ROOT/testdata/eval/stored-not-data.json

@@ -1,0 +1,29 @@
+{
+  "$id": "Product.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "category": {
+      "examples": [
+        "lighting"
+      ],
+      "type": "string"
+    },
+    "id": {
+      "examples": [
+        1
+      ],
+      "type": "integer"
+    },
+    "name": {
+      "examples": [
+        "Desk lamp"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name"
+  ],
+  "type": "object"
+}

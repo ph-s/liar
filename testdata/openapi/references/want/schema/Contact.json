@@ -1,0 +1,29 @@
+{
+  "$id": "Contact.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "properties": {
+        "email": {
+          "format": "email",
+          "type": "string"
+        }
+      },
+      "required": [
+        "email"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "phone": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "phone"
+      ],
+      "type": "object"
+    }
+  ]
+}

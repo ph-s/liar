@@ -1,0 +1,13 @@
+{
+  "$id": "TaskEnvelope.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "data": {
+      "$ref": "Task.json"
+    }
+  },
+  "required": [
+    "data"
+  ],
+  "type": "object"
+}

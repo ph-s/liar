@@ -1,0 +1,55 @@
+[
+  {
+    "name": "v4 is md5 of the seed with the version and variant set",
+    "expr": "uuid.v4(1)",
+    "want": "c4ca4238-a0b9-4382-8dcc-509a6f75849b"
+  },
+  {
+    "name": "v4 is what plain Jsonnet computes from std.md5 and std.toString",
+    "expr": "local h(seed) = std.md5(std.toString(seed)); local hexd = '0123456789abcdef'; local set(x, i, c) = x[:i] + c + x[i + 1:]; local variant(c) = hexd[8 + std.parseHex(c) % 4]; local raw(seed) = set(set(h(seed), 12, '4'), 16, variant(h(seed)[16])); local fmt(x) = std.join('-', [x[0:8], x[8:12], x[12:16], x[16:20], x[20:32]]); std.all([uuid.v4(s) == fmt(raw(s)) for s in [0, 1, 42, -7, 1.5, 1e6, 'user-1', '']])",
+    "want": true
+  },
+  {
+    "name": "a number and its string give the same uuid",
+    "expr": "uuid.v4(42) == uuid.v4('42')",
+    "want": true
+  },
+  {
+    "name": "different seeds give different uuids",
+    "expr": "std.length(std.set([uuid.v4(i) for i in std.range(1, 500)])) == 500",
+    "want": true
+  },
+  {
+    "name": "v4 has version 4 and the RFC variant",
+    "expr": "local u = uuid.v4('x'); [u[14], std.member('89ab', u[19])]",
+    "want": [
+      "4",
+      true
+    ]
+  },
+  {
+    "name": "v4 wants a number or a string",
+    "expr": "uuid.v4(null)",
+    "error": "std.native('uuid.v4'): seed must be a number or a string, got null"
+  },
+  {
+    "name": "v5 is RFC 9562's example",
+    "expr": "uuid.v5(uuid.namespace.dns, 'www.example.com')",
+    "want": "2ed6657d-e927-568b-95e1-2665a8aea6a2"
+  },
+  {
+    "name": "v5 reads an upper-case namespace",
+    "expr": "uuid.v5(std.asciiUpper(uuid.namespace.dns), 'www.example.com')",
+    "want": "2ed6657d-e927-568b-95e1-2665a8aea6a2"
+  },
+  {
+    "name": "v5 refuses a namespace that is not a uuid",
+    "expr": "uuid.v5('dns', 'x')",
+    "error": "std.native('uuid.v5'): namespace: \"dns\" is not a UUID"
+  },
+  {
+    "name": "v5 wants a string name",
+    "expr": "uuid.v5(uuid.namespace.url, 1)",
+    "error": "std.native('uuid.v5'): name must be a string, got number"
+  }
+]

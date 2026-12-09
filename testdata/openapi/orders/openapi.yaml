@@ -1,0 +1,544 @@
+openapi: 3.1.0
+info:
+  title: Order Management API
+  version: 1.4.0
+  description: |
+    Customers, the products they buy, and their orders.
+
+    Every amount is an integer number of euro cents. Every error response is an `Error`.
+    A list answers one page of `items`, with `total` counting every match across all pages.
+servers:
+  - url: https://api.orders.test
+tags:
+  - name: customers
+  - name: products
+  - name: orders
+paths:
+  /customers:
+    get:
+      tags: [customers]
+      operationId: listCustomers
+      summary: List customers
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Offset'
+        - name: tier
+          in: query
+          description: Only customers of this tier.
+          schema:
+            $ref: '#/components/schemas/Tier'
+        - name: country
+          in: query
+          description: Only customers in this country, an ISO 3166-1 alpha-2 code.
+          schema:
+            type: string
+            pattern: '^[A-Z]{2}$'
+      responses:
+        '200':
+          description: One page of customers, in ascending `id` order.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerList'
+        '400':
+          description: A query parameter is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /customers/{customerId}:
+    parameters:
+      - name: customerId
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags: [customers]
+      operationId: getCustomer
+      summary: Get a customer
+      responses:
+        '200':
+          description: The customer.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '404':
+          description: No customer has this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /products:
+    get:
+      tags: [products]
+      operationId: listProducts
+      summary: List products
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Offset'
+        - name: category
+          in: query
+          description: Only products in this category.
+          schema:
+            $ref: '#/components/schemas/Category'
+      responses:
+        '200':
+          description: One page of products, in ascending `id` order.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+        '400':
+          description: A query parameter is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /products/{productId}:
+    parameters:
+      - name: productId
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags: [products]
+      operationId: getProduct
+      summary: Get a product
+      responses:
+        '200':
+          description: The product.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '404':
+          description: No product has this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /orders:
+    get:
+      tags: [orders]
+      operationId: listOrders
+      summary: List orders
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Offset'
+        - name: status
+          in: query
+          description: |
+            Only orders in this status. The mobile app (2.x) still sends this filter in an
+            older spelling, which the API accepts as well.
+          schema:
+            $ref: '#/components/schemas/OrderStatus'
+        - name: customer_id
+          in: query
+          description: Only this customer's orders. A customer that does not exist has none.
+          schema:
+            type: integer
+            minimum: 1
+        - name: sort
+          in: query
+          description: |
+            The field to order by, prefixed with `-` for descending. Orders that tie on it are
+            in ascending `id` order, in either direction.
+          schema:
+            type: string
+            enum: [placed_at, -placed_at, total_cents, -total_cents, customer_id, -customer_id, id, -id]
+            default: -placed_at
+      responses:
+        '200':
+          description: One page of orders.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderList'
+        '400':
+          description: A query parameter is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags: [orders]
+      operationId: createOrder
+      summary: Place an order
+      description: |
+        The new order is `pending`, placed now, and each line's `unit_price_cents` is its
+        product's `price_cents`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreate'
+      responses:
+        '201':
+          description: The order was created.
+          headers:
+            Location:
+              description: The new order's URL, `/orders/{orderId}`.
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: The body is not valid JSON, or breaks `OrderCreate`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: The body names a customer or a product that does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /orders/summary:
+    get:
+      tags: [orders]
+      operationId: getOrderSummary
+      summary: Count orders and revenue
+      parameters:
+        - name: customer_id
+          in: query
+          description: Only this customer's orders.
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: The summary.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderSummary'
+        '400':
+          description: A query parameter is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /orders/{orderId}:
+    parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags: [orders]
+      operationId: getOrder
+      summary: Get an order
+      responses:
+        '200':
+          description: The order.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '404':
+          description: No order has this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    patch:
+      tags: [orders]
+      operationId: updateOrder
+      summary: Change an order's status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderUpdate'
+      responses:
+        '200':
+          description: The order, as it now is.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: The body is not valid JSON, or breaks `OrderUpdate`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: No order has this id.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      description: How many items a page holds.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    Offset:
+      name: offset
+      in: query
+      description: How many matching items to skip before the page starts.
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+  schemas:
+    Tier:
+      type: string
+      enum: [standard, silver, gold]
+    Category:
+      type: string
+      enum: [electronics, books, home, garden, toys, sports]
+    OrderStatus:
+      type: string
+      enum: [pending, paid, shipped, cancelled]
+    Customer:
+      type: object
+      required: [id, name, email, tier, country, created_at]
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          readOnly: true
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        email:
+          type: string
+          format: email
+        tier:
+          $ref: '#/components/schemas/Tier'
+        country:
+          type: string
+          pattern: '^[A-Z]{2}$'
+          description: ISO 3166-1 alpha-2.
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      example:
+        id: 1
+        name: Alice Archer
+        email: alice.archer@example.com
+        tier: gold
+        country: GB
+        created_at: '2023-02-14T09:30:00Z'
+    Product:
+      type: object
+      required: [id, sku, name, category, price_cents, stock]
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          readOnly: true
+        sku:
+          type: string
+          pattern: '^[A-Z]{3}-[0-9]{4}$'
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        category:
+          $ref: '#/components/schemas/Category'
+        price_cents:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+        stock:
+          type: integer
+          minimum: 0
+      example:
+        id: 1
+        sku: ELE-1001
+        name: Noise-cancelling headphones
+        category: electronics
+        price_cents: 24900
+        stock: 37
+    OrderLine:
+      type: object
+      required: [product_id, quantity, unit_price_cents]
+      properties:
+        product_id:
+          type: integer
+          minimum: 1
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 100
+        unit_price_cents:
+          type: integer
+          minimum: 1
+    Order:
+      type: object
+      required: [id, customer_id, status, placed_at, lines, total_cents]
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          readOnly: true
+        customer_id:
+          type: integer
+          minimum: 1
+        status:
+          $ref: '#/components/schemas/OrderStatus'
+        placed_at:
+          type: string
+          format: date-time
+          readOnly: true
+        lines:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/OrderLine'
+        total_cents:
+          type: integer
+          minimum: 0
+          readOnly: true
+          description: The sum of `quantity` × `unit_price_cents` over the lines.
+      example:
+        id: 1
+        customer_id: 1
+        status: paid
+        placed_at: '2024-05-03T14:12:00Z'
+        lines:
+          - product_id: 1
+            quantity: 1
+            unit_price_cents: 24900
+        total_cents: 24900
+    OrderLineCreate:
+      type: object
+      required: [product_id, quantity]
+      properties:
+        product_id:
+          type: integer
+          minimum: 1
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 100
+    OrderCreate:
+      type: object
+      required: [customer_id, lines]
+      properties:
+        customer_id:
+          type: integer
+          minimum: 1
+        lines:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/OrderLineCreate'
+    OrderUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          $ref: '#/components/schemas/OrderStatus'
+    CustomerList:
+      type: object
+      required: [items, total, limit, offset]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Customer'
+        total:
+          type: integer
+          minimum: 0
+        limit:
+          type: integer
+          minimum: 1
+        offset:
+          type: integer
+          minimum: 0
+    ProductList:
+      type: object
+      required: [items, total, limit, offset]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+        total:
+          type: integer
+          minimum: 0
+        limit:
+          type: integer
+          minimum: 1
+        offset:
+          type: integer
+          minimum: 0
+    OrderList:
+      type: object
+      required: [items, total, limit, offset]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Order'
+        total:
+          type: integer
+          minimum: 0
+        limit:
+          type: integer
+          minimum: 1
+        offset:
+          type: integer
+          minimum: 0
+    OrderSummary:
+      type: object
+      required: [order_count, by_status, revenue_cents]
+      properties:
+        order_count:
+          type: integer
+          minimum: 0
+        by_status:
+          type: object
+          required: [pending, paid, shipped, cancelled]
+          properties:
+            pending:
+              type: integer
+              minimum: 0
+            paid:
+              type: integer
+              minimum: 0
+            shipped:
+              type: integer
+              minimum: 0
+            cancelled:
+              type: integer
+              minimum: 0
+        revenue_cents:
+          type: integer
+          minimum: 0
+          description: The sum of `total_cents` over the orders that are not `cancelled`.
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          minLength: 1
+        message:
+          type: string
+          minLength: 1

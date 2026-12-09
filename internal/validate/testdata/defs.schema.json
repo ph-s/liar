@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["order"],
+  "properties": { "order": { "$ref": "#/$defs/order" } },
+  "$defs": {
+    "order": {
+      "type": "object",
+      "required": ["id", "total"],
+      "properties": {
+        "id": { "type": "integer" },
+        "total": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

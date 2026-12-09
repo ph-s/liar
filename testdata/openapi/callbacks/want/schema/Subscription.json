@@ -1,0 +1,22 @@
+{
+  "$id": "Subscription.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "callbackUrl": {
+      "format": "uri",
+      "type": "string"
+    },
+    "id": {
+      "readOnly": true,
+      "type": "integer"
+    },
+    "topic": {
+      "example": "orders",
+      "type": "string"
+    }
+  },
+  "required": [
+    "topic"
+  ],
+  "type": "object"
+}

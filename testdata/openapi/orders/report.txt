@@ -1,0 +1,11 @@
+stateful Order at /orders and /orders/{orderId}, keyed by id (a create without one takes the next integer), from data/Order.json: GET /orders lists (pages by limit and offset; sorts by sort, -placed_at when none is asked for, ties in ascending id, liar's choice); POST /orders creates; GET /orders/{orderId} reads; PATCH /orders/{orderId} merges; on POST /orders the mock does not compute lines[].unit_price_cents, status, total_cents
+stateless GET /customers: the resource at /customers and /customers/{customerId} is not stateful: nothing on /customers or /customers/{customerId} writes a Customer
+stateless GET /customers/{customerId}: the resource at /customers and /customers/{customerId} is not stateful: nothing on /customers or /customers/{customerId} writes a Customer
+stateless GET /orders/summary: it is on no resource's paths
+stateless GET /products: the resource at /products and /products/{productId} is not stateful: nothing on /products or /products/{productId} writes a Product
+stateless GET /products/{productId}: the resource at /products and /products/{productId} is not stateful: nothing on /products or /products/{productId} writes a Product
+to do on POST /orders: set lines[].unit_price_cents, status and total_cents here.
+to do on POST /orders: when the body names a customer or a product that does not exist, return '422'.
+to do on GET /orders/summary: use customer_id in this answer.
+liar's own 400, 404, 405 and 413 answer as Error, with liar's message in message
+6 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

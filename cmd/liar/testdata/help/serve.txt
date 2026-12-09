@@ -1,0 +1,122 @@
+liar serve: run the mock server.
+
+liar serve serves a liar file over HTTP: by default the first that exists of
+liar.jsonnet, liar.json, .liar/liar.jsonnet and .liar/liar.json. A
+router named .json is plain JSON, and nothing in it runs. It prints "liar: listening on
+<address>" and logs each request on stderr, and rebuilds when the router or
+anything it imports changes.
+
+It listens on 127.0.0.1:8080; --port changes the port, and --host 0.0.0.0
+lets other machines reach the mock.
+
+A router that does not load does not stop the server: every request is
+answered with its error as a 500 until the file is fixed. --strict is for CI,
+where that is the wrong behaviour: under it, a router's error ends the
+server, at startup or at a later request, and exits 3. A router that does
+not exist yet is the same, and each request is still logged, so the log
+shows what a client sends before any route does; an OpenAPI spec in the
+folder is named, with the liar import command that writes a mock of it. A
+request that a route rejects with http.reject also ends it, after its 500,
+and exits 5, so a job tells "the client sent the wrong thing" from "the
+mock is broken" by the code alone. An internal error, which is a bug in liar
+and not in the router, also ends it, after its 500, and exits 1.
+
+Exit codes: 0 stopped by Ctrl-C or SIGTERM, 1 a failure on liar's side, the
+port already in use and an internal error under --strict included, 2 usage,
+3 under --strict, a router that is missing or does not load, at startup or
+later, 5 under --strict, a route rejected a request.
+
+Usage:
+  liar serve [file] [flags]
+
+Server flags:
+      --host address         listen on this address; 0.0.0.0 accepts connections
+                             from other machines (default 127.0.0.1)
+                             [$LIAR_HOST]
+      --port port            listen on this port; 0 for any free one, which the
+                             listening line names (default 8080) [$LIAR_PORT]
+      --strict               end the server on a router's error, at startup or
+                             at a later request, which still gets the error as
+                             its 500, and exit 3; or on a request a route
+                             rejected, and exit 5; or on an internal error of
+                             liar's, and exit 1 [$LIAR_STRICT]
+  -q, --quiet                do not log requests [$LIAR_QUIET]
+  -v, --verbose              log each request's headers, bodies and std.trace
+                             output as one block; prints Authorization and every
+                             other header verbatim, so keep it to a loopback
+                             mock; cannot be combined with --quiet
+                             [$LIAR_VERBOSE]
+      --no-reload            do not watch the liar file and its imports; serve
+                             the snapshot loaded at startup [$LIAR_NO_RELOAD]
+      --cors-none            answer no CORS preflight and add no CORS headers;
+                             by default a browser app on a loopback origin, such
+                             as http://localhost:3000, can call the mock and a
+                             page from any other site cannot; cannot be combined
+                             with --cors-any [$LIAR_CORS_NONE]
+      --cors-any             answer CORS for a browser app on every origin, not
+                             only loopback, so any web page that can reach the
+                             mock can read its routes, though never /_liar/;
+                             cannot be combined with --cors-none
+                             [$LIAR_CORS_ANY]
+      --send-to host         let a route's send reach this host as well as
+                             loopback, on any port, or on one as host:port such
+                             as app:3000; comma-separated or repeated
+                             [$LIAR_SEND_TO]
+      --send-to-any          let a route's send reach every host, not only
+                             loopback; cannot be combined with --send-to
+                             [$LIAR_SEND_TO_ANY]
+
+TLS flags:
+      --tls                  serve https with a self-signed certificate
+                             generated at startup, for localhost, 127.0.0.1 and
+                             ::1; clients must skip verification (curl -k), or
+                             use --tls-ca for a certificate they can trust
+                             [$LIAR_TLS]
+      --tls-cert file        serve https with this PEM certificate file, e.g.
+                             one from mkcert; needs --tls-key [$LIAR_TLS_CERT]
+      --tls-key file         the PEM private key file for --tls-cert
+                             [$LIAR_TLS_KEY]
+      --tls-ca file          serve https with a certificate signed from this PEM
+                             certificate authority file for whatever host name a
+                             client asks for, e.g. mkcert's rootCA.pem, so a
+                             client trusting it verifies any name it reaches the
+                             mock by; needs --tls-ca-key [$LIAR_TLS_CA]
+      --tls-ca-key file      the PEM private key file for --tls-ca
+                             [$LIAR_TLS_CA_KEY]
+
+Evaluation flags:
+      --var name=value       bind std.extVar('name') to the string value, given
+                             as name=value; repeatable [$LIAR_VAR_<name>]
+      --var-file name=file   bind std.extVar('name') to the value of file, which
+                             is evaluated as Jsonnet (JSON is Jsonnet), not read
+                             as text; given as name=file, the path relative to
+                             where liar runs; repeatable [$LIAR_VAR_FILE_<name>]
+      --timeout d            stop a request's evaluation after this long and
+                             answer 504, and bound loading the router the same
+                             way, as a duration d such as 5s; 0 for no timeout
+                             (default 30s) [$LIAR_TIMEOUT]
+      --clock instant        what time.now() answers and jwt.verify checks exp
+                             and nbf against, frozen at an RFC 3339 instant;
+                             start freezes it when liar starts, and real follows
+                             the machine's clock, so a route that reads it no
+                             longer answers the same request with the same bytes
+                             (default 2025-04-01T12:34:56Z) [$LIAR_CLOCK]
+
+Flags:
+  -h, --help                 help for serve
+
+Environment:
+  A flag with a variable in brackets after it can also be set by that variable.
+  The command line wins over a variable, and an empty variable is unset; a LIAR_
+  variable liar does not read is a warning.
+
+  A flag on the command line also sets aside the variables of the flags it
+  cannot be combined with: --quiet and --verbose; --tls, --tls-cert, --tls-key,
+  --tls-ca and --tls-ca-key; --cors-none and --cors-any; --send-to and
+  --send-to-any.
+
+  LIAR_VAR_<name> and LIAR_VAR_FILE_<name> bind std.extVar('<name>'), the name
+  as written, case kept; a variable starting LIAR_VAR_FILE_ is always a file.
+  --var and --var-file on the command line win name by name.
+
+  LIAR_FILE is the file when none is named, ahead of the default liar files.

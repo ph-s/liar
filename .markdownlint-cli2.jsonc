@@ -1,0 +1,15 @@
+// What `just lint` runs over: every Markdown file git does not ignore, which leaves out the
+// agent worktrees and what the Playwright MCP server saves. The rules are in
+// .markdownlint.jsonc, which the editor extension reads too.
+{
+  "gitignore": true,
+  "globs": ["**/*.md"],
+  "ignores": [
+    // Test fixtures: their text is the input a test expects, faults included.
+    "cmd/liar/testdata/**",
+    // Sample data a mock serves; code.md holds a fence without a language on purpose.
+    "examples/**/data/**",
+    // The Contributor Covenant, as its authors wrote it.
+    "CODE_OF_CONDUCT.md"
+  ]
+}

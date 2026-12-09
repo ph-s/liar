@@ -1,0 +1,34 @@
+GET /authors as walked: 200
+GET /authors Prefer: code=200: 200
+GET /authors Prefer: code=418: 400
+GET /authors?sort=not-in-the-enum bad query sort: 400
+GET /authors?direction=not-in-the-enum bad query direction: 400
+GET /books as walked: 200
+GET /books Prefer: code=200: 200
+GET /books Prefer: code=418: 400
+GET /books?sort=not-in-the-enum bad query sort: 400
+GET /books/1 as walked: 200
+GET /books/1 Prefer: code=200: 200
+GET /books/1 Prefer: code=404: 404
+GET /books/1 Prefer: code=418: 400
+GET /books/abc bad path id: 404
+GET /chapters as walked: 200
+GET /chapters Prefer: code=200: 200
+GET /chapters Prefer: code=418: 400
+GET /chapters?order=not-in-the-enum bad query order: 400
+GET /shelves as walked: 200
+GET /shelves Prefer: code=200: 200
+GET /shelves Prefer: code=418: 400
+GET /shelves?sort=not-in-the-enum bad query sort: 400
+GET /tags as walked: 200
+GET /tags Prefer: code=200: 200
+GET /tags Prefer: code=418: 400
+GET /tags?sort_by=not-in-the-enum bad query sort_by: 400
+GET /views as walked: 200
+GET /views Prefer: code=200: 200
+GET /views Prefer: code=418: 400
+GET /views?direction=not-in-the-enum bad query direction: 400
+POST /books as walked: 201
+POST /books Prefer: code=201: 201
+POST /books Prefer: code=418: 400
+POST /books body []: 400

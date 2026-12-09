@@ -1,0 +1,17 @@
+[
+  {
+    "name": "an instance that holds has no violations",
+    "expr": "schema.validate({ type: 'object', required: ['sku'] }, { sku: 'A1' })",
+    "want": []
+  },
+  {
+    "name": "each violation is located in the instance",
+    "expr": "schema.validate({ type: 'object', required: ['sku'], properties: { qty: { type: 'integer', minimum: 1 } } }, { qty: 0 })",
+    "want": ["$: required: missing properties: [\"sku\"]", "$.qty: minimum: 0/1 is less than 1.000000"]
+  },
+  {
+    "name": "a remote $ref is an error, never a fetch",
+    "expr": "schema.validate({ '$ref': 'https://example.com/s.json' }, {})",
+    "error": "https://example.com/s.json"
+  }
+]

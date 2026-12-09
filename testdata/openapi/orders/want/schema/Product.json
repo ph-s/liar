@@ -1,0 +1,49 @@
+{
+  "$id": "Product.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "example": {
+    "category": "electronics",
+    "id": 1,
+    "name": "Noise-cancelling headphones",
+    "price_cents": 24900,
+    "sku": "ELE-1001",
+    "stock": 37
+  },
+  "properties": {
+    "category": {
+      "$ref": "Category.json"
+    },
+    "id": {
+      "minimum": 1,
+      "readOnly": true,
+      "type": "integer"
+    },
+    "name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "type": "string"
+    },
+    "price_cents": {
+      "maximum": 1000000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "sku": {
+      "pattern": "^[A-Z]{3}-[0-9]{4}$",
+      "type": "string"
+    },
+    "stock": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "sku",
+    "name",
+    "category",
+    "price_cents",
+    "stock"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,256 @@
+openapi: 3.2.0
+# A $ref that names the spec by this URI, absolute or relative to it, is a reference inside
+# this file.
+$self: https://example.com/catalogue/openapi.yaml
+info: { title: Catalogue, version: "1" }
+paths:
+  /books:
+    get:
+      operationId: listBooks
+      tags: [Books]
+      parameters:
+        - name: author
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: every book
+          content:
+            # A 3.2 media type from components, followed as the inline one it replaces was.
+            application/json: { $ref: "#/components/mediaTypes/BookList" }
+    # QUERY reads its filter from the body, as a GET with one would.
+    query:
+      operationId: searchBooks
+      tags: [Books]
+      parameters:
+        # A 3.2 location: the whole query string as one value, decoded as a form.
+        - name: q
+          in: querystring
+          content:
+            application/x-www-form-urlencoded:
+              schema:
+                type: object
+                properties:
+                  page: { type: integer, minimum: 1 }
+                  tag: { type: array, items: { type: string, minLength: 2 } }
+      requestBody:
+        required: true
+        content:
+          application/json: { $ref: "#/components/mediaTypes/SearchBody" }
+      responses:
+        "200":
+          description: the books the search finds
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Book" } }
+        "422":
+          description: not a search
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+    # A 3.2 method outside the fixed fields, served under its own name.
+    additionalOperations:
+      PURGE:
+        operationId: purgeBooks
+        responses:
+          "204": { description: purged }
+  /books/{isbn}:
+    get:
+      operationId: getBook
+      tags: [Books]
+      parameters:
+        - { name: isbn, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: one book
+          content:
+            application/json:
+              schema: { $ref: "https://example.com/catalogue/openapi.yaml#/components/schemas/Book" }
+              examples:
+                # The data form wins over the serialized one.
+                hobbit:
+                  dataValue: { isbn: "9780547928227", title: The Hobbit, author: J. R. R. Tolkien }
+                  serializedValue: '{"isbn":"0","title":"Not Dune","author":"nobody"}'
+        "404":
+          description: no such book
+          content:
+            application/problem+json:
+              schema: { $ref: "openapi.yaml#/components/schemas/Problem" }
+    additionalOperations:
+      # A method name is sent as it is spelt.
+      LOCK:
+        operationId: lockBook
+        responses:
+          "200":
+            description: locked
+            content:
+              application/json:
+                schema: { type: object, properties: { locked: { type: boolean } } }
+                examples:
+                  # Only the serialized form is given, so it is read back as JSON.
+                  locked: { serializedValue: '{"locked":true}' }
+      # The get field declares GET, so this one is skipped.
+      GET:
+        operationId: getBookAgain
+        responses:
+          "200": { description: one book }
+  /health:
+    get:
+      operationId: health
+      responses:
+        "200":
+          description: up
+          content:
+            text/plain:
+              examples:
+                up: { serializedValue: ok }
+  # Each item of a sequential media type is drawn from itemSchema, and the response streams.
+  /events:
+    get:
+      operationId: bookEvents
+      responses:
+        "200":
+          description: a server-sent event for each book that changes
+          content:
+            # itemSchema is the whole event, as OpenAPI 3.2's own example has it: its fields are
+            # the event's, and an alternative says what its data holds.
+            text/event-stream:
+              itemSchema:
+                type: object
+                required: [data]
+                properties:
+                  event: { type: string }
+                  data: { type: string }
+                  retry: { type: integer, minimum: 1000, maximum: 5000 }
+                  id: { type: string }
+                oneOf:
+                  - properties:
+                      event: { const: changed }
+                      data:
+                        contentMediaType: application/json
+                        contentSchema: { $ref: "#/components/schemas/Book" }
+                  - properties:
+                      event: { const: note }
+                      data: { type: string }
+  /feed:
+    get:
+      operationId: bookFeed
+      responses:
+        "200":
+          description: one book a line
+          content:
+            application/jsonl:
+              itemSchema: { $ref: "#/components/schemas/Book" }
+  /log:
+    get:
+      operationId: bookLog
+      responses:
+        "200":
+          description: a line of text at a time
+          content:
+            text/plain:
+              itemSchema: { type: string, enum: ["checked out\n", "returned\n"] }
+  /seq:
+    get:
+      operationId: bookSequence
+      responses:
+        "200":
+          description: a JSON text sequence, a book each
+          content:
+            application/json-seq:
+              itemSchema: { $ref: "#/components/schemas/Book" }
+  # Neither is streamed, and the report says why.
+  /parts:
+    get:
+      operationId: bookParts
+      responses:
+        "200":
+          description: a part for each book
+          content:
+            multipart/mixed:
+              itemSchema: { $ref: "#/components/schemas/Book" }
+  /counts:
+    get:
+      operationId: bookCounts
+      responses:
+        "200":
+          description: a count at a time
+          content:
+            text/plain:
+              itemSchema: { type: integer }
+  /editions:
+    post:
+      operationId: addEdition
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Edition" }
+      responses:
+        "201":
+          description: added
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Edition" }
+        "422": { description: not an edition }
+components:
+  mediaTypes:
+    BookList:
+      schema: { type: array, items: { $ref: "#/components/schemas/Book" } }
+      example:
+        - { isbn: "9780441013593", title: Dune, author: Frank Herbert }
+        - { isbn: "9780141439518", title: Emma, author: Jane Austen }
+    # A media type that is only a reference to another is followed to it.
+    SearchBody: { $ref: "#/components/mediaTypes/Search" }
+    Search:
+      schema: { $ref: "#/components/schemas/Search" }
+  schemas:
+    Book:
+      type: object
+      required: [isbn, title, author]
+      properties:
+        isbn: { type: string }
+        title: { type: string }
+        author: { type: string }
+    Search:
+      type: object
+      required: [text]
+      additionalProperties: false
+      properties:
+        text: { type: string, minLength: 1 }
+        limit: { type: integer, minimum: 1 }
+    Problem:
+      type: object
+      required: [title]
+      properties:
+        title: { type: string }
+        detail: { type: string }
+    # A format the mapping does not name, or none, is an OtherEdition.
+    Edition:
+      oneOf:
+        - { $ref: "#/components/schemas/Paperback" }
+        - { $ref: "#/components/schemas/Audiobook" }
+      discriminator:
+        propertyName: format
+        mapping:
+          paper: "#/components/schemas/Paperback"
+          audio: "#/components/schemas/Audiobook"
+        defaultMapping: "#/components/schemas/OtherEdition"
+    Paperback:
+      type: object
+      required: [format, pages]
+      properties:
+        format: { type: string }
+        pages: { type: integer, minimum: 1, example: 412 }
+    Audiobook:
+      type: object
+      required: [format, minutes]
+      properties:
+        format: { type: string }
+        minutes: { type: integer, minimum: 1, example: 1260 }
+    OtherEdition:
+      type: object
+      required: [note]
+      properties:
+        format: { type: string, example: ebook }
+        note: { type: string, minLength: 1, example: a format of its own }

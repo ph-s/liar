@@ -1,0 +1,16 @@
+Generate the autocompletion script for liar for the specified shell.
+See each sub-command's help for details on how to use the generated script.
+
+Usage:
+  liar completion [flags]
+
+Commands:
+  bash       Generate the autocompletion script for bash
+  zsh        Generate the autocompletion script for zsh
+  fish       Generate the autocompletion script for fish
+  powershell Generate the autocompletion script for powershell
+
+Flags:
+  -h, --help   help for completion
+
+Run 'liar completion <command> --help' for a command's flags.

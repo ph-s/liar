@@ -1,0 +1,5 @@
+[
+  { "id": 1, "customer_id": 1, "status": "paid", "placed_at": "2024-05-03T14:12:00Z", "lines": [{ "product_id": 1, "quantity": 1, "unit_price_cents": 24900 }], "total_cents": 24900 },
+  { "id": 2, "customer_id": 2, "status": "pending", "placed_at": "2024-06-01T08:00:00Z", "lines": [{ "product_id": 2, "quantity": 2, "unit_price_cents": 450 }], "total_cents": 900 },
+  { "id": 3, "customer_id": 1, "status": "shipped", "placed_at": "2024-04-20T17:45:00Z", "lines": [{ "product_id": 2, "quantity": 2, "unit_price_cents": 450 }], "total_cents": 900 }
+]

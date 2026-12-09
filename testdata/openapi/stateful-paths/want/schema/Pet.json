@@ -1,0 +1,24 @@
+{
+  "$id": "Pet.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "example": 1,
+      "readOnly": true,
+      "type": "integer"
+    },
+    "name": {
+      "example": "Rex",
+      "type": "string"
+    },
+    "ownerId": {
+      "example": 1,
+      "readOnly": true,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "type": "object"
+}

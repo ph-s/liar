@@ -1,0 +1,19 @@
+{
+  "$id": "Customer.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "email": {
+      "example": "a@example.com",
+      "type": "string"
+    },
+    "id": {
+      "example": "cus_1",
+      "readOnly": true,
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

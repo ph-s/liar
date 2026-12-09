@@ -1,0 +1,19 @@
+{
+  "$id": "Owner.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "example": 1,
+      "readOnly": true,
+      "type": "integer"
+    },
+    "name": {
+      "example": "Alice",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "type": "object"
+}

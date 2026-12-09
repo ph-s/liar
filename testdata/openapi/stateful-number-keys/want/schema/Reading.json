@@ -1,0 +1,24 @@
+{
+  "$id": "Reading.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "minimum": 1,
+      "readOnly": true,
+      "type": "integer"
+    },
+    "stationId": {
+      "minimum": 1,
+      "type": "number"
+    },
+    "value": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "id",
+    "stationId",
+    "value"
+  ],
+  "type": "object"
+}

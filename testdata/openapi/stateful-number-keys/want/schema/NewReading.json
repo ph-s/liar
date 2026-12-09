@@ -1,0 +1,13 @@
+{
+  "$id": "NewReading.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "value": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "type": "object"
+}

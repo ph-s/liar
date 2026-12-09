@@ -1,0 +1,15 @@
+{
+  "$id": "Apple.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "readOnly": true,
+      "type": "integer"
+    },
+    "variety": {
+      "example": "gala",
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

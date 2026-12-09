@@ -1,0 +1,4 @@
+stateful AuthorResource at /authors and /authors/{id}, keyed by id (a create without one takes the next integer, as a string), from data/AuthorResource.json: GET /authors lists; POST /authors creates; GET /authors/{id} reads; DELETE /authors/{id} removes
+stateful Note at /notes and /notes/{noteId}, keyed by id (a create without one takes the next integer), from data/Note.json: GET /notes lists; POST /notes creates; GET /notes/{noteId} reads; PUT /notes/{noteId} replaces; DELETE /notes/{noteId} removes
+stateful Task at /tasks and /tasks/{taskId}, keyed by id (a create without one takes the next integer), from data/Task.json: GET /tasks lists; POST /tasks creates; GET /tasks/{taskId} reads; PATCH /tasks/{taskId} merges; DELETE /tasks/{taskId} removes
+3 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

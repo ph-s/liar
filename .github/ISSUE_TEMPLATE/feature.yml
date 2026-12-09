@@ -1,0 +1,33 @@
+name: Feature
+description: A change to what liar does.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        liar is small on purpose. Say what you are trying to do before how you would have liar do it; a change to what mocks and scripts are built on (the envelope, the `Liar` markers, exit codes, the built-in libraries) is a decision, not a patch. Describe the problem and do not attach a patch: the maintainer writes every change from the report.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What you are trying to do
+      description: The mock you want to write, and what stops you.
+    validations:
+      required: true
+  - type: textarea
+    id: router
+    attributes:
+      label: The liar file you would write
+      description: What it would look like if liar did this, or the nearest thing that works today.
+      render: jsonnet
+  - type: textarea
+    id: request
+    attributes:
+      label: The request and the answer you want
+      description: The request a client sends and what comes back.
+      render: sh
+  - type: textarea
+    id: instead
+    attributes:
+      label: What you do today instead
+    validations:
+      required: true

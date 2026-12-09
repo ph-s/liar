@@ -1,0 +1,71 @@
+# Request examples of each form liar import proposes as example cases: the example field, a
+# named example given as value, one given as serializedValue, and one its own schema refuses.
+# Written for these tests.
+openapi: 3.2.0
+info:
+  title: Notes
+  version: "1"
+paths:
+  /notes:
+    get:
+      tags: [notes]
+      operationId: listNotes
+      responses:
+        "200":
+          description: every note
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Note" } } } }
+    post:
+      tags: [notes]
+      operationId: addNote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Note" }
+            examples:
+              short: { value: { text: hello } }
+              serialized: { serializedValue: '{"text": "from the wire"}' }
+              empty: { summary: a text the schema refuses, value: { text: "" } }
+      responses:
+        "201":
+          description: added
+          content: { application/json: { schema: { $ref: "#/components/schemas/Note" } } }
+        "400":
+          description: not a note
+  /notes/{noteId}:
+    parameters: [{ name: noteId, in: path, required: true, schema: { type: integer } }]
+    get:
+      tags: [notes]
+      operationId: getNote
+      responses:
+        "200":
+          description: one note
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Note" }
+              example: { id: 1, text: first }
+        "404":
+          description: no such note
+    put:
+      tags: [notes]
+      operationId: replaceNote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Note" }
+            example: { text: changed }
+      responses:
+        "200":
+          description: replaced
+          content: { application/json: { schema: { $ref: "#/components/schemas/Note" } } }
+        "404":
+          description: no such note
+components:
+  schemas:
+    Note:
+      type: object
+      required: [text]
+      properties:
+        id: { type: integer, readOnly: true }
+        text: { type: string, minLength: 1 }

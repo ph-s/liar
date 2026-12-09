@@ -1,0 +1,5 @@
+stateless POST /orders: it is on no resource's paths
+stateless GET /products: the resource at /products and /products/{productId} is not stateful: nothing on /products or /products/{productId} writes a Product
+stateless GET /products/{productId}: the resource at /products and /products/{productId} is not stateful: nothing on /products or /products/{productId} writes a Product
+to do on POST /orders: if a later request reads what this request changes, keep the change in the store here.
+2 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

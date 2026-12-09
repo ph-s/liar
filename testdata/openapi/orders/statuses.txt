@@ -1,0 +1,56 @@
+GET /customers as walked: 200
+GET /customers Prefer: code=200: 200
+GET /customers Prefer: code=400: 400
+GET /customers Prefer: code=418: 400
+GET /customers?limit=abc bad query limit: 400
+GET /customers?offset=abc bad query offset: 400
+GET /customers?tier=not-in-the-enum bad query tier: 400
+GET /customers/1 as walked: 200
+GET /customers/1 Prefer: code=200: 200
+GET /customers/1 Prefer: code=404: 404
+GET /customers/1 Prefer: code=418: 400
+GET /customers/abc bad path customerId: 404
+GET /orders as walked: 200
+GET /orders Prefer: code=200: 200
+GET /orders Prefer: code=400: 400
+GET /orders Prefer: code=418: 400
+GET /orders?limit=abc bad query limit: 400
+GET /orders?offset=abc bad query offset: 400
+GET /orders?status=not-in-the-enum bad query status: 400
+GET /orders?customer_id=abc bad query customer_id: 400
+GET /orders?sort=not-in-the-enum bad query sort: 400
+GET /orders/summary as walked: 200
+GET /orders/summary Prefer: code=200: 200
+GET /orders/summary Prefer: code=400: 400
+GET /orders/summary Prefer: code=418: 400
+GET /orders/summary?customer_id=abc bad query customer_id: 400
+GET /orders/1 as walked: 200
+GET /orders/1 Prefer: code=200: 200
+GET /orders/1 Prefer: code=404: 404
+GET /orders/1 Prefer: code=418: 400
+GET /orders/abc bad path orderId: 404
+GET /products as walked: 200
+GET /products Prefer: code=200: 200
+GET /products Prefer: code=400: 400
+GET /products Prefer: code=418: 400
+GET /products?limit=abc bad query limit: 400
+GET /products?offset=abc bad query offset: 400
+GET /products?category=not-in-the-enum bad query category: 400
+GET /products/1 as walked: 200
+GET /products/1 Prefer: code=200: 200
+GET /products/1 Prefer: code=404: 404
+GET /products/1 Prefer: code=418: 400
+GET /products/abc bad path productId: 404
+POST /orders as walked: 201
+POST /orders Prefer: code=201: 201
+POST /orders Prefer: code=400: 400
+POST /orders Prefer: code=422: 422
+POST /orders Prefer: code=418: 400
+POST /orders body []: 400
+PATCH /orders/1 as walked: 200
+PATCH /orders/1 Prefer: code=200: 200
+PATCH /orders/1 Prefer: code=400: 400
+PATCH /orders/1 Prefer: code=404: 404
+PATCH /orders/1 Prefer: code=418: 400
+PATCH /orders/abc bad path orderId: 404
+PATCH /orders/1 body []: 400

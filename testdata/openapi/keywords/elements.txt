@@ -1,0 +1,120 @@
+operation GET /accounts
+  at #/paths/~1accounts/get (line 14)
+  in routes/accounts.jsonnet: a request to it
+response GET /accounts 200 application/json
+  at #/paths/~1accounts/get/responses/200/content/application~1json (line 26)
+  in routes/accounts.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /accounts query roles
+  at #/paths/~1accounts/get/parameters/0 (line 17)
+  in routes/accounts.jsonnet: enough records that roles changes the answer
+parameter GET /accounts header X-Tenant
+  at #/paths/~1accounts/get/parameters/1 (line 18)
+  in routes/accounts.jsonnet: a request whose header X-Tenant breaks its schema, refused
+list GET /accounts filter roles
+  at #/paths/~1accounts/get (line 14)
+  in data/Account.json: records of Account some of which roles leaves out, and a request that sends it
+operation POST /accounts
+  at #/paths/~1accounts/post (line 28)
+  in routes/accounts.jsonnet: a request to it
+response POST /accounts 201 application/json
+  at #/paths/~1accounts/post/responses/201/content/application~1json (line 39)
+  in routes/accounts.jsonnet: a request it answers 201 without Prefer: code=
+response POST /accounts 422 application/problem+json
+  at #/paths/~1accounts/post/responses/422/content/application~1problem+json (line 44)
+  in routes/accounts.jsonnet: a request whose body breaks its schema
+request body POST /accounts application/json
+  at #/paths/~1accounts/post/requestBody/content/application~1json (line 33)
+  in routes/accounts.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /accounts/{accountId}
+  at #/paths/~1accounts~1{accountId}/get (line 49)
+  in routes/accounts.jsonnet: a request to it
+response GET /accounts/{accountId} 200 application/json
+  at #/paths/~1accounts~1{accountId}/get/responses/200/content/application~1json (line 55)
+  in routes/accounts.jsonnet: a request it answers 200 without Prefer: code=
+response GET /accounts/{accountId} 404 application/problem+json
+  at #/paths/~1accounts~1{accountId}/get/responses/404/content/application~1problem+json (line 60)
+  in routes/accounts.jsonnet: a request naming a record that is not there
+parameter GET /accounts/{accountId} path accountId
+  at #/paths/~1accounts~1{accountId}/parameters/0 (line 48)
+  in routes/accounts.jsonnet: a request to it
+operation PUT /accounts/{accountId}
+  at #/paths/~1accounts~1{accountId}/put (line 62)
+  in routes/accounts.jsonnet: a request to it
+response PUT /accounts/{accountId} 200 application/json
+  at #/paths/~1accounts~1{accountId}/put/responses/200/content/application~1json (line 72)
+  in routes/accounts.jsonnet: a request it answers 200 without Prefer: code=
+response PUT /accounts/{accountId} 404
+  at #/paths/~1accounts~1{accountId}/put/responses/404 (line 74)
+  in routes/accounts.jsonnet: a request naming a record that is not there
+request body PUT /accounts/{accountId} application/json
+  at #/paths/~1accounts~1{accountId}/put/requestBody/content/application~1json (line 66)
+  in routes/accounts.jsonnet: a request whose body is application/json, answered as the spec says
+parameter PUT /accounts/{accountId} path accountId
+  at #/paths/~1accounts~1{accountId}/parameters/0 (line 48)
+  in routes/accounts.jsonnet: a request to it
+operation PATCH /accounts/{accountId}
+  at #/paths/~1accounts~1{accountId}/patch (line 76)
+  in routes/accounts.jsonnet: a request to it
+response PATCH /accounts/{accountId} 200 application/json
+  at #/paths/~1accounts~1{accountId}/patch/responses/200/content/application~1json (line 86)
+  in routes/accounts.jsonnet: a request it answers 200 without Prefer: code=
+request body PATCH /accounts/{accountId} application/json
+  at #/paths/~1accounts~1{accountId}/patch/requestBody/content/application~1json (line 80)
+  in routes/accounts.jsonnet: a request whose body is application/json, answered as the spec says
+parameter PATCH /accounts/{accountId} path accountId
+  at #/paths/~1accounts~1{accountId}/parameters/0 (line 48)
+  in routes/accounts.jsonnet: a request to it
+operation DELETE /accounts/{accountId}
+  at #/paths/~1accounts~1{accountId}/delete (line 88)
+  in routes/accounts.jsonnet: a request to it
+response DELETE /accounts/{accountId} 204
+  at #/paths/~1accounts~1{accountId}/delete/responses/204 (line 91)
+  in routes/accounts.jsonnet: a request it answers 204 without Prefer: code=
+parameter DELETE /accounts/{accountId} path accountId
+  at #/paths/~1accounts~1{accountId}/parameters/0 (line 48)
+  in routes/accounts.jsonnet: a request to it
+operation GET /labels
+  at #/paths/~1labels/get (line 114)
+  in routes/labels.jsonnet: a request to it
+response GET /labels 200 application/json
+  at #/paths/~1labels/get/responses/200/content/application~1json (line 120)
+  in routes/labels.jsonnet: a request it answers 200 without Prefer: code=
+operation GET /pets
+  at #/paths/~1pets/get (line 93)
+  in routes/pets.jsonnet: a request to it
+response GET /pets 200 application/json
+  at #/paths/~1pets/get/responses/200/content/application~1json (line 99)
+  in routes/pets.jsonnet: a request it answers 200 without Prefer: code=
+operation POST /pets
+  at #/paths/~1pets/post (line 101)
+  in routes/pets.jsonnet: a request to it
+response POST /pets 200 application/json
+  at #/paths/~1pets/post/responses/200/content/application~1json (line 111)
+  in routes/pets.jsonnet: a request it answers 200 without Prefer: code=
+request body POST /pets application/json
+  at #/paths/~1pets/post/requestBody/content/application~1json (line 105)
+  in routes/pets.jsonnet: a request whose body is application/json, answered as the spec says
+variation Account balance left out
+  at #/components/schemas/Account/properties/balance (line 132)
+  in data/Account.json: a record of Account without balance
+variation Account code left out
+  at #/components/schemas/Account/properties/code (line 130)
+  in data/Account.json: a record of Account without code
+variation Account initials left out
+  at #/components/schemas/Account/properties/initials (line 142)
+  in data/Account.json: a record of Account without initials
+variation Account ratio left out
+  at #/components/schemas/Account/properties/ratio (line 134)
+  in data/Account.json: a record of Account without ratio
+variation Account scores left out
+  at #/components/schemas/Account/properties/scores (line 141)
+  in data/Account.json: a record of Account without scores
+variation Account shares left out
+  at #/components/schemas/Account/properties/shares (line 133)
+  in data/Account.json: a record of Account without shares
+variation Pet kind=cat
+  at #/components/schemas/Pet (line 143)
+  in data/Pet.json: a record of Pet whose kind is cat
+variation Pet kind=dog
+  at #/components/schemas/Pet (line 143)
+  in data/Pet.json: a record of Pet whose kind is dog

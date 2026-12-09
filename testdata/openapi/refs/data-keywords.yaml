@@ -1,0 +1,42 @@
+# Data that happens to look like a reference is data: none of these $refs is followed,
+# checked, or bundled, and an x- extension is data too. The properties named like the
+# keywords or like an extension are schemas, and the default response is a response, so
+# their references are real.
+openapi: 3.1.0
+info: { title: Data, version: "1" }
+paths:
+  /things:
+    get:
+      x-codegen: { $ref: "#/components/schemas/Missing" }
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Thing" }
+              examples:
+                one:
+                  summary: an example object, whose value is data
+                  value: { $ref: "https://example.com/not-a-reference" }
+        default: { $ref: "#/components/responses/Failed" }
+components:
+  responses:
+    Failed: { description: failed }
+  schemas:
+    Thing:
+      type: object
+      x-meta: { owner: { $ref: "#/components/schemas/Missing" } }
+      example: { $ref: "https://example.com/not-a-reference" }
+      examples:
+        - { $ref: "#/components/schemas/Missing" }
+      default: { $ref: "#/components/schemas/Missing" }
+      properties:
+        kind: { const: { $ref: "#/components/schemas/Missing" } }
+        mode: { enum: [{ $ref: "#/components/schemas/Missing" }, plain] }
+        example: { $ref: "#/components/schemas/Other" }
+        default: { $ref: "#/components/schemas/Other" }
+        x-flag: { $ref: "#/components/schemas/Flag" }
+    Flag:
+      type: boolean
+    Other:
+      type: string

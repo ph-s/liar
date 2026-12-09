@@ -1,0 +1,32 @@
+# The third-party packages ./cmd/liar links, on linux, darwin or windows, amd64 or arm64, that import a package
+# able to open a connection or start a process (net, net/http, net/rpc, net/smtp, crypto/tls,
+# os/exec), each with what it imports and why it sends nothing. systest/privacy.sh fails when
+# what the binary links differs from the lines below.
+#
+# A line is added or changed only after the package is read. How to read one is in
+# .claude/skills/privacy-check/SKILL.md.
+
+# The SDK's HTTP and command transports live here. liar builds only its stdio transport
+# (cmd/liar/main.go, cmd/liar/mcpio.go).
+github.com/modelcontextprotocol/go-sdk/mcp: net net/http os/exec
+
+# OAuth for the SDK's HTTP transports, reached only through them. oauthex builds a transport at
+# init and sends nothing until it is called.
+github.com/modelcontextprotocol/go-sdk/auth: net/http
+github.com/modelcontextprotocol/go-sdk/oauthex: net net/http
+
+# net.SplitHostPort only.
+github.com/modelcontextprotocol/go-sdk/internal/util: net
+
+# Linked by the SDK's auth. No request without an HTTP transport.
+golang.org/x/oauth2: net/http
+golang.org/x/oauth2/internal: net/http
+
+# The IP and CIDR flag types: parsing only.
+github.com/spf13/pflag: net
+
+# Linked on windows/arm64 only, by golang.org/x/sys/cpu (through go-jsonnet and segmentio/asm),
+# which calls IsProcessorFeaturePresent. net is for SocketAddress.IP's net.IP return type, a
+# conversion of an address the caller already holds; its init only probes which DLL search flags
+# the system supports.
+golang.org/x/sys/windows: net

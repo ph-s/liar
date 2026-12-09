@@ -1,0 +1,51 @@
+# Every operation answers its errors through `default` alone, with one component schema,
+# Problem: liar's own errors answer in it, liar's message in `Detail` (matched without case),
+# `status` the status.
+openapi: 3.1.0
+info: { title: Errors by default, version: "1" }
+paths:
+  /widgets:
+    get:
+      operationId: listWidgets
+      responses:
+        "200":
+          description: the widgets
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Widget" } }
+        default:
+          description: an error
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Problem" }
+  /widgets/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      operationId: getWidget
+      responses:
+        "200":
+          description: one widget
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Widget" }
+        default:
+          description: an error
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Problem" }
+components:
+  schemas:
+    Widget:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: integer }
+        name: { type: string, example: sprocket }
+    Problem:
+      type: object
+      required: [status, Detail]
+      properties:
+        status: { type: integer, minimum: 400, maximum: 599 }
+        Detail: { type: string }
+        title: { type: string }

@@ -1,0 +1,9 @@
+liar version: print the build version.
+
+Exit codes: 0 ok, 2 usage.
+
+Usage:
+  liar version [flags]
+
+Flags:
+  -h, --help   help for version

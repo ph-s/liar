@@ -1,0 +1,33 @@
+{
+  "name": "liar",
+  "version": "0.0.1",
+  "description": "Skills that run liar's own commands: install liar, start a mock from an example or an OpenAPI spec, take in a new version of the spec, check the mock, and serve it from the binary or a container in place of the real API.",
+  "author": {
+    "name": "ph-s",
+    "url": "https://github.com/ph-s"
+  },
+  "homepage": "https://liar.ph-s.ch/docs/with-the-plugin.html",
+  "repository": "https://github.com/ph-s/liar",
+  "license": "Apache-2.0",
+  "keywords": ["mock", "http", "openapi", "testing", "jsonnet"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "liar",
+    "shortDescription": "Mock APIs from plain config",
+    "longDescription": "Skills that run liar's own commands, so a mock written with them is the mock you would get by hand: install liar, start a mock from an example or an OpenAPI spec, take in a new version of the spec, check the mock, and serve it from the binary or a container in place of the real API.",
+    "developerName": "ph-s",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://liar.ph-s.ch/docs/with-the-plugin.html",
+    "defaultPrompt": [
+      "Write a liar mock from our OpenAPI spec",
+      "Serve the liar mock for my tests",
+      "Take in the new version of the spec"
+    ],
+    "brandColor": "#4c7bcb",
+    "composerIcon": "./assets/icon-light.png",
+    "composerIconDark": "./assets/icon-dark.png",
+    "logo": "./assets/icon-light.png",
+    "logoDark": "./assets/icon-dark.png"
+  }
+}

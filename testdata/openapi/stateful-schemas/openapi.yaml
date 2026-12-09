@@ -1,0 +1,116 @@
+# Separate create and update schemas, joined to the record by their fields and not their
+# names, and the fields the server sets: an integer id, a uuid id, readOnly timestamps from
+# the clock and declared defaults. A body whose field is not what the record's field holds (an
+# id where the record holds the object) is not the record's. Written for these tests.
+openapi: 3.0.3
+info:
+  title: Schemas
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [available, sold] } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Animal" } } } } } }
+    post:
+      operationId: addPet
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/CreateAnimal" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Animal" } } } } }
+  /pets/{petId}:
+    parameters: [{ name: petId, in: path, required: true, schema: { type: integer } }]
+    get:
+      operationId: getPet
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Animal" } } } }, "404": { description: none } }
+    patch:
+      operationId: updatePet
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/ChangeAnimal" } } } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Animal" } } } }, "404": { description: none } }
+  /devices:
+    get:
+      operationId: listDevices
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Device" } } } } } }
+    post:
+      operationId: addDevice
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                group: { type: integer, description: the group's id, where a Device holds the group }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Device" } } } } }
+  /devices/{deviceId}:
+    parameters: [{ name: deviceId, in: path, required: true, schema: { type: integer } }]
+    get:
+      operationId: getDevice
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Device" } } } }, "404": { description: none } }
+    put:
+      operationId: replaceDevice
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Device" } } } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Device" } } } }, "404": { description: none } }
+  /sessions:
+    get:
+      operationId: listSessions
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Session" } } } } } }
+    post:
+      operationId: startSession
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                device: { type: string }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Session" } } } } }
+  /sessions/{sessionId}:
+    parameters: [{ name: sessionId, in: path, required: true, schema: { type: string, format: uuid } }]
+    get:
+      operationId: getSession
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Session" } } } }, "404": { description: none } }
+    delete:
+      operationId: endSession
+      responses: { "204": { description: ended }, "404": { description: none } }
+components:
+  schemas:
+    Animal:
+      type: object
+      required: [id, name, status, createdAt]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        name: { type: string, example: Rex }
+        status: { type: string, enum: [available, sold], default: available }
+        createdAt: { type: string, format: date-time, readOnly: true }
+        bornOn: { type: string, format: date }
+    CreateAnimal:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+        bornOn: { type: string, format: date }
+    ChangeAnimal:
+      type: object
+      properties:
+        name: { type: string, nullable: true }
+        status: { type: string, enum: [available, sold] }
+    Device:
+      type: object
+      required: [name]
+      properties:
+        id: { type: integer, readOnly: true }
+        name: { type: string, example: phone }
+        group: { $ref: "#/components/schemas/Group" }
+    Group:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: integer }
+        name: { type: string, example: lab }
+    Session:
+      type: object
+      required: [id, startedOn]
+      properties:
+        id: { type: string, format: uuid, readOnly: true }
+        device: { type: string, example: phone }
+        startedOn: { type: string, format: date, readOnly: true }

@@ -1,0 +1,558 @@
+/* The talk, present.html, on top of site.css, whose tokens and parts it uses: no colour of its own.
+
+   It has two layouts. The first is a page to scroll, for a reader without the script and for print.
+   The second, under html.presenting, shows one slide on a stage of 1280 by 720 that present.js
+   scales to the window. A slide is laid out once at that size, so it looks the same on a laptop, a
+   projector and a phone held sideways. Scaling the type with the window instead would wrap the
+   code differently on each screen. The media queries of site.css and of this file read the
+   window, not the stage, so the rules below under .presenting set every layout the stage needs.
+   A window taller than wide shows a note to turn the screen, under html.turn, in place of the
+   slide. */
+
+/* The page to scroll */
+
+/* main > section in site.css pads the landing page's sections; a slide sets its own. */
+.deck > .slide {
+  padding: var(--s6) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.slide-body {
+  width: min(1120px, 100% - 2 * var(--s4));
+  margin: 0 auto;
+}
+
+.slide h2 {
+  text-align: left;
+}
+
+.slide .sub {
+  margin: 0 0 var(--s4);
+  text-align: left;
+}
+
+.slide-title {
+  text-align: center;
+}
+
+.slide-title h2 {
+  max-width: 13em;
+  margin: var(--s5) auto 0;
+  font-size: clamp(2.25rem, 1.3rem + 4vw, 4rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-align: center;
+}
+
+.slide-mark img {
+  height: 56px;
+}
+
+/* The twin, shown by present.js on the presenter's first click, as the pointer shows it. */
+.lockup.horns .twin {
+  visibility: visible;
+}
+
+.lockup.horns img:not(.twin) {
+  visibility: hidden;
+}
+
+.kicker {
+  margin: 0 0 var(--s1);
+  font: 600 0.875rem var(--mono);
+  color: var(--muted);
+}
+
+/* The file and its terminal side by side, where a slide has the width for both. */
+@media (min-width: 900px) {
+  .slide .demo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    max-width: none;
+  }
+}
+
+.slide .basis {
+  text-align: center;
+}
+
+.slide-split {
+  display: grid;
+  gap: var(--s4);
+}
+
+.callout {
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--violet);
+  border-radius: var(--r2);
+  background: var(--bg);
+}
+
+/* The import, step by step: the steps, then the parts of the landing page's agent demo. */
+.talk-import {
+  display: grid;
+  gap: var(--s4);
+}
+
+@media (min-width: 1000px) {
+  .talk-import {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.talk-rail h3 {
+  margin: 5px 0 0;
+}
+
+.talk-build {
+  display: grid;
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.slide .overview-frame {
+  margin-top: var(--s4);
+}
+
+.slide .more-link {
+  text-align: left;
+}
+
+.talk-url {
+  margin: var(--s5) 0 0;
+  font: 600 1.5rem var(--mono);
+  text-align: center;
+}
+
+/* What present.js adds: the bar. It shows only on the stage. */
+.talk-bar {
+  display: none;
+}
+
+/* One slide on the stage */
+
+html.presenting {
+  scroll-behavior: auto;
+}
+
+.presenting body {
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.presenting .deck > .slide {
+  display: none;
+}
+
+.presenting .deck > .slide.current {
+  position: fixed;
+  top: var(--top, 0px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 1280px;
+  height: 720px;
+  padding: 48px 72px;
+  overflow: hidden;
+  border: 0;
+  transform: translateX(-50%) scale(var(--fit, 1));
+  transform-origin: top center;
+  font-size: 22px;
+  line-height: 1.45;
+}
+
+/* The slide takes the focus when it shows, so Tab starts in it; the slide itself needs no ring. */
+.presenting .deck > .slide:focus {
+  outline: none;
+}
+
+.presenting .slide-body {
+  width: 100%;
+}
+
+.presenting .slide h2 {
+  margin: 0 0 16px;
+  font-size: 44px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.presenting .slide .sub {
+  max-width: none;
+  margin-bottom: 24px;
+  font-size: 22px;
+}
+
+.presenting .slide-title h2 {
+  margin: 40px auto 0;
+  font-size: 68px;
+  line-height: 1.08;
+}
+
+.presenting .slide-title .lede {
+  max-width: 36em;
+  font-size: 26px;
+}
+
+.presenting .slide .kicker {
+  font-size: 18px;
+}
+
+/* Large enough to read from the back of a room, small enough that most lines of the page's
+   demos fit whole. */
+.presenting .slide pre,
+.presenting .slide code {
+  font-size: 15px;
+}
+
+.presenting .slide p code {
+  font-size: 0.85em;
+}
+
+/* The file gets the wider column: its lines are longer than the terminal's. */
+.presenting .slide .demo {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px;
+  max-width: none;
+}
+
+.presenting .slide .basis {
+  margin-top: 24px;
+  font-size: 20px;
+}
+
+.presenting .slide .basis code {
+  font-size: 20px;
+}
+
+.presenting .slide-split .demo {
+  margin: 0;
+}
+
+.presenting .callout {
+  font-size: 20px;
+}
+
+/* The integrations keep their wide layout on the stage, whatever the window's width. */
+.presenting .slide .overview-frame {
+  max-width: none;
+  margin-top: 8px;
+  padding: 20px 24px;
+}
+
+.presenting .slide .env-hint {
+  text-align: center;
+}
+
+.presenting .slide h2#slide-3-title {
+  font-size: 38px;
+}
+
+.presenting .talk-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 48px;
+  margin-top: 24px;
+}
+
+.presenting .talk-steps li + li::after {
+  display: none;
+}
+
+.presenting .talk-steps h3 {
+  font-size: 26px;
+}
+
+.presenting .talk-steps p {
+  font-size: 20px;
+}
+
+/* On the stage, the part of the step that present.js shows, beside the steps. */
+.presenting .talk-import {
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.presenting .talk-build > [data-step]:not(.shown) {
+  display: none;
+}
+
+.presenting .talk-rail li {
+  padding-bottom: 28px;
+}
+
+.presenting .talk-rail h3 {
+  font-size: 21px;
+}
+
+/* Smaller than the other slides' code, so that a record of the agent's data fits on one line. */
+.presenting .talk-build pre,
+.presenting .talk-build code {
+  font-size: 12.5px;
+}
+
+.presenting .talk-build .editor pre.tall {
+  max-height: 400px;
+}
+
+/* Each part keeps to the step's room, 570px, and a line opened by hand scrolls inside it. */
+.presenting .talk-build .agent-files {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  max-height: 570px;
+  padding: 12px;
+  overflow: auto;
+}
+
+.presenting .talk-build > .term {
+  display: flex;
+  flex-direction: column;
+  max-height: 570px;
+}
+
+.presenting .talk-build > .term .panes {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* A title bar shows its file or terminal whole and alone, in all of the step's room. */
+.presenting .talk-build figcaption,
+.presenting .talk-build .term-bar {
+  cursor: pointer;
+}
+
+.presenting .talk-build figcaption:hover,
+.presenting .talk-build .term-bar:hover .title {
+  color: var(--code-ink);
+}
+
+.presenting .talk-build > .wide,
+.presenting .talk-build .agent-files:has(> .wide) {
+  height: 570px;
+}
+
+.presenting .talk-build .agent-files:has(> .wide) {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.presenting .talk-build .agent-files:has(> .wide) > .editor:not(.wide) {
+  display: none;
+}
+
+.presenting .talk-build .editor.wide {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.presenting .talk-build .editor.wide pre {
+  flex: 1;
+  max-height: none;
+  overflow: auto;
+}
+
+/* Its title stays in place while the steps below it change height. */
+.presenting .deck > .slide.slide-top {
+  justify-content: flex-start;
+}
+
+.presenting .talk-side .more-link {
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+/* The routes over liar.jsonnet, which names the store; the records and the tests beside them. Each
+   pair shares three rows, so neither column waits for the other's first file to end. */
+.presenting .talk-build .agent-files:not(:has(> .wide)) > .editor:nth-child(1) {
+  grid-area: 1 / 1 / span 2;
+}
+
+.presenting .talk-build .agent-files:not(:has(> .wide)) > .editor:nth-child(2) {
+  grid-area: 3 / 1;
+}
+
+.presenting .talk-build .agent-files:not(:has(> .wide)) > .editor:nth-child(3) {
+  grid-area: 1 / 2;
+}
+
+.presenting .talk-build .agent-files:not(:has(> .wide)) > .editor:nth-child(4) {
+  grid-area: 2 / 2 / span 2;
+}
+
+.presenting .agent-review {
+  font-size: 20px;
+}
+
+.presenting .slide .features {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.presenting .slide .features h3 {
+  font-size: 22px;
+}
+
+.presenting .slide .features p {
+  font-size: 18px;
+}
+
+.presenting .slide .examples {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.presenting .slide .examples h3 {
+  font-size: 20px;
+}
+
+.presenting .slide .examples p {
+  font-size: 17px;
+}
+
+.presenting .slide .notice {
+  font-size: 18px;
+}
+
+/* The install line is long, so its column takes the room it needs to show the line whole. */
+.presenting .slide .start {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  max-width: none;
+}
+
+.presenting .slide .start h3 {
+  font-size: 24px;
+}
+
+.presenting .slide .hint {
+  font-size: 17px;
+}
+
+.presenting .slide .talk-url {
+  margin-top: 32px;
+  font-size: 30px;
+}
+
+/* A window taller than wide has no room for the stage: a note replaces it. */
+.talk-turn {
+  display: none;
+}
+
+.presenting.turn .talk-turn {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s4);
+  padding: var(--s5);
+  background: var(--bg);
+  text-align: center;
+}
+
+.talk-turn p {
+  max-width: 18em;
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.talk-turn a {
+  color: var(--muted);
+}
+
+.presenting.turn .deck,
+.presenting.turn .talk-bar {
+  display: none;
+}
+
+/* A slide that changes fades in, unless the reader asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .presenting .deck > .slide.current {
+    animation: slide-in 0.25s ease-out;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The bar: where the talk is, and every key as a button too. It stays quiet until the pointer or
+   the focus comes to it, so it does not compete with the slide. */
+.presenting .talk-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) var(--s3);
+  font-size: 0.875rem;
+  color: var(--muted);
+  opacity: 0.35;
+  transition: opacity 0.2s;
+}
+
+.presenting .talk-bar:hover,
+.presenting .talk-bar:focus-within {
+  opacity: 1;
+}
+
+.talk-bar .where {
+  min-width: 4.5em;
+  font-family: var(--mono);
+  text-align: center;
+}
+
+.talk-bar .keys {
+  margin-left: auto;
+}
+
+/* A touch screen has no arrow keys to name. */
+@media (hover: none) {
+  .talk-bar .keys {
+    display: none;
+  }
+
+  .talk-bar .where {
+    margin-left: auto;
+  }
+}
+
+.talk-bar button,
+.talk-bar a {
+  padding: 4px 12px;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.talk-bar button:hover,
+.talk-bar a:hover {
+  border-color: var(--brace);
+}
+
+/* Print: one slide a page. */
+@media print {
+  .deck > .slide {
+    break-after: page;
+    border: 0;
+  }
+}

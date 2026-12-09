@@ -1,0 +1,25 @@
+liar: deterministic mock APIs from plain configuration that agents write, people read, and tests trust.
+
+Usage:
+  liar <command> [flags]
+
+Commands:
+  init       copy a working example into this folder, or into dir
+  import     write a mock into this folder, or into dir, from an OpenAPI 3.0,
+             3.1 or 3.2 spec
+  serve      run the mock server
+  mcp        run the mock server for an AI agent, as an MCP server on stdio
+  check      exit 3 if the mock does not load or anything about it is reported
+  test       run the mock's tests/, and with --coverage list what of its OpenAPI
+             spec they do not show
+  routes     print the route table and what the router warns about
+  eval       evaluate a Jsonnet file and print the JSON
+  docs       print the agent skill that mcp sends at startup
+  export     copy the agent skill or the built-in libraries out of the binary
+  version    print the build version
+
+Flags:
+  -h, --help      help for liar
+      --version   print the build version
+
+Run 'liar <command> --help' for a command's flags and the LIAR_ variable that sets each.

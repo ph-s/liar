@@ -1,0 +1,217 @@
+# What liar import does with the parts of OpenAPI 3.0 the Petstore does not use: the 3.0
+# dialect's own keywords, allOf, a cycle between models, a shared error shape, examples,
+# untagged paths, a path it cannot serve, and statuses written as ranges.
+openapi: 3.0.3
+info:
+  title: Library
+  version: "2"
+servers:
+  - url: https://library.example.com/v2
+paths:
+  /books:
+    get:
+      operationId: listBooks
+      summary: Every book.
+      responses:
+        "200":
+          description: the books
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Book"
+              example:
+                - id: 1
+                  title: Dune
+                - id: 2
+                  title: Emma
+                  subtitle: null
+        "500":
+          $ref: "#/components/responses/Failure"
+    post:
+      operationId: addBook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Book"
+      responses:
+        "201":
+          description: added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+        "422":
+          description: not a book
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /books/{book-id}:
+    get:
+      operationId: getBook
+      responses:
+        2XX:
+          description: one book
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+              examples:
+                dune:
+                  $ref: "#/components/examples/Dune"
+        "404":
+          $ref: "#/components/responses/Failure"
+        default:
+          $ref: "#/components/responses/Failure"
+    delete:
+      operationId: deleteBook
+      responses:
+        "204":
+          description: gone
+        "404":
+          $ref: "#/components/responses/Failure"
+  /books/{id}/cover.png:
+    get:
+      operationId: getCover
+      responses:
+        "200":
+          description: the cover
+  /shelves/{name}.json:
+    get:
+      operationId: getShelf
+      responses:
+        "200":
+          description: not servable by liar
+  /health:
+    get:
+      responses:
+        "200":
+          description: up
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: ok
+  /search:
+    post:
+      operationId: search
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [q]
+              properties:
+                q:
+                  type: string
+                  minLength: 1
+                limit:
+                  type: integer
+                  minimum: 0
+                  exclusiveMinimum: true
+                  maximum: 50
+      responses:
+        "200":
+          description: hits
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                  hits:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Book"
+components:
+  responses:
+    Failure:
+      description: something went wrong
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+  examples:
+    Dune:
+      value:
+        id: 1
+        title: Dune
+  schemas:
+    Book:
+      type: object
+      required: [id, title]
+      xml:
+        name: book
+      x-internal: true
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        title:
+          type: string
+          example: Dune
+        subtitle:
+          type: string
+          nullable: true
+        format:
+          type: string
+          nullable: true
+          enum: [hardback, paperback]
+        published:
+          type: string
+          format: date
+        isbn:
+          type: string
+          format: uuid
+        author:
+          $ref: "#/components/schemas/Author"
+        tags:
+          type: array
+          maxItems: 0
+          items:
+            type: string
+    Author:
+      allOf:
+        - $ref: "#/components/schemas/Person"
+        - type: object
+          properties:
+            books:
+              type: array
+              items:
+                $ref: "#/components/schemas/Book"
+            mentor:
+              $ref: "#/components/schemas/Author"
+    Person:
+      type: object
+      discriminator:
+        propertyName: kind
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        rating:
+          type: number
+          minimum: 0
+          maximum: 5
+          exclusiveMaximum: true
+        active:
+          type: boolean
+    Problem:
+      type: object
+      properties:
+        message:
+          type: string
+          example: it went wrong
+        code:
+          type: integer
+          example: 7
+    data:
+      type: string
+      example: a model whose name a generated file also binds

@@ -1,0 +1,6 @@
+{
+  "tests": [
+    { "name": "the mock is up", "steps": [{ "method": "GET", "path": "/health", "status": 200 }] },
+    { "name": "a note is written", "steps": [{ "method": "POST", "path": "/notes", "body": { "text": "hi" }, "status": 201 }] }
+  ]
+}

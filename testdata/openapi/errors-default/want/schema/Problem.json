@@ -1,0 +1,22 @@
+{
+  "$id": "Problem.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "Detail": {
+      "type": "string"
+    },
+    "status": {
+      "maximum": 599,
+      "minimum": 400,
+      "type": "integer"
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "Detail"
+  ],
+  "type": "object"
+}

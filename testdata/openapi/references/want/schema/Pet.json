@@ -1,0 +1,58 @@
+{
+  "$id": "Pet.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "address": {
+      "properties": {
+        "geo": {
+          "properties": {
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "street": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "born": {
+      "format": "date",
+      "type": "string"
+    },
+    "categoryId": {
+      "type": "integer"
+    },
+    "contact": {
+      "$ref": "Contact.json"
+    },
+    "id": {
+      "examples": [
+        1
+      ],
+      "type": "integer"
+    },
+    "name": {
+      "examples": [
+        "Rex"
+      ],
+      "type": "string"
+    },
+    "tagIds": {
+      "items": {
+        "type": "integer"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name"
+  ],
+  "type": "object"
+}

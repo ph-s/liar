@@ -1,0 +1,11 @@
+{
+  "$id": "OrderStatus.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "enum": [
+    "pending",
+    "paid",
+    "shipped",
+    "cancelled"
+  ],
+  "type": "string"
+}

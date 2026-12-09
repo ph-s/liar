@@ -1,0 +1,11 @@
+[
+  "data/Category.json[0].parentId: no record in data/Category.json has id 213, the model's own value, since the record names no parentId",
+  "data/Category.json[2].parentId: no record in data/Category.json has id 7",
+  "data/Pet.json[1].born: format: \"next week\" is not an RFC 3339 full-date such as 2025-01-01",
+  "data/Pet.json[1].address.zip: not a field of Pet.address",
+  "data/Pet.json[1].address.geo.alt: not a field of Pet.address.geo",
+  "data/Pet.json[1].contact.fax: not a field of Contact",
+  "data/Pet.json[1].tagIds[1]: no record in data/Tag.json has id 99",
+  "data/Pet.json[1].tagIds[3]: no record in data/Tag.json has id 98"
+]
+

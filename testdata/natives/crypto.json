@@ -1,0 +1,50 @@
+[
+  {
+    "name": "hmac sha256, RFC 4231 case 2",
+    "expr": "crypto.hmac('sha256', 'Jefe', 'what do ya want for nothing?')",
+    "want": {
+      "hex": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843",
+      "base64": "W9zBRr9gdU5qBCQmCJV1x1oAPwidJzmDnexYuWTsOEM=",
+      "base64url": "W9zBRr9gdU5qBCQmCJV1x1oAPwidJzmDnexYuWTsOEM"
+    }
+  },
+  {
+    "name": "hmac sha384, RFC 4231 case 2",
+    "expr": "crypto.hmac('sha384', 'Jefe', 'what do ya want for nothing?').hex",
+    "want": "af45d2e376484031617f78d2b58a6b1b9c7ef464f5a01b47e42ec3736322445e8e2240ca5e69e2c78b3239ecfab21649"
+  },
+  {
+    "name": "hmac sha512, RFC 4231 case 2, unpadded base64url",
+    "expr": "crypto.hmac('sha512', 'Jefe', 'what do ya want for nothing?')",
+    "want": {
+      "hex": "164b7a7bfcf819e2e395fbe73b56e0a387bd64222e831fd610270cd7ea2505549758bf75c05a994a6d034f65f8f0e6fdcaeab1a34d4a6b4b636e070a38bce737",
+      "base64": "Fkt6e/z4GeLjlfvnO1bgo4e9ZCIugx/WECcM1+olBVSXWL91wFqZSm0DT2X48Ob9yuqxo01Ka0tjbgcKOLznNw==",
+      "base64url": "Fkt6e_z4GeLjlfvnO1bgo4e9ZCIugx_WECcM1-olBVSXWL91wFqZSm0DT2X48Ob9yuqxo01Ka0tjbgcKOLznNw"
+    }
+  },
+  {
+    "name": "a key given as bytes",
+    "expr": "crypto.hmac('sha256', [0, 1, 2, 255], 'm').hex",
+    "want": "1a15a1708587662cfcf548a882ea398f87fc90b9c1fecd6e8e7db29012ed32d7"
+  },
+  {
+    "name": "bytes and the string they spell agree",
+    "expr": "crypto.hmac('sha256', std.base64DecodeBytes(std.base64('Jefe')), 'what do ya want for nothing?') == crypto.hmac('sha256', 'Jefe', 'what do ya want for nothing?')",
+    "want": true
+  },
+  {
+    "name": "hmac refuses another algorithm",
+    "expr": "crypto.hmac('md5', 'k', 'm')",
+    "error": "std.native('crypto.hmac'): alg \"md5\" is not one of sha256, sha384, sha512"
+  },
+  {
+    "name": "hmac names a key of the wrong type",
+    "expr": "crypto.hmac('sha256', {}, 'm')",
+    "error": "std.native('crypto.hmac'): key must be a string or an array of bytes, got object"
+  },
+  {
+    "name": "hmac names a byte out of range",
+    "expr": "crypto.hmac('sha256', 'k', [1, 256])",
+    "error": "std.native('crypto.hmac'): message must be a string or an array of bytes (whole numbers 0 to 255); element 1 is 256"
+  }
+]

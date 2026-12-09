@@ -1,0 +1,39 @@
+{
+  "$id": "Vehicle.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "depot": {
+      "$ref": "Depot.json"
+    },
+    "kind": {
+      "enum": [
+        "car",
+        "van",
+        "truck"
+      ]
+    },
+    "plate": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "schema": {
+      "const": 1
+    },
+    "vin": {
+      "examples": [
+        "1HGCM82633A004352"
+      ],
+      "maxLength": 17,
+      "minLength": 17,
+      "type": "string"
+    }
+  },
+  "required": [
+    "vin",
+    "kind"
+  ],
+  "type": "object"
+}

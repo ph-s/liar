@@ -1,0 +1,4 @@
+# ripgrep and the tools built on it read this file. git does not.
+# `go test ./internal/openapi -update` writes these files, so nobody edits them by hand.
+# To search them, run `rg --no-ignore`.
+testdata/openapi/*/want/

@@ -1,0 +1,9 @@
+{
+  "$id": "recordTripsBody.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "$ref": "Trip.json"
+  },
+  "minItems": 1,
+  "type": "array"
+}

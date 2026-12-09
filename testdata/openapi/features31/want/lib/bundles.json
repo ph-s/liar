@@ -1,0 +1,14 @@
+{
+  "Vehicle": [
+    "Vehicle.json",
+    "Depot.json",
+    "Region.json"
+  ],
+  "recordTripsBody": [
+    "recordTripsBody.json",
+    "Depot.json",
+    "Region.json",
+    "Trip.json",
+    "Vehicle.json"
+  ]
+}

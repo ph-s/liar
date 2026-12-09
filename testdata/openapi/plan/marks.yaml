@@ -1,0 +1,29 @@
+# A model whose example holds a writeOnly field, a pattern RE2 cannot read, a header the
+# server sets itself, and a server variable with no default.
+openapi: 3.0.3
+info: { title: Marks, version: "1" }
+servers:
+  - url: "https://example.com/{base}"
+    variables: { base: { enum: [a, b] } }
+paths:
+  /users:
+    get:
+      responses:
+        "200":
+          description: the users
+          headers:
+            Content-Length: { schema: { type: integer } }
+            X-Trace: { schema: { type: string, pattern: "^(?=t)t[0-9]+$" } }
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/User" } }
+              example: [{ id: 1, name: alice, password: secret }]
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        password: { type: string, writeOnly: true }
+        nick: { type: string, pattern: "^(?!admin)[a-z]+$" }

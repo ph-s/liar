@@ -1,0 +1,10 @@
+{
+  "$id": "updateArticleBody.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "data": {
+      "$ref": "ArticleNew.json"
+    }
+  },
+  "type": "object"
+}

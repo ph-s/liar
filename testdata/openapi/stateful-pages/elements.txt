@@ -1,0 +1,252 @@
+operation GET /a
+  at #/paths/~1a/get (line 12)
+  in routes/a.jsonnet: a request to it
+response GET /a 200 application/json
+  at #/paths/~1a/get/responses/200/content/application~1json (line 21)
+  in routes/a.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /a query limit
+  at #/paths/~1a/get/parameters/0 (line 15)
+  in routes/a.jsonnet: enough records that limit changes the answer
+parameter GET /a query offset
+  at #/paths/~1a/get/parameters/1 (line 16)
+  in routes/a.jsonnet: enough records that offset changes the answer
+list GET /a page
+  at #/paths/~1a/get (line 12)
+  in data/Row.json: more records of Row than one page holds, and a request for the second (offset)
+operation POST /a
+  at #/paths/~1a/post (line 22)
+  in routes/a.jsonnet: a request to it
+response POST /a 201 application/json
+  at #/paths/~1a/post/responses/201/content/application~1json (line 25)
+  in routes/a.jsonnet: a request it answers 201 without Prefer: code=
+request body POST /a application/json
+  at #/paths/~1a/post/requestBody/content/application~1json (line 24)
+  in routes/a.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /a/{id}
+  at #/paths/~1a~1{id}/get (line 28)
+  in routes/a.jsonnet: a request to it
+response GET /a/{id} 200 application/json
+  at #/paths/~1a~1{id}/get/responses/200/content/application~1json (line 29)
+  in routes/a.jsonnet: a request it answers 200 without Prefer: code=
+response GET /a/{id} 404
+  at #/paths/~1a~1{id}/get/responses/404 (line 29)
+  in routes/a.jsonnet: a request naming a record that is not there
+parameter GET /a/{id} path id
+  at #/paths/~1a~1{id}/parameters/0 (line 27)
+  in routes/a.jsonnet: a request to it
+operation GET /b
+  at #/paths/~1b/get (line 31)
+  in routes/b.jsonnet: a request to it
+response GET /b 200 application/json
+  at #/paths/~1b/get/responses/200/content/application~1json (line 40)
+  in routes/b.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /b query page
+  at #/paths/~1b/get/parameters/0 (line 34)
+  in routes/b.jsonnet: enough records that page changes the answer
+parameter GET /b query per_page
+  at #/paths/~1b/get/parameters/1 (line 35)
+  in routes/b.jsonnet: enough records that per_page changes the answer
+list GET /b page
+  at #/paths/~1b/get (line 31)
+  in data/Row.json: more records of Row than one page holds, and a request for the second (page)
+operation POST /b
+  at #/paths/~1b/post (line 41)
+  in routes/b.jsonnet: a request to it
+response POST /b 201 application/json
+  at #/paths/~1b/post/responses/201/content/application~1json (line 25)
+  in routes/b.jsonnet: a request it answers 201 without Prefer: code=
+request body POST /b application/json
+  at #/paths/~1b/post/requestBody/content/application~1json (line 24)
+  in routes/b.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /b/{id}
+  at #/paths/~1b~1{id}/get (line 28)
+  in routes/b.jsonnet: a request to it
+response GET /b/{id} 200 application/json
+  at #/paths/~1b~1{id}/get/responses/200/content/application~1json (line 29)
+  in routes/b.jsonnet: a request it answers 200 without Prefer: code=
+response GET /b/{id} 404
+  at #/paths/~1b~1{id}/get/responses/404 (line 29)
+  in routes/b.jsonnet: a request naming a record that is not there
+parameter GET /b/{id} path id
+  at #/paths/~1b~1{id}/parameters/0 (line 27)
+  in routes/b.jsonnet: a request to it
+operation GET /c
+  at #/paths/~1c/get (line 44)
+  in routes/c.jsonnet: a request to it
+response GET /c 200 application/json
+  at #/paths/~1c/get/responses/200/content/application~1json (line 53)
+  in routes/c.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /c query page
+  at #/paths/~1c/get/parameters/0 (line 47)
+  in routes/c.jsonnet: enough records that page changes the answer
+parameter GET /c query size
+  at #/paths/~1c/get/parameters/1 (line 48)
+  in routes/c.jsonnet: enough records that size changes the answer
+list GET /c page
+  at #/paths/~1c/get (line 44)
+  in data/Row.json: more records of Row than one page holds, and a request for the second (page)
+operation POST /c
+  at #/paths/~1c/post (line 62)
+  in routes/c.jsonnet: a request to it
+response POST /c 201 application/json
+  at #/paths/~1c/post/responses/201/content/application~1json (line 25)
+  in routes/c.jsonnet: a request it answers 201 without Prefer: code=
+request body POST /c application/json
+  at #/paths/~1c/post/requestBody/content/application~1json (line 24)
+  in routes/c.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /c/{id}
+  at #/paths/~1c~1{id}/get (line 28)
+  in routes/c.jsonnet: a request to it
+response GET /c/{id} 200 application/json
+  at #/paths/~1c~1{id}/get/responses/200/content/application~1json (line 29)
+  in routes/c.jsonnet: a request it answers 200 without Prefer: code=
+response GET /c/{id} 404
+  at #/paths/~1c~1{id}/get/responses/404 (line 29)
+  in routes/c.jsonnet: a request naming a record that is not there
+parameter GET /c/{id} path id
+  at #/paths/~1c~1{id}/parameters/0 (line 27)
+  in routes/c.jsonnet: a request to it
+operation GET /d
+  at #/paths/~1d/get (line 65)
+  in routes/d.jsonnet: a request to it
+response GET /d 200 application/json
+  at #/paths/~1d/get/responses/200/content/application~1json (line 75)
+  in routes/d.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /d query limit
+  at #/paths/~1d/get/parameters/0 (line 68)
+  in routes/d.jsonnet: enough records that limit changes the answer
+parameter GET /d query starting_after
+  at #/paths/~1d/get/parameters/1 (line 69)
+  in routes/d.jsonnet: enough records that starting_after changes the answer
+parameter GET /d query ending_before
+  at #/paths/~1d/get/parameters/2 (line 70)
+  in routes/d.jsonnet: enough records that ending_before changes the answer
+list GET /d page
+  at #/paths/~1d/get (line 65)
+  in data/Row.json: more records of Row than one page holds, and a request for the second (starting_after or ending_before)
+operation POST /d
+  at #/paths/~1d/post (line 82)
+  in routes/d.jsonnet: a request to it
+response POST /d 201 application/json
+  at #/paths/~1d/post/responses/201/content/application~1json (line 25)
+  in routes/d.jsonnet: a request it answers 201 without Prefer: code=
+request body POST /d application/json
+  at #/paths/~1d/post/requestBody/content/application~1json (line 24)
+  in routes/d.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /d/{id}
+  at #/paths/~1d~1{id}/get (line 28)
+  in routes/d.jsonnet: a request to it
+response GET /d/{id} 200 application/json
+  at #/paths/~1d~1{id}/get/responses/200/content/application~1json (line 29)
+  in routes/d.jsonnet: a request it answers 200 without Prefer: code=
+response GET /d/{id} 404
+  at #/paths/~1d~1{id}/get/responses/404 (line 29)
+  in routes/d.jsonnet: a request naming a record that is not there
+parameter GET /d/{id} path id
+  at #/paths/~1d~1{id}/parameters/0 (line 27)
+  in routes/d.jsonnet: a request to it
+operation GET /e
+  at #/paths/~1e/get (line 85)
+  in routes/e.jsonnet: a request to it
+response GET /e 200 application/json
+  at #/paths/~1e/get/responses/200/content/application~1json (line 94)
+  in routes/e.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /e query cursor
+  at #/paths/~1e/get/parameters/0 (line 88)
+  in routes/e.jsonnet: enough records that cursor changes the answer
+parameter GET /e query limit
+  at #/paths/~1e/get/parameters/1 (line 89)
+  in routes/e.jsonnet: enough records that limit changes the answer
+list GET /e page
+  at #/paths/~1e/get (line 85)
+  in data/Row.json: more records of Row than one page holds, and a request for the second (cursor)
+operation POST /e
+  at #/paths/~1e/post (line 101)
+  in routes/e.jsonnet: a request to it
+response POST /e 201 application/json
+  at #/paths/~1e/post/responses/201/content/application~1json (line 25)
+  in routes/e.jsonnet: a request it answers 201 without Prefer: code=
+request body POST /e application/json
+  at #/paths/~1e/post/requestBody/content/application~1json (line 24)
+  in routes/e.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /e/{id}
+  at #/paths/~1e~1{id}/get (line 28)
+  in routes/e.jsonnet: a request to it
+response GET /e/{id} 200 application/json
+  at #/paths/~1e~1{id}/get/responses/200/content/application~1json (line 29)
+  in routes/e.jsonnet: a request it answers 200 without Prefer: code=
+response GET /e/{id} 404
+  at #/paths/~1e~1{id}/get/responses/404 (line 29)
+  in routes/e.jsonnet: a request naming a record that is not there
+parameter GET /e/{id} path id
+  at #/paths/~1e~1{id}/parameters/0 (line 27)
+  in routes/e.jsonnet: a request to it
+operation GET /f
+  at #/paths/~1f/get (line 104)
+  in routes/f.jsonnet: a request to it
+response GET /f 200 application/json
+  at #/paths/~1f/get/responses/200/content/application~1json (line 113)
+  in routes/f.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /f query pageToken
+  at #/paths/~1f/get/parameters/0 (line 107)
+  in routes/f.jsonnet: enough records that pageToken changes the answer
+parameter GET /f query pageSize
+  at #/paths/~1f/get/parameters/1 (line 108)
+  in routes/f.jsonnet: enough records that pageSize changes the answer
+list GET /f page
+  at #/paths/~1f/get (line 104)
+  in data/Row.json: more records of Row than one page holds, and a request for the second (pageToken)
+operation POST /f
+  at #/paths/~1f/post (line 119)
+  in routes/f.jsonnet: a request to it
+response POST /f 201 application/json
+  at #/paths/~1f/post/responses/201/content/application~1json (line 25)
+  in routes/f.jsonnet: a request it answers 201 without Prefer: code=
+request body POST /f application/json
+  at #/paths/~1f/post/requestBody/content/application~1json (line 24)
+  in routes/f.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /f/{id}
+  at #/paths/~1f~1{id}/get (line 28)
+  in routes/f.jsonnet: a request to it
+response GET /f/{id} 200 application/json
+  at #/paths/~1f~1{id}/get/responses/200/content/application~1json (line 29)
+  in routes/f.jsonnet: a request it answers 200 without Prefer: code=
+response GET /f/{id} 404
+  at #/paths/~1f~1{id}/get/responses/404 (line 29)
+  in routes/f.jsonnet: a request naming a record that is not there
+parameter GET /f/{id} path id
+  at #/paths/~1f~1{id}/parameters/0 (line 27)
+  in routes/f.jsonnet: a request to it
+operation GET /g
+  at #/paths/~1g/get (line 122)
+  in routes/g.jsonnet: a request to it
+response GET /g 200 application/json
+  at #/paths/~1g/get/responses/200/content/application~1json (line 129)
+  in routes/g.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /g query since
+  at #/paths/~1g/get/parameters/0 (line 125)
+  in routes/g.jsonnet: a request whose query since breaks its schema, refused
+operation POST /g
+  at #/paths/~1g/post (line 130)
+  in routes/g.jsonnet: a request to it
+response POST /g 201 application/json
+  at #/paths/~1g/post/responses/201/content/application~1json (line 25)
+  in routes/g.jsonnet: a request it answers 201 without Prefer: code=
+request body POST /g application/json
+  at #/paths/~1g/post/requestBody/content/application~1json (line 24)
+  in routes/g.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /g/{id}
+  at #/paths/~1g~1{id}/get (line 28)
+  in routes/g.jsonnet: a request to it
+response GET /g/{id} 200 application/json
+  at #/paths/~1g~1{id}/get/responses/200/content/application~1json (line 29)
+  in routes/g.jsonnet: a request it answers 200 without Prefer: code=
+response GET /g/{id} 404
+  at #/paths/~1g~1{id}/get/responses/404 (line 29)
+  in routes/g.jsonnet: a request naming a record that is not there
+parameter GET /g/{id} path id
+  at #/paths/~1g~1{id}/parameters/0 (line 27)
+  in routes/g.jsonnet: a request to it
+variation Row n left out
+  at #/components/schemas/Row/properties/n (line 138)
+  in data/Row.json: a record of Row without n

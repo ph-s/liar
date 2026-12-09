@@ -1,0 +1,80 @@
+GET /dog as walked: 200
+GET /dog Prefer: code=200: 200
+GET /dog Prefer: code=418: 400
+GET /dog/1 as walked: 200
+GET /dog/1 Prefer: code=200: 200
+GET /dog/1 Prefer: code=404: 404
+GET /dog/1 Prefer: code=418: 400
+GET /dog/abc bad path dogId: 404
+GET /me as walked: 200
+GET /me Prefer: code=200: 200
+GET /me Prefer: code=418: 400
+GET /owners as walked: 200
+GET /owners Prefer: code=200: 200
+GET /owners Prefer: code=418: 400
+GET /owners/1 as walked: 200
+GET /owners/1 Prefer: code=200: 200
+GET /owners/1 Prefer: code=404: 404
+GET /owners/1 Prefer: code=418: 400
+GET /owners/abc bad path ownerId: 404
+GET /owners/1/pets as walked: 200
+GET /owners/1/pets Prefer: code=200: 200
+GET /owners/1/pets Prefer: code=418: 400
+GET /owners/abc/pets bad path ownerId: 404
+GET /owners/1/pets/1 as walked: 200
+GET /owners/1/pets/1 Prefer: code=200: 200
+GET /owners/1/pets/1 Prefer: code=404: 404
+GET /owners/1/pets/1 Prefer: code=418: 400
+GET /owners/abc/pets/1 bad path ownerId: 404
+GET /owners/1/pets/abc bad path petId: 404
+GET /settings as walked: 200
+GET /settings Prefer: code=200: 200
+GET /settings Prefer: code=418: 400
+POST /dog as walked: 200
+POST /dog Prefer: code=200: 200
+POST /dog Prefer: code=418: 400
+POST /dog body []: 400
+DELETE /dog/1 as walked: 200
+DELETE /dog/1 Prefer: code=200: 200
+DELETE /dog/1 Prefer: code=404: 404
+DELETE /dog/1 Prefer: code=418: 400
+DELETE /dog/abc bad path dogId: 404
+PATCH /me as walked: 200
+PATCH /me Prefer: code=200: 200
+PATCH /me Prefer: code=418: 400
+PATCH /me body []: 400
+POST /owners as walked: 201
+POST /owners Prefer: code=201: 201
+POST /owners Prefer: code=418: 400
+POST /owners body []: 400
+POST /owners/1/pets as walked: 201
+POST /owners/1/pets Prefer: code=201: 201
+POST /owners/1/pets Prefer: code=418: 400
+POST /owners/abc/pets bad path ownerId: 404
+POST /owners/1/pets body []: 400
+PUT /owners/1/pets/1 as walked: 200
+PUT /owners/1/pets/1 Prefer: code=200: 200
+PUT /owners/1/pets/1 Prefer: code=404: 404
+PUT /owners/1/pets/1 Prefer: code=418: 400
+PUT /owners/abc/pets/1 bad path ownerId: 404
+PUT /owners/1/pets/abc bad path petId: 404
+PUT /owners/1/pets/1 body []: 404
+DELETE /owners/1/pets/1 as walked: 204
+DELETE /owners/1/pets/1 Prefer: code=204: 204
+DELETE /owners/1/pets/1 Prefer: code=404: 404
+DELETE /owners/1/pets/1 Prefer: code=418: 400
+DELETE /owners/abc/pets/1 bad path ownerId: 404
+DELETE /owners/1/pets/abc bad path petId: 404
+POST /owners/1/pets/1/vaccinate as walked: 204
+POST /owners/1/pets/1/vaccinate Prefer: code=204: 204
+POST /owners/1/pets/1/vaccinate Prefer: code=418: 400
+POST /owners/abc/pets/1/vaccinate bad path ownerId: 404
+POST /owners/1/pets/abc/vaccinate bad path petId: 404
+PUT /settings as walked: 200
+PUT /settings Prefer: code=200: 200
+PUT /settings Prefer: code=418: 400
+PUT /settings body []: 400
+PATCH /settings as walked: 200
+PATCH /settings Prefer: code=200: 200
+PATCH /settings Prefer: code=418: 400
+PATCH /settings body []: 400

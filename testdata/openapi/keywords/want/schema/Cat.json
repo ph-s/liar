@@ -1,0 +1,19 @@
+{
+  "$id": "Cat.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "kind": {
+      "type": "string"
+    },
+    "lives": {
+      "maximum": 9,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "kind",
+    "lives"
+  ],
+  "type": "object"
+}

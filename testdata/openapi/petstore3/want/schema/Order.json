@@ -1,0 +1,47 @@
+{
+  "$id": "Order.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "complete": {
+      "type": "boolean"
+    },
+    "id": {
+      "examples": [
+        10
+      ],
+      "format": "int64",
+      "type": "integer"
+    },
+    "petId": {
+      "examples": [
+        198772
+      ],
+      "format": "int64",
+      "type": "integer"
+    },
+    "quantity": {
+      "examples": [
+        7
+      ],
+      "format": "int32",
+      "type": "integer"
+    },
+    "shipDate": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "status": {
+      "description": "Order Status",
+      "enum": [
+        "placed",
+        "approved",
+        "delivered"
+      ],
+      "examples": [
+        "approved"
+      ],
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

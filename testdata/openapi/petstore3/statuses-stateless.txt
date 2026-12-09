@@ -1,0 +1,98 @@
+GET /pet/findByStatus?status=available as walked: 200
+GET /pet/findByStatus?status=available Prefer: code=200: 200
+GET /pet/findByStatus?status=available Prefer: code=400: 400
+GET /pet/findByStatus?status=available Prefer: code=418: 418
+GET /pet/findByStatus no query or headers: 400
+GET /pet/findByStatus?status=not-in-the-enum bad query status: 400
+GET /pet/findByTags?tags=x as walked: 200
+GET /pet/findByTags?tags=x Prefer: code=200: 200
+GET /pet/findByTags?tags=x Prefer: code=400: 400
+GET /pet/findByTags?tags=x Prefer: code=418: 418
+GET /pet/findByTags no query or headers: 400
+GET /pet/10 as walked: 200
+GET /pet/10 Prefer: code=200: 200
+GET /pet/10 Prefer: code=400: 400
+GET /pet/10 Prefer: code=404: 404
+GET /pet/10 Prefer: code=418: 418
+GET /pet/abc bad path petId: 404
+GET /store/inventory as walked: 200
+GET /store/inventory Prefer: code=200: 200
+GET /store/inventory Prefer: code=418: 418
+GET /store/order/10 as walked: 200
+GET /store/order/10 Prefer: code=200: 200
+GET /store/order/10 Prefer: code=400: 400
+GET /store/order/10 Prefer: code=404: 404
+GET /store/order/10 Prefer: code=418: 418
+GET /store/order/abc bad path orderId: 404
+GET /user/login as walked: 200
+GET /user/login Prefer: code=200: 200
+GET /user/login Prefer: code=400: 400
+GET /user/login Prefer: code=418: 418
+GET /user/logout as walked: 200
+GET /user/logout Prefer: code=200: 200
+GET /user/logout Prefer: code=418: 418
+GET /user/theUser as walked: 200
+GET /user/theUser Prefer: code=200: 200
+GET /user/theUser Prefer: code=400: 400
+GET /user/theUser Prefer: code=404: 404
+GET /user/theUser Prefer: code=418: 418
+POST /pet as walked: 200
+POST /pet Prefer: code=200: 200
+POST /pet Prefer: code=400: 400
+POST /pet Prefer: code=422: 422
+POST /pet Prefer: code=418: 418
+POST /pet body []: 400
+PUT /pet as walked: 200
+PUT /pet Prefer: code=200: 200
+PUT /pet Prefer: code=400: 400
+PUT /pet Prefer: code=404: 404
+PUT /pet Prefer: code=422: 422
+PUT /pet Prefer: code=418: 418
+PUT /pet body []: 400
+POST /pet/10 as walked: 200
+POST /pet/10 Prefer: code=200: 200
+POST /pet/10 Prefer: code=400: 400
+POST /pet/10 Prefer: code=418: 418
+POST /pet/abc bad path petId: 404
+DELETE /pet/10 as walked: 200
+DELETE /pet/10 Prefer: code=200: 200
+DELETE /pet/10 Prefer: code=400: 400
+DELETE /pet/10 Prefer: code=418: 418
+DELETE /pet/abc bad path petId: 404
+POST /pet/1/uploadImage as walked: 200
+POST /pet/1/uploadImage Prefer: code=200: 200
+POST /pet/1/uploadImage Prefer: code=400: 400
+POST /pet/1/uploadImage Prefer: code=404: 404
+POST /pet/1/uploadImage Prefer: code=418: 418
+POST /pet/abc/uploadImage bad path petId: 404
+POST /store/order as walked: 200
+POST /store/order Prefer: code=200: 200
+POST /store/order Prefer: code=400: 400
+POST /store/order Prefer: code=422: 422
+POST /store/order Prefer: code=418: 418
+POST /store/order body []: 400
+DELETE /store/order/10 as walked: 200
+DELETE /store/order/10 Prefer: code=200: 200
+DELETE /store/order/10 Prefer: code=400: 400
+DELETE /store/order/10 Prefer: code=404: 404
+DELETE /store/order/10 Prefer: code=418: 418
+DELETE /store/order/abc bad path orderId: 404
+POST /user as walked: 200
+POST /user Prefer: code=200: 200
+POST /user Prefer: code=418: 418
+POST /user body []: 400
+POST /user/createWithList as walked: 200
+POST /user/createWithList Prefer: code=200: 200
+POST /user/createWithList Prefer: code=418: 418
+POST /user/createWithList body []: 200
+PUT /user/theUser as walked: 200
+PUT /user/theUser Prefer: code=200: 200
+PUT /user/theUser Prefer: code=400: 400
+PUT /user/theUser Prefer: code=404: 404
+PUT /user/theUser Prefer: code=418: 418
+PUT /user/theUser body []: 400
+DELETE /user/theUser as walked: 200
+DELETE /user/theUser Prefer: code=200: 200
+DELETE /user/theUser Prefer: code=400: 400
+DELETE /user/theUser Prefer: code=404: 404
+DELETE /user/theUser Prefer: code=418: 418

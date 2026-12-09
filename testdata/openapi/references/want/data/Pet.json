@@ -1,0 +1,10 @@
+[
+  {
+    "categoryId": 1,
+    "id": 1,
+    "name": "Rex",
+    "tagIds": [
+      1
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+# An inline request body is given a schema/ file named for its operation, and a component
+# schema already holds that name, so the body's file takes the next one, once.
+openapi: 3.1.0
+info: { title: Stems, version: "1" }
+paths:
+  /things:
+    post:
+      operationId: addThing
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { name: { type: string } } }
+      responses:
+        "201": { description: made }
+    put:
+      operationId: putThing
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/addThingBody" }
+      responses:
+        "200": { description: put }
+components:
+  schemas:
+    addThingBody: { type: object, properties: { id: { type: integer } } }

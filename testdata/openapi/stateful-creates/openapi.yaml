@@ -1,0 +1,102 @@
+# One resource per way a create answers: 201 with Location, 200 with the record, the key
+# alone, 202 accepted, and a 409 for a key that exists. Written for these tests.
+openapi: 3.1.0
+info:
+  title: Creates
+  version: "1"
+paths:
+  /apples:
+    get:
+      operationId: listApples
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Apple" } } } } } }
+    post:
+      operationId: addApple
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Apple" } } } }
+      responses:
+        "201":
+          description: created, and where
+          headers:
+            Location: { schema: { type: string } }
+          content: { application/json: { schema: { $ref: "#/components/schemas/Apple" } } }
+  /apples/{appleId}:
+    get:
+      operationId: getApple
+      parameters: [{ name: appleId, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Apple" } } } }, "404": { description: none } }
+  /pears:
+    get:
+      operationId: listPears
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Pear" } } } } } }
+    post:
+      operationId: addPear
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Pear" } } } }
+      responses: { "200": { description: the record, content: { application/json: { schema: { $ref: "#/components/schemas/Pear" } } } } }
+  /pears/{pearId}:
+    get:
+      operationId: getPear
+      parameters: [{ name: pearId, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Pear" } } } }, "404": { description: none } }
+  /plums:
+    get:
+      operationId: listPlums
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Plum" } } } } } }
+    post:
+      operationId: addPlum
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Plum" } } } }
+      responses:
+        "201":
+          description: the key alone
+          content:
+            application/json:
+              schema: { type: object, required: [id], properties: { id: { type: integer } } }
+  /plums/{plumId}:
+    get:
+      operationId: getPlum
+      parameters: [{ name: plumId, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Plum" } } } }, "404": { description: none } }
+  /figs:
+    get:
+      operationId: listFigs
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Fig" } } } } } }
+    post:
+      operationId: addFig
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Fig" } } } }
+      responses:
+        "202":
+          description: accepted; the key and a status
+          content:
+            application/json:
+              schema: { type: object, properties: { id: { type: integer }, status: { type: string, enum: [queued] } } }
+  /figs/{figId}:
+    get:
+      operationId: getFig
+      parameters: [{ name: figId, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Fig" } } } }, "404": { description: none } }
+  /limes:
+    get:
+      operationId: listLimes
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Lime" } } } } } }
+    post:
+      operationId: addLime
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Lime" } } } }
+      responses:
+        "201": { description: created, content: { application/json: { schema: { $ref: "#/components/schemas/Lime" } } } }
+        "409": { description: a lime with that code exists, content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+  /limes/{code}:
+    get:
+      operationId: getLime
+      parameters: [{ name: code, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Lime" } } } }, "404": { description: none } }
+components:
+  schemas:
+    Apple: { type: object, properties: { id: { type: integer, readOnly: true }, variety: { type: string, example: gala } } }
+    Pear: { type: object, properties: { id: { type: integer, readOnly: true }, variety: { type: string, example: conference } } }
+    Plum: { type: object, properties: { id: { type: integer, readOnly: true }, ripe: { type: boolean } } }
+    Fig: { type: object, properties: { id: { type: integer, readOnly: true }, weight: { type: number } } }
+    Lime:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string, example: L-1 }
+        juicy: { type: boolean }
+    Problem: { type: object, properties: { title: { type: string } } }

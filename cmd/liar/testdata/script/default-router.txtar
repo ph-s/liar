@@ -1,0 +1,170 @@
+# With no file named, liar looks folder by folder: ./liar.jsonnet, ./liar.json,
+# ./.liar/liar.jsonnet, then ./.liar/liar.json. When none exists it names
+# liar.jsonnet. eval and routes share the lookup with serve. A
+# liar file named .json is held to plain JSON: one holding Jsonnet exits 3, naming the
+# file, line and column, and nothing in it runs.
+
+# liar.jsonnet alone.
+cd root
+exitcode 0 liar eval
+cmp stdout want-root.json
+exitcode 0 liar routes
+stdout '^body  /root$'
+
+# .liar/liar.jsonnet alone, with its own import read from beside it.
+cd ../dotliar
+exitcode 0 liar eval
+cmp stdout want-dotliar.json
+exitcode 0 liar routes
+stdout '^body  /dotliar$'
+
+# Both: liar.jsonnet wins.
+cd ../both
+exitcode 0 liar eval
+cmp stdout want-both.json
+exitcode 0 liar routes
+stdout '^body  /both-root$'
+
+# liar.json alone.
+cd ../json
+exitcode 0 liar eval
+cmp stdout want-json.json
+exitcode 0 liar routes
+stdout '^body  /json$'
+
+# liar.jsonnet and liar.json: Jsonnet wins within a folder.
+cd ../both-root
+exitcode 0 liar eval
+cmp stdout want-both-root.json
+exitcode 0 liar routes
+stdout '^body  /both-root-jsonnet$'
+
+# liar.json and .liar/liar.jsonnet: the top level wins whatever the extension.
+cd ../json-over-dotliar
+exitcode 0 liar eval
+cmp stdout want-json-over-dotliar.json
+exitcode 0 liar routes
+stdout '^body  /top-json$'
+
+# .liar/liar.json alone.
+cd ../dotliar-json
+exitcode 0 liar eval
+cmp stdout want-dotliar-json.json
+exitcode 0 liar routes
+stdout '^body  /dotliar-json$'
+
+# A liar.json holding Jsonnet is refused at load by every command that loads it,
+# found or named, and the local never runs.
+cd ../json-code
+exitcode 3 liar eval
+stderr 'liar\.json:2:3: not plain JSON: invalid character .l. looking for beginning of object key string; .*rename the file to \.jsonnet'
+! stdout .
+exitcode 3 liar routes
+stderr 'liar\.json:2:3: not plain JSON'
+exitcode 3 liar check
+stderr 'liar\.json:2:3: not plain JSON'
+exitcode 3 liar serve --strict --port 0 liar.json
+stderr 'liar\.json:2:3: not plain JSON'
+! stderr 'listening'
+
+# None: the plain name, so the error is the one a missing liar.jsonnet gives.
+cd ../neither
+exitcode 3 liar eval
+stderr '^liar eval: file to evaluate: .*liar\.jsonnet: no such file$'
+! stderr '\.liar'
+exitcode 3 liar routes
+stderr '^liar routes: liar file: .*liar\.jsonnet: no such file$'
+! stderr '\.liar'
+
+# Only the old names, router.jsonnet and router.json: neither is read, and the error
+# names liar.jsonnet, the file liar looks for.
+cd ../old-names
+exitcode 3 liar eval
+stderr '^liar eval: file to evaluate: .*liar\.jsonnet: no such file$'
+! stderr 'router\.json'
+! stdout .
+exitcode 3 liar routes
+stderr '^liar routes: liar file: .*liar\.jsonnet: no such file$'
+exitcode 3 liar check
+stderr 'liar\.jsonnet: no such file'
+exitcode 3 liar serve --strict --port 0
+stderr 'liar\.jsonnet: no such file'
+! stderr 'listening'
+
+-- root/liar.jsonnet --
+{ '/root': { body: 'root' } }
+-- root/want-root.json --
+{
+  "/root": {
+    "body": "root"
+  }
+}
+-- dotliar/.liar/liar.jsonnet --
+local data = import 'data.libsonnet';
+{ '/dotliar': { body: data } }
+-- dotliar/.liar/data.libsonnet --
+'dotliar-import'
+-- dotliar/want-dotliar.json --
+{
+  "/dotliar": {
+    "body": "dotliar-import"
+  }
+}
+-- both/liar.jsonnet --
+{ '/both-root': { body: 'both-root' } }
+-- both/.liar/liar.jsonnet --
+{ '/both-dotliar': { body: 'both-dotliar' } }
+-- both/want-both.json --
+{
+  "/both-root": {
+    "body": "both-root"
+  }
+}
+-- json/liar.json --
+{ "/json": { "body": "json" } }
+-- json/want-json.json --
+{
+  "/json": {
+    "body": "json"
+  }
+}
+-- both-root/liar.jsonnet --
+{ '/both-root-jsonnet': { body: 'jsonnet' } }
+-- both-root/liar.json --
+{ "/both-root-json": { "body": "json" } }
+-- both-root/want-both-root.json --
+{
+  "/both-root-jsonnet": {
+    "body": "jsonnet"
+  }
+}
+-- json-over-dotliar/liar.json --
+{ "/top-json": { "body": "top" } }
+-- json-over-dotliar/.liar/liar.jsonnet --
+{ '/dotliar-jsonnet': { body: 'dotliar' } }
+-- json-over-dotliar/want-json-over-dotliar.json --
+{
+  "/top-json": {
+    "body": "top"
+  }
+}
+-- dotliar-json/.liar/liar.json --
+{ "/dotliar-json": { "body": "dotliar-json" } }
+-- dotliar-json/want-dotliar-json.json --
+{
+  "/dotliar-json": {
+    "body": "dotliar-json"
+  }
+}
+-- json-code/liar.json --
+{
+  local x = error 'this must never run',
+  "/x": { "body": x }
+}
+-- old-names/router.jsonnet --
+{ '/old': { body: 'old' } }
+-- old-names/router.json --
+{ "/old-json": { "body": "old" } }
+-- neither/README --
+Deliberately empty: no liar.jsonnet, liar.json, .liar/liar.jsonnet or
+.liar/liar.json.

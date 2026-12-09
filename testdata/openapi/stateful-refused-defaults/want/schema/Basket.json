@@ -1,0 +1,23 @@
+{
+  "$id": "Basket.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "minimum": 1,
+      "readOnly": true,
+      "type": "integer"
+    },
+    "items": {
+      "items": {
+        "$ref": "Item.json"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "items"
+  ],
+  "type": "object"
+}

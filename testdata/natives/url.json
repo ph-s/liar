@@ -1,0 +1,162 @@
+[
+  {
+    "name": "parse splits a URL",
+    "expr": "url.parse('https://api.example.com:8443/a%20b/c?x=1&x=2&y=a+b#top')",
+    "want": {
+      "scheme": "https",
+      "host": "api.example.com",
+      "port": "8443",
+      "path": "/a b/c",
+      "query": {
+        "x": [
+          "1",
+          "2"
+        ],
+        "y": [
+          "a b"
+        ]
+      },
+      "fragment": "top"
+    }
+  },
+  {
+    "name": "parse gives '' for what is absent",
+    "expr": "url.parse('/items')",
+    "want": {
+      "scheme": "",
+      "host": "",
+      "port": "",
+      "path": "/items",
+      "query": {},
+      "fragment": ""
+    }
+  },
+  {
+    "name": "parse unbrackets an IPv6 host",
+    "expr": "url.parse('http://[::1]:8080/').host",
+    "want": "::1"
+  },
+  {
+    "name": "parse refuses a bad escape in the query",
+    "expr": "url.parse('/x?a=%zz')",
+    "error": "std.native('url.parse'): s: the query of \"/x?a=%zz\": invalid URL escape \"%zz\""
+  },
+  {
+    "name": "parse refuses a bad URL",
+    "expr": "url.parse('http://[::1')",
+    "error": "std.native('url.parse'): s: parse \"http://[::1\""
+  },
+  {
+    "name": "build writes the parts, query sorted",
+    "expr": "url.build({ scheme: 'https', host: 'api.example.com', path: '/a b', query: { z: 'last', a: ['1', 2] }, fragment: 'top' })",
+    "want": "https://api.example.com/a%20b?a=1&a=2&z=last#top"
+  },
+  {
+    "name": "build takes a port as a number",
+    "expr": "url.build({ scheme: 'http', host: 'localhost', port: 8080, path: '/' })",
+    "want": "http://localhost:8080/"
+  },
+  {
+    "name": "build brackets an IPv6 host",
+    "expr": "url.build({ scheme: 'http', host: '::1', path: '/' })",
+    "want": "http://[::1]/"
+  },
+  {
+    "name": "build is parse's inverse",
+    "expr": "local s = 'https://api.example.com:8443/a%20b/c?x=1&x=2&y=a+b#top'; url.build(url.parse(s)) == s",
+    "want": true
+  },
+  {
+    "name": "build escapes what a query value holds",
+    "expr": "url.build({ path: '/next', query: { cursor: 'a&b=c d' } })",
+    "want": "/next?cursor=a%26b%3Dc+d"
+  },
+  {
+    "name": "build names a field it does not know",
+    "expr": "url.build({ qurey: {} })",
+    "error": "std.native('url.build'): parts has a field \"qurey\"; the fields are scheme, host, port, path, query, fragment"
+  },
+  {
+    "name": "build names a query value of the wrong type",
+    "expr": "url.build({ query: { a: { b: 1 } } })",
+    "error": "std.native('url.build'): parts.query.a must be a string, a number or an array of them, got object"
+  },
+  {
+    "name": "build names a field of the wrong type",
+    "expr": "url.build({ host: 1 })",
+    "error": "std.native('url.build'): parts.host must be a string, got number"
+  },
+  {
+    "name": "build names a port of the wrong type",
+    "expr": "url.build({ host: 'localhost', port: true })",
+    "error": "std.native('url.build'): parts.port must be a string or a number, got boolean"
+  },
+  {
+    "name": "build names a query that is not an object",
+    "expr": "url.build({ query: ['a'] })",
+    "error": "std.native('url.build'): parts.query must be an object of names to values, got array"
+  },
+  {
+    "name": "build reads a null query as none",
+    "expr": "url.build({ path: '/a', query: null })",
+    "want": "/a"
+  },
+  {
+    "name": "encode escapes all but the unreserved, a space as %20",
+    "expr": "url.encode('a b+c/d?e=&f~-._')",
+    "want": "a%20b%2Bc%2Fd%3Fe%3D%26f~-._"
+  },
+  {
+    "name": "encode escapes UTF-8 bytes",
+    "expr": "url.encode('é')",
+    "want": "%C3%A9"
+  },
+  {
+    "name": "decode is encode's inverse",
+    "expr": "local s = 'a b+c/d?e=&f~ é'; url.decode(url.encode(s)) == s",
+    "want": true
+  },
+  {
+    "name": "decode leaves a + alone",
+    "expr": "url.decode('a+b%20c')",
+    "want": "a+b c"
+  },
+  {
+    "name": "decode refuses a bad escape",
+    "expr": "url.decode('%zz')",
+    "error": "std.native('url.decode'): s: invalid URL escape \"%zz\""
+  },
+  {
+    "name": "isHttp takes an absolute http or https URL with a host",
+    "expr": "[url.isHttp(u) for u in ['http://localhost:3000/hooks', 'https://hooks.test/h?q=1#f', 'HTTPS://A.test:443/h', 'http://[::1]:9/h']]",
+    "want": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "isHttp refuses what send refuses",
+    "expr": "[url.isHttp(u) for u in ['http://', 'ftp://x', 'http://a b/', 'localhost:3000/x', '/relative', 'http://a:x/h', '']]",
+    "want": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "name": "isHttp is false for a value that is not a string",
+    "expr": "[url.isHttp(v) for v in [null, 3, ['http://a'], { url: 'http://a' }]]",
+    "want": [
+      false,
+      false,
+      false,
+      false
+    ]
+  }
+]

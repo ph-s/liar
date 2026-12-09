@@ -1,0 +1,61 @@
+/* The lockup stands in for the title: its text is hidden, not removed, so the page's heading
+   keeps its name. The images beside this one are copies of the artwork, which a
+   check holds byte for byte to its sources. */
+.menu-title {
+  font-size: 0;
+}
+
+.menu-title::before {
+  content: "";
+  display: inline-block;
+  width: 7.2rem;
+  height: 1.8rem;
+  vertical-align: middle;
+  background: url("lockup-light.svg") left center / contain no-repeat;
+}
+
+.coal .menu-title::before {
+  background-image: url("lockup-dark.svg");
+}
+
+/* The evil twin: the brace turned round, in red, while the pointer is on the lockup or, on a
+   touch screen, after a tap. The title fills the bar, so it ignores the pointer and only the
+   lockup takes it; a hover anywhere else in the bar leaves the brace alone. */
+.menu-title {
+  pointer-events: none;
+}
+
+.menu-title::before {
+  pointer-events: auto;
+}
+
+.menu-title:hover::before {
+  background-image: url("lockup-twin-light.svg");
+}
+
+.coal .menu-title:hover::before {
+  background-image: url("lockup-twin-dark.svg");
+}
+
+/* The brace's blue marks the current page and a hovered icon. It is under 4.5:1 on the light
+   background, so it does not colour text. */
+:root {
+  --sidebar-header-border-color: #4c7bcb;
+  --icons-hover: #4c7bcb;
+}
+
+/* On every page, so a reader who arrives from a search result sees it. */
+.liar-experimental {
+  margin-block: 0 1.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--quote-bg);
+  border-inline-start: 0.25rem solid var(--quote-border);
+}
+
+/* The introduction's overview comes as a light and a dark file, like the mark. mdBook's theme is a
+   class on <html>, not the system's scheme, so a <picture> would follow the wrong one when a reader
+   picks a theme by hand. */
+.light .liar-dark-only,
+.coal .liar-light-only {
+  display: none;
+}

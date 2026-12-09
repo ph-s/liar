@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "No rule here depends on a header's name. Header names ignore case, and a pattern that does too is unreadable in an error. liar checks those rules when it answers.",
+  "title": "liar router",
+  "description": "A router written as plain JSON (liar.json). A function and a hidden field have no JSON form. What a function returns is $defs/envelope. The hidden fields are $defs/store, $defs/checks, and $defs/error with $defs/errorAnswer for onError.",
+  "type": "object",
+  "propertyNames": { "$ref": "#/$defs/pattern" },
+  "additionalProperties": { "$ref": "#/$defs/methods" },
+  "examples": [
+    {
+      "/health": { "GET": { "body": { "ok": true } } },
+      "/users/{id}": {
+        "GET": { "body": { "id": 1 } },
+        "DELETE": { "status": 204, "body": null }
+      },
+      "/{rest...}": { "GET": { "proxy": "http://localhost:5173" } }
+    }
+  ],
+  "$defs": {
+    "pattern": {
+      "description": "A path pattern: literal segments, {param} segments, and a {rest...} segment, which must be the last. No pattern is under /_liar/.",
+      "type": "string",
+      "pattern": "^/$|^(/([^/{}]+|\\{[A-Za-z_][A-Za-z0-9_]*\\}))*/([^/{}]+|\\{[A-Za-z_][A-Za-z0-9_]*(\\.\\.\\.)?\\})$",
+      "not": { "pattern": "^/_liar(/|$)" },
+      "examples": ["/", "/users/{id}", "/files/{path...}"]
+    },
+    "methods": {
+      "description": "Maps each HTTP method to its answer. Any method name is allowed, and it is matched exactly.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/envelope" },
+      "examples": [{ "GET": { "body": [] }, "PURGE": { "status": 204, "body": null } }]
+    },
+    "headers": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "delay": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 300000
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/?#]"
+    },
+    "envelope": {
+      "description": "What a method answers: a response with a body or a stream, or a proxy alone.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "description": "the HTTP status; 200 when left out",
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 599,
+          "default": 200,
+          "examples": [201]
+        },
+        "headers": {
+          "description": "the response headers; every value is a string",
+          "$ref": "#/$defs/headers",
+          "examples": [{ "Location": "/users/7" }]
+        },
+        "body": {
+          "description": "what to send, and `null` sends the JSON value `null`; required unless `stream` or `proxy` is given",
+          "examples": [{ "id": 7 }]
+        },
+        "stream": {
+          "description": "in place of `body`; a list of chunks. Each is sent after its own delay. It needs a `Content-Type`, and a status other than 204, 205 or 304",
+          "type": "array",
+          "items": { "$ref": "#/$defs/chunk" },
+          "examples": [[{ "data": "hello" }]]
+        },
+        "delay": {
+          "description": "milliseconds to wait before sending the response; 0 when left out, and at most five minutes. A value outside the range is a `500` marked `config-error`",
+          "$ref": "#/$defs/delay",
+          "default": 0,
+          "examples": [250]
+        },
+        "store": {
+          "description": "what to change in the data clients have written: each collection maps a record's key to the new record. A `null` record deletes the key",
+          "type": "object",
+          "additionalProperties": { "type": "object" },
+          "examples": [{ "users": { "7": { "id": 7 }, "8": null } }]
+        },
+        "send": {
+          "description": "requests to send, in order, once the response is written",
+          "type": "array",
+          "items": { "$ref": "#/$defs/send" },
+          "examples": [[{ "url": "http://localhost:3000/hooks" }]]
+        },
+        "proxy": {
+          "description": "the server to forward the request to, an absolute `http` or `https` URL. No other field may be beside it",
+          "$ref": "#/$defs/url",
+          "examples": ["http://localhost:5173"]
+        }
+      },
+      "if": { "required": ["proxy"] },
+      "then": { "maxProperties": 1 },
+      "else": {
+        "oneOf": [
+          { "required": ["body"] },
+          {
+            "required": ["stream", "headers"],
+            "properties": { "status": { "not": { "enum": [204, 205, 304] } } }
+          }
+        ]
+      },
+      "examples": [
+        { "body": null },
+        {
+          "status": 201,
+          "headers": { "Location": "/users/7" },
+          "body": { "id": 7 },
+          "delay": 250,
+          "store": { "users": { "7": { "id": 7 } } },
+          "send": [{ "url": "http://localhost:3000/hooks", "body": { "created": 7 } }]
+        },
+        {
+          "headers": { "Content-Type": "text/event-stream" },
+          "stream": [{ "data": "hello" }, { "comment": "still here", "delay": 100 }]
+        },
+        { "proxy": "http://localhost:5173" }
+      ]
+    },
+    "chunk": {
+      "description": "One chunk of a stream. The Content-Type says how it is written. Only text/event-stream allows event, id, retry and comment.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "description": "what the chunk sends; required, except under `text/event-stream` in a chunk with a `comment`, `id` or `retry`",
+          "examples": [{ "n": 1 }]
+        },
+        "delay": {
+          "description": "milliseconds to wait before sending this chunk; 0 when left out",
+          "$ref": "#/$defs/delay",
+          "default": 0,
+          "examples": [100]
+        },
+        "event": {
+          "description": "only under `text/event-stream`: the event's type, on one line",
+          "type": "string",
+          "pattern": "^[^\\r\\n\\x00]*$",
+          "examples": ["tick"]
+        },
+        "id": {
+          "description": "only under `text/event-stream`: the event's id, on one line",
+          "type": "string",
+          "pattern": "^[^\\r\\n\\x00]*$",
+          "examples": ["1"]
+        },
+        "retry": {
+          "description": "only under `text/event-stream`: how many milliseconds a client waits before it reconnects",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647,
+          "examples": [5000]
+        },
+        "comment": {
+          "description": "only under `text/event-stream`: text the client skips, written first; a chunk that is only a comment is a heartbeat",
+          "type": "string",
+          "examples": ["still here"]
+        }
+      },
+      "anyOf": [
+        { "required": ["data"] },
+        { "required": ["comment"] },
+        { "required": ["retry"] },
+        { "required": ["id"] }
+      ],
+      "examples": [{ "event": "tick", "id": "1", "data": { "n": 1 }, "delay": 100 }]
+    },
+    "send": {
+      "description": "One request that liar sends after the response.",
+      "type": "object",
+      "required": ["url"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "description": "required; where to send it, an absolute `http` or `https` URL",
+          "$ref": "#/$defs/url",
+          "examples": ["http://localhost:3000/hooks"]
+        },
+        "method": {
+          "description": "the HTTP method; `POST` when left out",
+          "type": "string",
+          "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$",
+          "default": "POST",
+          "examples": ["PUT"]
+        },
+        "headers": {
+          "description": "the request headers; every value is a string",
+          "$ref": "#/$defs/headers",
+          "examples": [{ "X-Event": "job.done" }]
+        },
+        "body": {
+          "description": "written as a response's body is, JSON unless `Content-Type` says otherwise; no body when left out",
+          "examples": [{ "id": "job-1" }]
+        },
+        "delay": {
+          "description": "milliseconds to wait before sending it, counted from the request before it; 0 when left out",
+          "$ref": "#/$defs/delay",
+          "default": 0,
+          "examples": [100]
+        }
+      },
+      "examples": [
+        {
+          "url": "http://localhost:3000/hooks",
+          "headers": { "X-Event": "job.done" },
+          "body": { "id": "job-1", "state": "done" },
+          "delay": 100
+        }
+      ]
+    },
+    "store": {
+      "description": "The hidden store:: field, the initial store. Each collection maps a record's key to the record. A record is any JSON value but null.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "not": { "type": "null" } }
+      },
+      "examples": [{ "notes": { "1": { "id": 1, "text": "first" } }, "drafts": {} }]
+    },
+    "checks": {
+      "description": "The hidden checks:: field: each string is a problem in what the router serves from.",
+      "type": "array",
+      "items": { "type": "string" },
+      "examples": [[], ["users.json[1]: a user needs a name"]]
+    },
+    "error": {
+      "description": "What the hidden onError:: function is called with.",
+      "type": "object",
+      "required": ["marker", "status", "message", "method", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "marker": {
+          "description": "the value of the `Liar` header",
+          "enum": ["bad-request", "not-found", "method-not-allowed", "too-large"],
+          "examples": ["not-found"]
+        },
+        "status": {
+          "description": "the status liar answers with",
+          "enum": [400, 404, 405, 413],
+          "examples": [404]
+        },
+        "message": {
+          "description": "liar's own text, the `detail` that the answer replaces",
+          "type": "string",
+          "examples": ["no route matches GET /user"]
+        },
+        "method": {
+          "description": "the request's method",
+          "type": "string",
+          "examples": ["GET"]
+        },
+        "path": {
+          "description": "the request's path",
+          "type": "string",
+          "examples": ["/user"]
+        },
+        "nearest": {
+          "description": "only on a `404`: up to three patterns nearest the path, closest first",
+          "type": "array",
+          "items": { "type": "string" },
+          "maxItems": 3,
+          "examples": [["/users"]]
+        },
+        "allow": {
+          "description": "only on a `405`: the methods the route allows, sorted",
+          "type": "array",
+          "items": { "type": "string" },
+          "examples": [["GET", "HEAD"]]
+        },
+        "limit": {
+          "description": "only on a `413`: the largest body liar reads, in bytes",
+          "type": "integer",
+          "examples": [1048576]
+        }
+      }
+    },
+    "errorAnswer": {
+      "description": "What the hidden onError:: function returns.",
+      "type": "object",
+      "required": ["body"],
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "description": "required; written as a response's body is",
+          "examples": [{ "code": "not-found" }]
+        },
+        "headers": {
+          "description": "the response headers; `Content-Type` is `application/json` when left out",
+          "$ref": "#/$defs/headers",
+          "examples": [{ "X-Error": "true" }]
+        },
+        "status": {
+          "description": "allowed and ignored, because the status is liar's",
+          "examples": [404]
+        }
+      }
+    }
+  }
+}

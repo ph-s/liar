@@ -1,0 +1,23 @@
+{
+  "$id": "Author.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "Person.json"
+    },
+    {
+      "properties": {
+        "books": {
+          "items": {
+            "$ref": "Book.json"
+          },
+          "type": "array"
+        },
+        "mentor": {
+          "$ref": "Author.json"
+        }
+      },
+      "type": "object"
+    }
+  ]
+}

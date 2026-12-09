@@ -1,0 +1,79 @@
+name: tools
+
+# Dependabot cannot read versions.env, where every tool CI and the devcontainer install is
+# pinned with its checksums. Once a week this runs scripts/bump-tools.sh, which rewrites the
+# file to each tool's latest release that is at least a week old, and opens a pull request
+# with the result, or updates the one already open.
+#
+# Two things about that pull request are GitHub's rules, not this file's:
+# - the repository's settings must allow Actions to create pull requests, or the last step
+#   fails and says so;
+# - a pull request opened with the workflow's own token starts no workflow, so its checks
+#   run only once someone closes and reopens it. Its description says so.
+on:
+  schedule:
+    - cron: "11 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bump:
+    # A fork has no use for a weekly pull request against itself.
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # a stated guess, as in ci.yml
+    permissions:
+      contents: write # to push the branch the pull request is opened from
+      pull-requests: write # to open the pull request, or update its description
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - name: bump the pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          scripts/bump-tools.sh > "$RUNNER_TEMP/report"
+          cat "$RUNNER_TEMP/report"
+      - name: open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: tools/bump
+          TITLE: "chore(tools): bump the pins in versions.env"
+        run: |
+          if git diff --quiet -- versions.env; then
+            echo "every pin is current, or its next release is younger than the cooldown"
+            exit 0
+          fi
+          {
+            echo "## Unfinished or broken"
+            echo
+            echo "Nothing is known to be. A devcontainer installs these pins when it is built, so one built before this change keeps the old tools until it is rebuilt."
+            echo
+            echo "## Verified by"
+            echo
+            echo "\`scripts/bump-tools.sh\`, run by the \`tools\` workflow. It downloaded each release binary for both arches and held its SHA-256 to the digest GitHub records for the asset, where GitHub records one. The Go tools have no hash: \`go install\` verifies them against the Go checksum database."
+            echo
+            echo "**The checks have not run.** A pull request opened with a workflow's token starts no workflow. Close and reopen this one, and CI installs every tool from these pins and runs them."
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/report"
+            echo '```'
+          } > "$RUNNER_TEMP/body"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git commit -m "$TITLE" -- versions.env
+          # Forced: the branch is this job's alone, and last week's unmerged bump is replaced
+          # by this week's, which holds it.
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+          if [ "$(gh pr list --head "$BRANCH" --state open --json number --jq length)" = 0 ]; then
+            gh pr create --head "$BRANCH" --base "$GITHUB_REF_NAME" --title "$TITLE" --body-file "$RUNNER_TEMP/body"
+          else
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body"
+          fi

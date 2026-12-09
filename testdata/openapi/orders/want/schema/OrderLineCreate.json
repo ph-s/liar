@@ -1,0 +1,20 @@
+{
+  "$id": "OrderLineCreate.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "product_id": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "quantity": {
+      "maximum": 100,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "product_id",
+    "quantity"
+  ],
+  "type": "object"
+}

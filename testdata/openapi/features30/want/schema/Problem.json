@@ -1,0 +1,19 @@
+{
+  "$id": "Problem.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "code": {
+      "examples": [
+        7
+      ],
+      "type": "integer"
+    },
+    "message": {
+      "examples": [
+        "it went wrong"
+      ],
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

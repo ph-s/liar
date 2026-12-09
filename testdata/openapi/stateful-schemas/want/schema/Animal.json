@@ -1,0 +1,41 @@
+{
+  "$id": "Animal.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "bornOn": {
+      "format": "date",
+      "type": "string"
+    },
+    "createdAt": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "format": "int64",
+      "readOnly": true,
+      "type": "integer"
+    },
+    "name": {
+      "examples": [
+        "Rex"
+      ],
+      "type": "string"
+    },
+    "status": {
+      "default": "available",
+      "enum": [
+        "available",
+        "sold"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "status",
+    "createdAt"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,208 @@
+# One resource per way an update is sent: PUT replace, PUT as upsert (201 declared), PATCH as
+# a merge patch, PATCH as a JSON Patch, PATCH as either, POST to the item, and PUT to the
+# collection with the key in the body. Written for these tests.
+openapi: 3.1.0
+info:
+  title: Updates
+  version: "1"
+paths:
+  /docs:
+    get:
+      operationId: listDocs
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Doc" } } } } } }
+    post:
+      operationId: addDoc
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Doc" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Doc" } } } } }
+  /docs/{docId}:
+    parameters: [{ name: docId, in: path, required: true, schema: { type: integer } }]
+    get:
+      operationId: getDoc
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Doc" } } } }, "404": { description: none } }
+    put:
+      operationId: replaceDoc
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/Doc" } } } }
+      responses: { "200": { description: replaced, content: { application/json: { schema: { $ref: "#/components/schemas/Doc" } } } }, "404": { description: none } }
+  /keys:
+    get:
+      operationId: listKeys
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Key" } } } } } }
+  /keys/{name}:
+    parameters: [{ name: name, in: path, required: true, schema: { type: string } }]
+    get:
+      operationId: getKey
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Key" } } } }, "404": { description: none } }
+    put:
+      operationId: putKey
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/Key" } } } }
+      responses:
+        "200": { description: replaced, content: { application/json: { schema: { $ref: "#/components/schemas/Key" } } } }
+        "201": { description: created at the name, content: { application/json: { schema: { $ref: "#/components/schemas/Key" } } } }
+    delete:
+      operationId: deleteKey
+      responses: { "204": { description: gone }, "404": { description: none } }
+  /notes:
+    get:
+      operationId: listNotes
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Note" } } } } } }
+    post:
+      operationId: addNote
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Note" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Note" } } } } }
+  /notes/{noteId}:
+    parameters: [{ name: noteId, in: path, required: true, schema: { type: integer } }]
+    get:
+      operationId: getNote
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Note" } } } }, "404": { description: none } }
+    patch:
+      operationId: patchNote
+      requestBody: { content: { application/merge-patch+json: { schema: { $ref: "#/components/schemas/NoteChange" } } } }
+      responses: { "200": { description: merged, content: { application/json: { schema: { $ref: "#/components/schemas/Note" } } } }, "404": { description: none } }
+  /cards:
+    get:
+      operationId: listCards
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Card" } } } } } }
+    post:
+      operationId: addCard
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Card" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Card" } } } } }
+  /cards/{cardId}:
+    parameters: [{ name: cardId, in: path, required: true, schema: { type: integer } }]
+    get:
+      operationId: getCard
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Card" } } } }, "404": { description: none } }
+    patch:
+      operationId: patchCard
+      requestBody:
+        content:
+          application/json-patch+json:
+            schema: { type: array, items: { $ref: "#/components/schemas/PatchOp" } }
+      responses:
+        "200": { description: patched, content: { application/json: { schema: { $ref: "#/components/schemas/Card" } } } }
+        "404": { description: none }
+        "422": { description: the patch does not apply }
+  /tags:
+    get:
+      operationId: listTags
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Tag" } } } } } }
+    post:
+      operationId: addTag
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Tag" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Tag" } } } } }
+  /tags/{tagId}:
+    parameters: [{ name: tagId, in: path, required: true, schema: { type: integer } }]
+    get:
+      operationId: getTag
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Tag" } } } }, "404": { description: none } }
+    patch:
+      operationId: patchTag
+      requestBody:
+        content:
+          application/json-patch+json:
+            schema: { type: array, items: { $ref: "#/components/schemas/PatchOp" } }
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/Tag" }
+      responses:
+        "200": { description: patched either way, content: { application/json: { schema: { $ref: "#/components/schemas/Tag" } } } }
+        "400": { description: a body that is neither }
+        "404": { description: none }
+  /customers:
+    get:
+      operationId: listCustomers
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Customer" } } } } } }
+    post:
+      operationId: createCustomer
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Customer" } } } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Customer" } } } } }
+  /customers/{customer}:
+    parameters: [{ name: customer, in: path, required: true, schema: { type: string } }]
+    get:
+      operationId: getCustomer
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Customer" } } } }, "404": { description: none } }
+    post:
+      operationId: updateCustomer
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/CustomerChange" } } } }
+      responses: { "200": { description: updated, content: { application/json: { schema: { $ref: "#/components/schemas/Customer" } } } }, "404": { description: none } }
+  /birds:
+    put:
+      operationId: updateBird
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/Bird" } } } }
+      responses: { "200": { description: the record its body's id names, content: { application/json: { schema: { $ref: "#/components/schemas/Bird" } } } }, "404": { description: none } }
+    post:
+      operationId: addBird
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/Bird" } } } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Bird" } } } } }
+  /birds/all:
+    get:
+      operationId: listBirds
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Bird" } } } } } }
+  /birds/{birdId}:
+    get:
+      operationId: getBird
+      parameters: [{ name: birdId, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Bird" } } } }, "404": { description: none } }
+components:
+  schemas:
+    Doc:
+      type: object
+      required: [title]
+      properties:
+        id: { type: integer, readOnly: true }
+        title: { type: string, example: Draft }
+        body: { type: string }
+    Key:
+      type: object
+      required: [name, value]
+      properties:
+        name: { type: string, example: colour }
+        value: { type: string, example: blue }
+    Note:
+      type: object
+      required: [text]
+      properties:
+        id: { type: integer, readOnly: true }
+        text: { type: string, example: hello }
+        pinned: { type: boolean, example: false }
+    NoteChange:
+      type: object
+      properties:
+        text: { type: string }
+        pinned: { type: boolean }
+    Card:
+      type: object
+      required: [title]
+      properties:
+        id: { type: integer, readOnly: true }
+        title: { type: string, example: todo }
+        labels: { type: array, items: { type: string } }
+    PatchOp:
+      type: object
+      required: [op, path]
+      properties:
+        op: { type: string, enum: [add, remove, replace, move, copy, test] }
+        path: { type: string }
+        from: { type: string }
+        value: {}
+    Tag:
+      type: object
+      properties:
+        id: { type: integer, readOnly: true }
+        label: { type: string, example: red }
+        hidden: { type: boolean, example: false }
+    Customer:
+      type: object
+      properties:
+        id: { type: string, readOnly: true, example: cus_1 }
+        email: { type: string, example: a@example.com }
+        name: { type: string }
+    CustomerChange:
+      type: object
+      properties:
+        email: { type: string }
+        name: { type: string }
+    Bird:
+      type: object
+      required: [name]
+      properties:
+        id: { type: integer, example: 1 }
+        name: { type: string, example: robin }

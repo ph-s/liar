@@ -1,0 +1,24 @@
+liar init: start a mock from a working example.
+
+  liar init                     list the examples
+  liar init <example> [dir]     copy one into this folder, or into dir
+
+The list ends naming each OpenAPI spec in the folder, with the liar import
+command that writes a mock of it instead.
+
+An example's files (liar.jsonnet and whatever data/, lib/ or schema/ it
+imports) are copied as they are into [dir], the current folder by default,
+which is created if it does not exist; from then on they are yours to edit.
+An existing file is never overwritten: if any would be, liar init names each
+one and writes nothing.
+
+The agent skill and the built-in libraries are written by 'liar export'.
+
+Exit codes: 0 ok, 1 a failure, refusing to overwrite a file included, 2 usage,
+an unknown example included.
+
+Usage:
+  liar init [example] [dir] [flags]
+
+Flags:
+  -h, --help   help for init

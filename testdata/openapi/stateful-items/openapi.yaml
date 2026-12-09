@@ -1,0 +1,196 @@
+# One resource per shape a spec answers one record in. Modelled on each style, written for
+# these tests; no vendor's spec is copied.
+openapi: 3.0.3
+info:
+  title: Item shapes
+  version: "1"
+paths:
+  /notes:
+    get:
+      operationId: listNotes
+      responses:
+        "200":
+          description: notes
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Note" } }
+    post:
+      operationId: addNote
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Note" }
+      responses:
+        "201":
+          description: the note, bare
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Note" }
+  /notes/{noteId}:
+    parameters:
+      - { name: noteId, in: path, required: true, schema: { type: integer } }
+    get:
+      operationId: getNote
+      responses:
+        "200":
+          description: the note, bare
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Note" }
+        "404": { description: no such note }
+    put:
+      operationId: replaceNote
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Note" }
+      responses:
+        "200":
+          description: replaced
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Note" }
+        "404": { description: no such note }
+    delete:
+      operationId: deleteNote
+      responses:
+        "204": { description: gone }
+        "404": { description: no such note }
+  /tasks:
+    get:
+      operationId: listTasks
+      responses:
+        "200":
+          description: tasks, wrapped
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TaskList" }
+    post:
+      operationId: addTask
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Task" }
+      responses:
+        "201":
+          description: the task, wrapped
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TaskEnvelope" }
+  /tasks/{taskId}:
+    parameters:
+      - { name: taskId, in: path, required: true, schema: { type: integer } }
+    get:
+      operationId: getTask
+      responses:
+        "200":
+          description: the task, wrapped
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TaskEnvelope" }
+        "404": { description: no such task }
+    patch:
+      operationId: updateTask
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Task" }
+      responses:
+        "200":
+          description: the task, wrapped
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TaskEnvelope" }
+        "404": { description: no such task }
+    delete:
+      operationId: deleteTask
+      responses:
+        "204": { description: gone }
+        "404": { description: no such task }
+  /authors:
+    get:
+      operationId: listAuthors
+      responses:
+        "200":
+          description: a JSON:API document of authors
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/AuthorResource" } }
+    post:
+      operationId: createAuthor
+      requestBody:
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              properties:
+                data: { $ref: "#/components/schemas/AuthorResource" }
+      responses:
+        "201":
+          description: a JSON:API document of the author
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/AuthorResource" }
+  /authors/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getAuthor
+      responses:
+        "200":
+          description: a JSON:API document of the author
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/AuthorResource" }
+                  links: { type: object, properties: { self: { type: string } } }
+        "404": { description: no such author }
+    delete:
+      operationId: deleteAuthor
+      responses:
+        "204": { description: gone }
+        "404": { description: no such author }
+components:
+  schemas:
+    Note:
+      type: object
+      required: [text]
+      properties:
+        id: { type: integer, readOnly: true }
+        text: { type: string, example: buy milk }
+    Task:
+      type: object
+      required: [title]
+      properties:
+        id: { type: integer, readOnly: true }
+        title: { type: string, example: write tests }
+        done: { type: boolean, default: false }
+    TaskList:
+      type: object
+      required: [data]
+      properties:
+        data: { type: array, items: { $ref: "#/components/schemas/Task" } }
+    TaskEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/Task" }
+    AuthorResource:
+      type: object
+      required: [type, attributes]
+      properties:
+        id: { type: string, readOnly: true }
+        type: { type: string, enum: [authors] }
+        attributes:
+          type: object
+          required: [name]
+          properties:
+            name: { type: string, example: Ursula }

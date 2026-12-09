@@ -1,0 +1,62 @@
+# Models and routes that draw different amounts: a file binds a rand native, or a model,
+# only when one of its values uses it.
+openapi: 3.1.0
+info: { title: Uses, version: "1" }
+paths:
+  /fixed:
+    get:
+      responses:
+        "200":
+          description: every field given, so nothing is drawn
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Fixed" }
+              example: { a: x }
+  /number:
+    get:
+      responses:
+        "200":
+          description: a number drawn from the route's own seed, which derives nothing
+          content:
+            application/json:
+              schema: { type: integer, minimum: 1, maximum: 9 }
+  /number/:
+    get:
+      responses:
+        "200": { description: served at /number already }
+  /bad:
+    get:
+      responses:
+        "200": { description: ok }
+        "99": { description: not a status liar serves }
+  /fixed/{a}:
+    get:
+      responses:
+        "200":
+          description: the record whose a is the path's
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Fixed" }
+        "404":
+          description: a model used where the lookup has bound found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Drawn" }
+components:
+  schemas:
+    Fixed:
+      type: object
+      properties:
+        a: { type: string, examples: [x] }
+        b: { type: integer, default: 2 }
+    Drawn:
+      type: object
+      properties:
+        label: { type: string }
+    Wraps:
+      type: object
+      properties:
+        fixed: { $ref: "#/components/schemas/Fixed" }
+    Picks:
+      type: string
+      enum: [a, b]

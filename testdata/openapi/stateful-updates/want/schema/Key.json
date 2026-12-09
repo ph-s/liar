@@ -1,0 +1,19 @@
+{
+  "$id": "Key.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "name": {
+      "example": "colour",
+      "type": "string"
+    },
+    "value": {
+      "example": "blue",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "value"
+  ],
+  "type": "object"
+}

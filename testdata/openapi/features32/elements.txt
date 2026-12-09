@@ -1,0 +1,108 @@
+operation GET /books
+  at #/paths/~1books/get (line 8)
+  in routes/books.jsonnet: a request to it
+response GET /books 200 application/json
+  at #/paths/~1books/get/responses/200/content/application~1json (line 20)
+  in routes/books.jsonnet: a request it answers 200 without Prefer: code=
+parameter GET /books query author
+  at #/paths/~1books/get/parameters/0 (line 12)
+  in routes/books.jsonnet: enough records that author changes the answer
+list GET /books filter author
+  at #/paths/~1books/get (line 8)
+  in data/Book.json: records of Book some of which author leaves out, and a request that sends it
+operation QUERY /books
+  at #/paths/~1books/query (line 22)
+  in routes/books.jsonnet: a request to it
+response QUERY /books 200 application/json
+  at #/paths/~1books/query/responses/200/content/application~1json (line 44)
+  in routes/books.jsonnet: a request it answers 200 without Prefer: code=
+response QUERY /books 422 application/problem+json
+  at #/paths/~1books/query/responses/422/content/application~1problem+json (line 49)
+  in routes/books.jsonnet: a request whose body breaks its schema
+request body QUERY /books application/json
+  at #/paths/~1books/query/requestBody/content/application~1json (line 39)
+  in routes/books.jsonnet: a request whose body is application/json, answered as the spec says
+parameter QUERY /books querystring q
+  at #/paths/~1books/query/parameters/0 (line 27)
+  in routes/books.jsonnet: a request whose querystring q breaks its schema, refused
+operation PURGE /books
+  at #/paths/~1books/additionalOperations/PURGE (line 53)
+  in routes/books.jsonnet: a request to it
+response PURGE /books 204
+  at #/paths/~1books/additionalOperations/PURGE/responses/204 (line 56)
+  in routes/books.jsonnet: a request it answers 204 without Prefer: code=
+operation GET /books/{isbn}
+  at #/paths/~1books~1{isbn}/additionalOperations/GET (line 93)
+  unserved: additionalOperations names GET, which the path's get field declares
+operation GET /books/{isbn}
+  at #/paths/~1books~1{isbn}/get (line 58)
+  in routes/books.jsonnet: a request to it
+response GET /books/{isbn} 200 application/json
+  at #/paths/~1books~1{isbn}/get/responses/200/content/application~1json (line 67)
+  in routes/books.jsonnet: a request it answers 200 without Prefer: code=
+response GET /books/{isbn} 404 application/problem+json
+  at #/paths/~1books~1{isbn}/get/responses/404/content/application~1problem+json (line 77)
+  in routes/books.jsonnet: a request naming a record that is not there
+parameter GET /books/{isbn} path isbn
+  at #/paths/~1books~1{isbn}/get/parameters/0 (line 62)
+  in routes/books.jsonnet: a request to it
+operation LOCK /books/{isbn}
+  at #/paths/~1books~1{isbn}/additionalOperations/LOCK (line 81)
+  in routes/books.jsonnet: a request to it
+response LOCK /books/{isbn} 200 application/json
+  at #/paths/~1books~1{isbn}/additionalOperations/LOCK/responses/200/content/application~1json (line 87)
+  in routes/books.jsonnet: a request it answers 200 without Prefer: code=
+operation GET /counts
+  at #/paths/~1counts/get (line 173)
+  in routes/counts.jsonnet: a request to it
+response GET /counts 200 text/plain
+  at #/paths/~1counts/get/responses/200/content/text~1plain (line 179)
+  in routes/counts.jsonnet: a request it answers 200 without Prefer: code=
+operation POST /editions
+  at #/paths/~1editions/post (line 182)
+  in routes/editions.jsonnet: a request to it
+response POST /editions 201 application/json
+  at #/paths/~1editions/post/responses/201/content/application~1json (line 193)
+  in routes/editions.jsonnet: a request it answers 201 without Prefer: code=
+response POST /editions 422
+  at #/paths/~1editions/post/responses/422 (line 195)
+  in routes/editions.jsonnet: a request whose body breaks its schema
+request body POST /editions application/json
+  at #/paths/~1editions/post/requestBody/content/application~1json (line 187)
+  in routes/editions.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /events
+  at #/paths/~1events/get (line 109)
+  in routes/events.jsonnet: a request to it
+response GET /events 200 text/event-stream
+  at #/paths/~1events/get/responses/200/content/text~1event-stream (line 117)
+  in routes/events.jsonnet: a request it answers 200 without Prefer: code=
+operation GET /feed
+  at #/paths/~1feed/get (line 136)
+  in routes/feed.jsonnet: a request to it
+response GET /feed 200 application/jsonl
+  at #/paths/~1feed/get/responses/200/content/application~1jsonl (line 142)
+  in routes/feed.jsonnet: a request it answers 200 without Prefer: code=
+operation GET /health
+  at #/paths/~1health/get (line 98)
+  in routes/health.jsonnet: a request to it
+response GET /health 200 text/plain
+  at #/paths/~1health/get/responses/200/content/text~1plain (line 104)
+  in routes/health.jsonnet: a request it answers 200 without Prefer: code=
+operation GET /log
+  at #/paths/~1log/get (line 145)
+  in routes/log.jsonnet: a request to it
+response GET /log 200 text/plain
+  at #/paths/~1log/get/responses/200/content/text~1plain (line 151)
+  in routes/log.jsonnet: a request it answers 200 without Prefer: code=
+operation GET /parts
+  at #/paths/~1parts/get (line 164)
+  in routes/parts.jsonnet: a request to it
+response GET /parts 200 multipart/mixed
+  at #/paths/~1parts/get/responses/200/content/multipart~1mixed (line 170)
+  in routes/parts.jsonnet: a request it answers 200 without Prefer: code=
+operation GET /seq
+  at #/paths/~1seq/get (line 154)
+  in routes/seq.jsonnet: a request to it
+response GET /seq 200 application/json-seq
+  at #/paths/~1seq/get/responses/200/content/application~1json-seq (line 160)
+  in routes/seq.jsonnet: a request it answers 200 without Prefer: code=

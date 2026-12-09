@@ -1,0 +1,21 @@
+{
+  "$id": "Dog.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "bark": {
+      "enum": [
+        "woof",
+        "yap"
+      ],
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "bark"
+  ],
+  "type": "object"
+}

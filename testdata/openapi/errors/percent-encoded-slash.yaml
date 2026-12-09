@@ -1,0 +1,16 @@
+# a%2Fb is two tokens, a and b, since the fragment is percent-decoded before it is split.
+# The key a/b is reached as a~1b, so this reference points at nothing.
+openapi: 3.1.0
+info: { title: Slash, version: "1" }
+paths:
+  /a:
+    get:
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/a%2Fb" }
+components:
+  schemas:
+    a/b: { type: object }

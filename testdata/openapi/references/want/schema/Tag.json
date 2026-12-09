@@ -1,0 +1,19 @@
+{
+  "$id": "Tag.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "examples": [
+        1
+      ],
+      "type": "integer"
+    },
+    "name": {
+      "examples": [
+        "friendly"
+      ],
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

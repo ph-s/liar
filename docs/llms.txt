@@ -1,0 +1,52 @@
+# liar
+
+> liar serves mock APIs from one file. A route answers with fixed JSON, or with Jsonnet that
+> reads the request and builds the answer, and the same requests get the same answers every time. These are the
+> docs: how to use liar. A coding agent writing a mock reads the skill instead: `liar docs` prints it, and
+> `liar mcp` sends it when a session starts.
+
+Everything in liar is experimental: any feature may change or be removed in any release.
+
+The pages are HTML, each linked below in the order the docs' sidebar lists them.
+
+## Learn
+
+- [Introduction](index.html): what liar is, how to install it, and where to start
+- [Getting started](getting-started.html): a mock in one JSON file, served and changed while it runs, then a route that reads the request
+- [The request and the answer](request-and-answer.html): what a route is given, what it can answer, and how liar picks a route
+- [Jsonnet for mocks](jsonnet.html): the language a route is written in
+- [Tutorial: a blog API](tutorial.html): a mock built from an empty folder, up to writes the next read sees
+- [Structuring a mock](structuring.html): several files, shared fixtures, scenarios, and the framework's folders
+
+## Make a mock
+
+- [With a coding agent](with-an-agent.html): import a spec first, connect `liar mcp`, give the agent the skill, ask for the mock, check what it wrote
+- [From an OpenAPI spec](from-a-spec.html): `liar import` writes a working mock from a spec
+- [With the liar plugin](with-the-plugin.html): skills for Claude Code or Codex that install liar, write a mock, and serve it from the binary or a container
+
+## Guides
+
+- [Remembering what a client writes](guides/writes.html): stored collections and writes of your own
+- [Debugging a mock](guides/debugging.html): reading errors, `std.trace`, `liar eval`, `-v`
+- [Running liar in CI and test suites](guides/ci.html): start, wait, stop, `liar check` and `liar test` as steps, settings from the environment, and time limits
+- [Finishing an imported mock](guides/openapi.html): your agent finishes what `liar import` wrote, and takes in a new version of the spec
+- [Validating requests](guides/validation.html): a schema, and the rules a schema cannot express
+- [Writing test data that stays useful](guides/test-data.html): fixtures and seeded rows
+- [Calling the mock from a browser](guides/browser.html): CORS and its flags
+
+## Reference
+
+- [Commands](reference/commands.html): every command, flag, variable and exit code
+- [The router](reference/router.html): the route table, the envelope, the request and errors, with every field
+- [The built-ins](reference/builtins.html): every built-in library
+- [The framework's layout](reference/framework.html): the folders `liar import` writes, and how a record is checked
+- [The import's rules](reference/import.html): what `liar import` reads, which resources it makes stateful, and its report
+- [Tests and coverage](reference/test.html): what a test in `tests/` holds, and what `--coverage` counts
+- [Features](reference/features.html): every feature, and what a version promises
+
+## Optional
+
+- [Current limits](limits.html): what liar cannot do, and what to do instead
+- [Examples](examples.html): the examples `liar init` copies
+- [Privacy](privacy.html): what liar and these docs collect, which is nothing
+- [Legal notice](legal.html): who runs liar and how to reach them

@@ -1,0 +1,23 @@
+{
+  "$id": "NewBasket.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "NewItem.json"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "note": {
+      "type": "string"
+    },
+    "shipping": {
+      "$ref": "NewShipping.json"
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "type": "object"
+}

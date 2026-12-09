@@ -1,0 +1,41 @@
+# A callback whose request body names a schema and an itemSchema. The schema describes the whole
+# body and the itemSchema one item of a stream, so the request liar sends is drawn from the
+# schema. Written for these tests.
+openapi: 3.2.0
+info:
+  title: Callback with both schemas
+  version: 1.0.0
+paths:
+  /orders:
+    post:
+      operationId: placeOrder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [callbackUrl]
+              properties:
+                callbackUrl: { type: string }
+      responses:
+        "202":
+          description: Accepted.
+      callbacks:
+        placed:
+          "{$request.body#/callbackUrl}/placed":
+            post:
+              requestBody:
+                content:
+                  application/json:
+                    schema:
+                      type: object
+                      required: [kind]
+                      properties:
+                        kind: { type: string, example: order.placed }
+                    itemSchema:
+                      type: string
+                      example: not-the-body
+              responses:
+                "200":
+                  description: Received.

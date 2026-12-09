@@ -1,0 +1,22 @@
+{
+  "$id": "Category.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "examples": [
+        1
+      ],
+      "type": "integer"
+    },
+    "name": {
+      "examples": [
+        "Dogs"
+      ],
+      "type": "string"
+    },
+    "parentId": {
+      "type": "integer"
+    }
+  },
+  "type": "object"
+}

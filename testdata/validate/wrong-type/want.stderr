@@ -1,0 +1,3 @@
+liar: warning: data/Pet.json[1].id: type: eleven has type "string", want "integer"
+liar: warning: data/Pet.json[1].photoUrls: type: none has type "string", want "array"
+liar: warning: data/Pet.json[1].status: enum: lost does not equal any of: [available pending sold]

@@ -1,0 +1,72 @@
+operation GET /accounts
+  at #/paths/~1accounts/get (line 20)
+  in routes/accounts.jsonnet: a request to it
+response GET /accounts 200 application/json
+  at #/paths/~1accounts/get/responses/200/content/application~1json (line 23)
+  in routes/accounts.jsonnet: a request it answers 200 without Prefer: code=
+operation POST /accounts
+  at #/paths/~1accounts/post (line 11)
+  in routes/accounts.jsonnet: a request to it
+response POST /accounts 201 application/json
+  at #/paths/~1accounts/post/responses/201/content/application~1json (line 15)
+  in routes/accounts.jsonnet: a request it answers 201 without Prefer: code=
+response POST /accounts 400
+  at #/paths/~1accounts/post/responses/400 (line 16)
+  in routes/accounts.jsonnet: a request whose body breaks its schema
+response POST /accounts 401
+  at #/paths/~1accounts/post/responses/401 (line 17)
+  in routes/accounts.jsonnet: a request it answers 401; the spec gives no condition a request can meet, so Prefer: code=401 shows it
+response POST /accounts 409
+  at #/paths/~1accounts/post/responses/409 (line 18)
+  in routes/accounts.jsonnet: a create naming a record that is there
+response POST /accounts 422
+  at #/paths/~1accounts/post/responses/422 (line 19)
+  in routes/accounts.jsonnet: a request it answers 422 without Prefer: code=; the spec says: The owner is under 18, or the currency is not one the bank holds. Ages are checked against the owner's date of birth.
+request body POST /accounts application/json
+  at #/paths/~1accounts/post/requestBody/content/application~1json (line 13)
+  in routes/accounts.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /accounts/{id}
+  at #/paths/~1accounts~1{id}/get (line 26)
+  in routes/accounts.jsonnet: a request to it
+response GET /accounts/{id} 200 application/json
+  at #/paths/~1accounts~1{id}/get/responses/200/content/application~1json (line 28)
+  in routes/accounts.jsonnet: a request it answers 200 without Prefer: code=
+response GET /accounts/{id} 404
+  at #/paths/~1accounts~1{id}/get/responses/404 (line 29)
+  in routes/accounts.jsonnet: a request naming a record that is not there
+parameter GET /accounts/{id} path id
+  at #/paths/~1accounts~1{id}/parameters/0 (line 25)
+  in routes/accounts.jsonnet: a request to it
+operation PATCH /accounts/{id}
+  at #/paths/~1accounts~1{id}/patch (line 30)
+  in routes/accounts.jsonnet: a request to it
+response PATCH /accounts/{id} 200 application/json
+  at #/paths/~1accounts~1{id}/patch/responses/200/content/application~1json (line 34)
+  in routes/accounts.jsonnet: a request it answers 200 without Prefer: code=
+response PATCH /accounts/{id} 404
+  at #/paths/~1accounts~1{id}/patch/responses/404 (line 35)
+  in routes/accounts.jsonnet: a request naming a record that is not there
+response PATCH /accounts/{id} 412
+  at #/paths/~1accounts~1{id}/patch/responses/412 (line 36)
+  in routes/accounts.jsonnet: a request it answers 412 without Prefer: code=; the spec says: Precondition Failed
+request body PATCH /accounts/{id} application/merge-patch+json
+  at #/paths/~1accounts~1{id}/patch/requestBody/content/application~1merge-patch+json (line 32)
+  in routes/accounts.jsonnet: a request whose body is application/merge-patch+json, answered as the spec says
+parameter PATCH /accounts/{id} path id
+  at #/paths/~1accounts~1{id}/parameters/0 (line 25)
+  in routes/accounts.jsonnet: a request to it
+operation DELETE /accounts/{id}
+  at #/paths/~1accounts~1{id}/delete (line 37)
+  in routes/accounts.jsonnet: a request to it
+response DELETE /accounts/{id} 204
+  at #/paths/~1accounts~1{id}/delete/responses/204 (line 40)
+  in routes/accounts.jsonnet: a request it answers 204 without Prefer: code=
+response DELETE /accounts/{id} 404
+  at #/paths/~1accounts~1{id}/delete/responses/404 (line 41)
+  in routes/accounts.jsonnet: a request naming a record that is not there
+response DELETE /accounts/{id} 409
+  at #/paths/~1accounts~1{id}/delete/responses/409 (line 42)
+  in routes/accounts.jsonnet: a request it answers 409 without Prefer: code=
+parameter DELETE /accounts/{id} path id
+  at #/paths/~1accounts~1{id}/parameters/0 (line 25)
+  in routes/accounts.jsonnet: a request to it

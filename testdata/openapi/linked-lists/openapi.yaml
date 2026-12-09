@@ -1,0 +1,72 @@
+# A seeded record whose list of ids names records that do not exist: a pet's tagIds in its
+# spec example are 7 and 8, and the tags the spec shows are 1 and 2. The import gives each id
+# that names no record the next tag's key in turn, so a list of distinct ids stays distinct
+# and the data check finds no dangling reference. Written for these tests.
+openapi: 3.1.0
+info:
+  title: Linked lists
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: every pet
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Pet" } }
+              example:
+                - { id: 1, name: Rex, tagIds: [7, 8] }
+                - { id: 2, name: Tom, tagIds: [9] }
+  /pets/{petId}:
+    parameters:
+      - { name: petId, in: path, required: true, schema: { type: integer } }
+    get:
+      operationId: getPet
+      responses:
+        "200":
+          description: one pet
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Pet" }
+        "404": { description: none }
+  /tags:
+    get:
+      operationId: listTags
+      responses:
+        "200":
+          description: every tag
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Tag" } }
+              example:
+                - { id: 1, name: friendly }
+                - { id: 2, name: loud }
+  /tags/{tagId}:
+    parameters:
+      - { name: tagId, in: path, required: true, schema: { type: integer } }
+    get:
+      operationId: getTag
+      responses:
+        "200":
+          description: one tag
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Tag" }
+        "404": { description: none }
+components:
+  schemas:
+    Pet:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        tagIds: { type: array, items: { type: integer } }
+    Tag:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: integer }
+        name: { type: string }

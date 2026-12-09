@@ -1,0 +1,27 @@
+{
+  "$id": "Shipping.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "city": {
+      "example": "Lyon",
+      "type": "string"
+    },
+    "method": {
+      "const": "post",
+      "type": "string"
+    },
+    "zone": {
+      "enum": [
+        "eu"
+      ],
+      "example": "eu",
+      "type": "string"
+    }
+  },
+  "required": [
+    "city",
+    "method",
+    "zone"
+  ],
+  "type": "object"
+}

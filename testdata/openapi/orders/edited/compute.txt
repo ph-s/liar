@@ -1,0 +1,4 @@
+local compute(rec) =
+        local products = { [std.toString(p.id)]: p for p in import '../data/Product.json' };
+        local lines = [l { unit_price_cents: products[std.toString(l.product_id)].price_cents } for l in rec.lines];
+        rec { status: 'pending', lines: lines, total_cents: std.foldl(function(sum, l) sum + l.quantity * l.unit_price_cents, lines, 0) };

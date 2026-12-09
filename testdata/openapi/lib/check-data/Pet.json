@@ -1,0 +1,8 @@
+[
+  { "id": 1, "name": "Rex", "photoUrls": [] },
+  { "id": 1, "name": "Same id", "photoUrls": [] },
+  { "id": 2, "name": "Misspelt", "photoUrls": [], "nmae": "x" },
+  { "id": 3, "name": "Nested", "photoUrls": [], "category": { "id": 1, "nam": "x" }, "tags": [{ "id": 1, "label": "y" }] },
+  { "id": "four", "name": "Wrong type", "photoUrls": [] },
+  "not a record"
+]

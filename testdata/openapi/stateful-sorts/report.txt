@@ -1,0 +1,12 @@
+stateful Book at /books and /books/{id}, keyed by id (a create without one takes the next integer), from data/Book.json: GET /books lists (sorts by sort, -year when none is asked for, ties in ascending id, liar's choice); POST /books creates; GET /books/{id} reads
+stateless GET /authors: no item path below /authors reads one Author back by its key
+stateless GET /chapters: no item path below /chapters reads one Chapter back by its key
+stateless GET /shelves: no item path below /shelves reads one Shelf back by its key
+stateless GET /tags: no item path below /tags reads one Tag back by its key
+stateless GET /views: no item path below /views reads one View back by its key
+to do on GET /authors: order the rows by sort here.
+to do on GET /authors: use direction in this answer.
+to do on GET /chapters: order the rows by orderBy here.
+to do on GET /chapters: use order in this answer.
+to do on GET /shelves: order the rows by sort here.
+11 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

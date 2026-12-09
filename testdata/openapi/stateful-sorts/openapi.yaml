@@ -1,0 +1,129 @@
+# One list per way a spec asks for an order: sort by a field or '-' and one, with a default,
+# where ties keep the key's order; sort_by without a default; a sort beside a direction
+# parameter, which liar does not apply; a sort whose values are not fields; an order parameter
+# that says which way, beside a field of the same name that holds a number; and a direction that
+# a field of the same name holds. Written for these tests.
+openapi: 3.1.0
+info:
+  title: Sorts
+  version: "1"
+paths:
+  /books:
+    get:
+      operationId: listBooks
+      parameters:
+        - name: sort
+          in: query
+          schema: { type: string, enum: [title, -title, year, -year], default: -year }
+      responses:
+        "200":
+          description: books
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Book" } }
+              example:
+                - { id: 1, title: Emma, year: 1815 }
+                - { id: 2, title: Beloved, year: 1987 }
+                - { id: 3, title: Persuasion, year: 1817 }
+                - { id: 4, title: Jazz, year: 1987 }
+    post:
+      operationId: addBook
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Book" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Book" } } } } }
+  /books/{id}:
+    parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+    get:
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Book" } } } }, "404": { description: none } }
+  /tags:
+    get:
+      operationId: listTags
+      parameters:
+        - { name: sort_by, in: query, schema: { type: string, enum: [label, -label] } }
+      responses:
+        "200":
+          description: tags
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Tag" } }
+              example:
+                - { id: 1, label: red }
+                - { id: 2, label: blue }
+  /authors:
+    get:
+      operationId: listAuthors
+      parameters:
+        - { name: sort, in: query, schema: { type: string, enum: [name, born] } }
+        - { name: direction, in: query, schema: { type: string, enum: [asc, desc] } }
+      responses:
+        "200":
+          description: authors
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Author" } } } }
+  /shelves:
+    get:
+      operationId: listShelves
+      parameters:
+        - { name: sort, in: query, schema: { type: string, enum: [relevance, popular] } }
+      responses:
+        "200":
+          description: shelves
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Shelf" } } } }
+  /chapters:
+    get:
+      operationId: listChapters
+      parameters:
+        - { name: orderBy, in: query, schema: { type: string } }
+        - { name: order, in: query, schema: { type: string, enum: [asc, desc] } }
+      responses:
+        "200":
+          description: chapters
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Chapter" } } } }
+  /views:
+    get:
+      operationId: listViews
+      parameters:
+        - { name: direction, in: query, schema: { type: string, enum: [asc, desc] } }
+      responses:
+        "200":
+          description: saved views
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/View" } } } }
+components:
+  schemas:
+    Book:
+      type: object
+      required: [id, title, year]
+      properties:
+        id: { type: integer, readOnly: true }
+        title: { type: string }
+        year: { type: integer }
+    Tag:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: integer }
+        label: { type: string }
+    Author:
+      type: object
+      required: [id, name, born]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        born: { type: integer }
+    Shelf:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+    Chapter:
+      type: object
+      required: [id, title]
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        order: { type: [integer, "null"] }
+    View:
+      type: object
+      required: [id, direction]
+      properties:
+        id: { type: integer }
+        direction: { type: string, enum: [asc, desc] }

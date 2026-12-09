@@ -1,0 +1,20 @@
+{
+  "$id": "Row.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "examples": [
+    {
+      "id": 1,
+      "n": "one"
+    }
+  ],
+  "properties": {
+    "id": {
+      "readOnly": true,
+      "type": "integer"
+    },
+    "n": {
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

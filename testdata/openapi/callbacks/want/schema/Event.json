@@ -1,0 +1,11 @@
+{
+  "$id": "Event.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "kind": {
+      "example": "subscription.updated",
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

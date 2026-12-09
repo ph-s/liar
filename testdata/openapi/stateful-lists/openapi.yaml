@@ -1,0 +1,381 @@
+# One resource per list shape a spec answers a collection in. Modelled on each style, written
+# for these tests; no vendor's spec is copied.
+openapi: 3.1.0
+info:
+  title: List shapes
+  version: "1"
+paths:
+  /things:
+    get:
+      operationId: listThings
+      responses:
+        "200":
+          description: a bare array
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Thing" } }
+    post:
+      operationId: addThing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Thing" }
+      responses:
+        "201":
+          description: created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Thing" }
+  /things/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      operationId: getThing
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Thing" }
+        "404": { description: none }
+    delete:
+      operationId: deleteThing
+      responses:
+        "204": { description: gone }
+        "404": { description: none }
+  /charges:
+    get:
+      operationId: listCharges
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+        - { name: starting_after, in: query, schema: { type: string } }
+        - { name: ending_before, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: a list object with a has_more flag
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [object, data, has_more, url]
+                properties:
+                  object: { type: string, enum: [list] }
+                  data: { type: array, items: { $ref: "#/components/schemas/Charge" } }
+                  has_more: { type: boolean }
+                  url: { type: string }
+    post:
+      operationId: createCharge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChargeCreate" }
+      responses:
+        "200":
+          description: the charge
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Charge" }
+  /charges/{charge}:
+    parameters:
+      - { name: charge, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getCharge
+      responses:
+        "200":
+          description: the charge
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Charge" }
+        "404": { description: none }
+    post:
+      operationId: updateCharge
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChargeUpdate" }
+      responses:
+        "200":
+          description: the charge
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Charge" }
+  /widgets:
+    get:
+      operationId: listWidgets
+      parameters:
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1 } }
+      responses:
+        "200":
+          description: items and a total
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WidgetPage" }
+    post:
+      operationId: addWidget
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Widget" }
+      responses:
+        "201":
+          description: created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Widget" }
+  /widgets/{widgetId}:
+    get:
+      operationId: getWidget
+      parameters:
+        - { name: widgetId, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Widget" }
+  /books/:
+    get:
+      operationId: listBooks
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: page_size, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: a page with count, next and previous
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, results]
+                properties:
+                  count: { type: integer }
+                  next: { type: [string, "null"], format: uri }
+                  previous: { type: [string, "null"], format: uri }
+                  results: { type: array, items: { $ref: "#/components/schemas/Book" } }
+    post:
+      operationId: addBook
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Book" }
+      responses:
+        "201":
+          description: created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Book" }
+  /books/{id}/:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      operationId: getBook
+      responses:
+        "200":
+          description: one
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Book" }
+    put:
+      operationId: replaceBook
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Book" }
+      responses:
+        "200":
+          description: replaced
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Book" }
+  /orders:
+    get:
+      operationId: listOrders
+      responses:
+        "200":
+          description: HAL
+          content:
+            application/hal+json:
+              schema:
+                type: object
+                properties:
+                  _embedded:
+                    type: object
+                    properties:
+                      orders: { type: array, items: { $ref: "#/components/schemas/Order" } }
+                  _links:
+                    type: object
+                    properties:
+                      self: { type: object, properties: { href: { type: string } } }
+    post:
+      operationId: addOrder
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Order" }
+      responses:
+        "201":
+          description: created
+          content:
+            application/hal+json:
+              schema: { $ref: "#/components/schemas/Order" }
+  /orders/{orderId}:
+    parameters:
+      - { name: orderId, in: path, required: true, schema: { type: integer } }
+    get:
+      operationId: getOrder
+      responses:
+        "200":
+          description: one
+          content:
+            application/hal+json:
+              schema: { $ref: "#/components/schemas/Order" }
+    delete:
+      operationId: deleteOrder
+      responses:
+        "204": { description: gone }
+  /articles:
+    get:
+      operationId: listArticles
+      responses:
+        "200":
+          description: a JSON:API document
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/ArticleResource" } }
+                  meta:
+                    type: object
+                    properties:
+                      total: { type: integer }
+    post:
+      operationId: createArticle
+      requestBody:
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data: { $ref: "#/components/schemas/ArticleNew" }
+      responses:
+        "201":
+          description: created
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/ArticleResource" }
+  /articles/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getArticle
+      responses:
+        "200":
+          description: one
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/ArticleResource" }
+        "404": { description: none }
+    patch:
+      operationId: updateArticle
+      requestBody:
+        content:
+          application/vnd.api+json:
+            schema:
+              type: object
+              properties:
+                data: { $ref: "#/components/schemas/ArticleNew" }
+      responses:
+        "200":
+          description: updated
+          content:
+            application/vnd.api+json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/ArticleResource" }
+    delete:
+      operationId: deleteArticle
+      responses:
+        "204": { description: gone }
+components:
+  schemas:
+    Thing:
+      type: object
+      required: [name]
+      properties:
+        id: { type: integer, readOnly: true }
+        name: { type: string, example: lamp }
+    Charge:
+      type: object
+      required: [id, object, amount, currency]
+      properties:
+        id: { type: string, readOnly: true, example: ch_1 }
+        object: { type: string, enum: [charge] }
+        amount: { type: integer, minimum: 1, example: 500 }
+        currency: { type: string, example: eur }
+        description: { type: [string, "null"] }
+    ChargeCreate:
+      type: object
+      required: [amount, currency]
+      properties:
+        amount: { type: integer, minimum: 1 }
+        currency: { type: string }
+        description: { type: string }
+    ChargeUpdate:
+      type: object
+      properties:
+        description: { type: string }
+    Widget:
+      type: object
+      required: [name]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+    WidgetPage:
+      type: object
+      required: [items, total]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Widget" } }
+        total: { type: integer }
+    Book:
+      type: object
+      required: [title]
+      properties:
+        id: { type: integer, readOnly: true }
+        title: { type: string, example: Dune }
+    Order:
+      type: object
+      properties:
+        id: { type: integer, readOnly: true }
+        total: { type: number, example: 9.5 }
+    ArticleResource:
+      type: object
+      required: [id, type, attributes]
+      properties:
+        id: { type: string, readOnly: true, example: "1" }
+        type: { type: string, enum: [articles] }
+        attributes: { $ref: "#/components/schemas/ArticleAttributes" }
+    ArticleNew:
+      type: object
+      required: [type, attributes]
+      properties:
+        type: { type: string, enum: [articles] }
+        attributes: { $ref: "#/components/schemas/ArticleAttributes" }
+    ArticleAttributes:
+      type: object
+      required: [title]
+      properties:
+        title: { type: string, example: Hello }
+        body: { type: string }

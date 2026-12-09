@@ -1,0 +1,10 @@
+[
+  {
+    "category": "electronics",
+    "id": 1,
+    "name": "Noise-cancelling headphones",
+    "price_cents": 24900,
+    "sku": "ELE-1001",
+    "stock": 37
+  }
+]

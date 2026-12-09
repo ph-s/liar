@@ -1,0 +1,24 @@
+{
+  "$id": "Task.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "done": {
+      "default": false,
+      "type": "boolean"
+    },
+    "id": {
+      "readOnly": true,
+      "type": "integer"
+    },
+    "title": {
+      "examples": [
+        "write tests"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,18 @@
+GET /items as walked: 200
+GET /items Prefer: code=200: 200
+GET /items Prefer: code=418: 400
+GET /items?limit=abc bad query limit: 400
+GET /items?offset=abc bad query offset: 400
+GET /items/1 as walked: 200
+GET /items/1 Prefer: code=200: 200
+GET /items/1 Prefer: code=404: 404
+GET /items/1 Prefer: code=418: 400
+GET /items/abc bad path id: 404
+GET /stats as walked: 200
+GET /stats Prefer: code=200: 200
+GET /stats Prefer: code=418: 400
+POST /items as walked: 201
+POST /items Prefer: code=201: 201
+POST /items Prefer: code=418: 400
+POST /items?dry_run=abc bad query dry_run: 400
+POST /items body []: 400

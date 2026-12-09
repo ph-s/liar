@@ -1,0 +1,108 @@
+version: "2"
+linters:
+  enable:
+    - bodyclose
+    - contextcheck
+    - copyloopvar
+    - depguard
+    - errorlint
+    - forcetypeassert
+    - gocognit
+    - gocritic
+    - gosec
+    - intrange
+    - misspell
+    - modernize
+    - nestif
+    - nolintlint
+    - revive
+    - thelper
+    - unconvert
+    - unparam
+  settings:
+    depguard:
+      rules:
+        # What tests share is no part of the binary.
+        testutil:
+          files:
+            - "!$test"
+          deny:
+            - pkg: github.com/ph-s/liar/internal/testutil
+              desc: internal/testutil is imported only from _test.go files
+        # Dependencies point one way: cmd/liar, server, loader, eval, then the leaf packages.
+        # The compiler refuses a cycle, which is a package reaching up to
+        # one that already reaches down to it. These refuse the first step towards one: a
+        # package importing one above it, which wants an interface the lower package declares.
+        # A test may reach up: internal/openapi's serve the mock an import wrote.
+        below-server:
+          files:
+            - "**/internal/**"
+            - "!$test"
+            - "!**/internal/server/**"
+          deny:
+            - pkg: github.com/ph-s/liar/internal/server
+              desc: only cmd/liar imports server
+        below-loader:
+          files:
+            - "**/internal/**"
+            - "!$test"
+            - "!**/internal/server/**"
+            - "!**/internal/loader/**"
+          deny:
+            - pkg: github.com/ph-s/liar/internal/loader
+              desc: only cmd/liar and server import loader
+        below-eval:
+          files:
+            - "**/internal/**"
+            - "!$test"
+            - "!**/internal/server/**"
+            - "!**/internal/loader/**"
+            - "!**/internal/eval/**"
+          deny:
+            - pkg: github.com/ph-s/liar/internal/eval
+              desc: a leaf package does not import eval; declare the interface it needs instead
+    errorlint:
+      # A %v where a library's error is translated at a boundary is a choice, not a slip.
+      errorf: false
+    # The complexity thresholds are where the code is today: lowered as it improves, never
+    # raised to fit new code. They are signals for review, not a target.
+    gocognit:
+      min-complexity: 19
+    nestif:
+      min-complexity: 5
+    modernize:
+      disable:
+        # A handful of short strings joined once reads better with += than through a Builder.
+        - stringsbuilder
+    # Every directive names its linter and says why, as each one here does.
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters:
+          - gocognit
+          - nestif
+      # A failed assertion on a decoded fixture panics and fails the test at that line;
+      # a comma-ok branch for each would bury the check the test is about.
+      - path: _test\.go
+        linters:
+          - forcetypeassert
+      # The files and trees these write or walk are fixtures the test made itself in
+      # t.TempDir() or read from this repository, where no attacker shares the directory:
+      # G306 (a file mode wider than 0600), and G122, G703 and G710 (a path or a URL that
+      # comes from the test's own table).
+      - path: (_test\.go|internal/testutil/)
+        text: "G(306|122|703|710)"
+        linters:
+          - gosec
+formatters:
+  exclusions:
+    generated: lax

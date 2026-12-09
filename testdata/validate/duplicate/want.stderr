@@ -1,0 +1,2 @@
+liar: warning: data/Pet.json[2].id: 10 is also the id of data/Pet.json[0], and a lookup finds only that one
+liar: warning: data/Pet.json[3].id: 10 is also the id of data/Pet.json[0], and a lookup finds only that one

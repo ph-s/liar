@@ -1,0 +1,4 @@
+stateless GET /widgets: the resource at /widgets and /widgets/{id} is not stateful: nothing on /widgets or /widgets/{id} writes a Widget
+stateless GET /widgets/{id}: the resource at /widgets and /widgets/{id} is not stateful: nothing on /widgets or /widgets/{id} writes a Widget
+liar's own 400, 404, 405 and 413 answer as Problem, with liar's message in Detail
+1 TODO(liar) mark; to list it, run grep -rn 'TODO(liar)' .

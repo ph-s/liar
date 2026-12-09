@@ -1,0 +1,5 @@
+local refuse(rec) =
+        local known(file, id) = std.member([r.id for r in file], id);
+        if !known(import '../data/Customer.json', rec.customer_id) then '422'
+        else if !std.all([known(import '../data/Product.json', l.product_id) for l in rec.lines]) then '422'
+        else null;

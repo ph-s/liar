@@ -1,0 +1,56 @@
+{
+  "$id": "Book.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "author": {
+      "$ref": "Author.json"
+    },
+    "format": {
+      "enum": [
+        "hardback",
+        "paperback",
+        null
+      ],
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "isbn": {
+      "format": "uuid",
+      "type": "string"
+    },
+    "published": {
+      "format": "date",
+      "type": "string"
+    },
+    "subtitle": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 0,
+      "type": "array"
+    },
+    "title": {
+      "examples": [
+        "Dune"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,7 @@
+{
+  "pets": {
+    "1": { "id": 1, "name": "Rex", "kind": "dog" },
+    "2": { "id": 2, "name": "Tom", "kind": "cat" },
+    "3": { "id": 3, "name": "Kit", "kind": "cat" }
+  }
+}

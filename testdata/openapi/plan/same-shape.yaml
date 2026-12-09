@@ -1,0 +1,19 @@
+# Two paths that differ only in their parameters' names, which liar's router cannot tell apart:
+# the one with more operations is served, and the other is left out with a warning.
+openapi: 3.1.0
+info: { title: Same shape, version: "1" }
+paths:
+  /deployments/{id}:
+    get:
+      responses: { "200": { description: by id } }
+  /deployments/{idOrUrl}:
+    get:
+      responses: { "200": { description: by id or URL } }
+    delete:
+      responses: { "204": { description: gone } }
+  /teams/{a}/members/{b}:
+    get:
+      responses: { "200": { description: first of a tie } }
+  /teams/{x}/members/{y}:
+    get:
+      responses: { "200": { description: second of a tie } }

@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "shipDate": { "type": "string", "format": "date-time" },
+    "birthday": { "type": "string", "format": "date" },
+    "id": { "type": "string", "format": "uuid" },
+    "email": { "type": "string", "format": "email" },
+    "home": { "type": "string", "format": "uri" },
+    "lines": { "type": "array", "items": { "$ref": "#/$defs/line" } },
+    "extra": { "type": "object", "additionalProperties": { "type": "string", "format": "date" } },
+    "due": { "allOf": [{ "type": "string" }, { "format": "date" }] },
+    "when": { "anyOf": [{ "type": "string", "format": "date" }, { "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "maybe": { "oneOf": [{ "type": "string", "format": "uuid" }, { "type": "integer" }] }
+  },
+  "$defs": {
+    "line": { "type": "object", "properties": { "at": { "type": "string", "format": "date-time" } } }
+  }
+}

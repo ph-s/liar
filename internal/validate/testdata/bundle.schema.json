@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/Pet.json",
+  "$defs": {
+    "Pet.json": {
+      "$id": "Pet.json",
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "$ref": "Category.json" },
+        "tags": { "type": "array", "items": { "$ref": "Tag.json" } }
+      }
+    },
+    "Category.json": {
+      "$id": "Category.json",
+      "type": "object",
+      "required": ["name"],
+      "properties": { "id": { "type": "integer" }, "name": { "type": "string" } }
+    },
+    "Tag.json": {
+      "$id": "Tag.json",
+      "type": "object",
+      "properties": { "id": { "type": "integer" } }
+    }
+  }
+}

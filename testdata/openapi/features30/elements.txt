@@ -1,0 +1,96 @@
+operation GET /books
+  at #/paths/~1books/get (line 12)
+  in routes/books.jsonnet: a request to it
+response GET /books 200 application/json
+  at #/paths/~1books/get/responses/200/content/application~1json (line 19)
+  in routes/books.jsonnet: a request it answers 200 without Prefer: code=
+response GET /books 500 application/json
+  at #/components/responses/Failure/content/application~1json (line 136)
+  in routes/books.jsonnet: a request it answers 500; the spec gives no condition a request can meet, so Prefer: code=500 shows it
+operation POST /books
+  at #/paths/~1books/post (line 32)
+  in routes/books.jsonnet: a request to it
+response POST /books 201 application/json
+  at #/paths/~1books/post/responses/201/content/application~1json (line 44)
+  in routes/books.jsonnet: a request it answers 201 without Prefer: code=
+response POST /books 422 application/json
+  at #/paths/~1books/post/responses/422/content/application~1json (line 50)
+  in routes/books.jsonnet: a request whose body breaks its schema
+request body POST /books application/json
+  at #/paths/~1books/post/requestBody/content/application~1json (line 37)
+  in routes/books.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /books/{book-id}
+  at #/paths/~1books~1{book-id}/get (line 54)
+  in routes/books.jsonnet: a request to it
+response GET /books/{book-id} 2XX application/json
+  at #/paths/~1books~1{book-id}/get/responses/2XX/content/application~1json (line 60)
+  in routes/books.jsonnet: a request it answers 200 without Prefer: code=
+response GET /books/{book-id} 404 application/json
+  at #/components/responses/Failure/content/application~1json (line 136)
+  in routes/books.jsonnet: a request naming a record that is not there
+response GET /books/{book-id} default application/json
+  at #/components/responses/Failure/content/application~1json (line 136)
+  in routes/books.jsonnet: a request it answers default without Prefer: code=; the spec says: something went wrong
+operation DELETE /books/{book-id}
+  at #/paths/~1books~1{book-id}/delete (line 70)
+  in routes/books.jsonnet: a request to it
+response DELETE /books/{book-id} 204
+  at #/paths/~1books~1{book-id}/delete/responses/204 (line 73)
+  in routes/books.jsonnet: a request it answers 204 without Prefer: code=
+response DELETE /books/{book-id} 404 application/json
+  at #/components/responses/Failure/content/application~1json (line 136)
+  in routes/books.jsonnet: a request naming a record that is not there
+operation GET /books/{id}/cover.png
+  at #/paths/~1books~1{id}~1cover.png/get (line 78)
+  in routes/books.jsonnet: a request to it
+response GET /books/{id}/cover.png 200
+  at #/paths/~1books~1{id}~1cover.png/get/responses/200 (line 81)
+  in routes/books.jsonnet: a request it answers 200 without Prefer: code=
+operation GET /health
+  at #/paths/~1health/get (line 90)
+  in routes/health.jsonnet: a request to it
+response GET /health 200 text/plain
+  at #/paths/~1health/get/responses/200/content/text~1plain (line 95)
+  in routes/health.jsonnet: a request it answers 200 without Prefer: code=
+operation POST /search
+  at #/paths/~1search/post (line 100)
+  in routes/search.jsonnet: a request to it
+response POST /search 200 application/json
+  at #/paths/~1search/post/responses/200/content/application~1json (line 121)
+  in routes/search.jsonnet: a request it answers 200 without Prefer: code=
+request body POST /search application/json
+  at #/paths/~1search/post/requestBody/content/application~1json (line 104)
+  in routes/search.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /shelves/{name}.json
+  at #/paths/~1shelves~1{name}.json/get (line 84)
+  unserved: segment "{name}.json" mixes a parameter with text, and liar's router matches a parameter only as a whole segment
+variation Book author left out
+  at #/components/schemas/Book/properties/author (line 171)
+  in data/Book.json: a record of Book without author
+variation Book format=hardback
+  at #/components/schemas/Book/properties/format (line 161)
+  in data/Book.json: a record of Book whose format is hardback
+variation Book format=paperback
+  at #/components/schemas/Book/properties/format (line 161)
+  in data/Book.json: a record of Book whose format is paperback
+variation Book format=null
+  at #/components/schemas/Book/properties/format (line 161)
+  in data/Book.json: a record of Book whose format is null
+variation Book format left out
+  at #/components/schemas/Book/properties/format (line 161)
+  in data/Book.json: a record of Book without format
+variation Book isbn left out
+  at #/components/schemas/Book/properties/isbn (line 168)
+  in data/Book.json: a record of Book without isbn
+variation Book published left out
+  at #/components/schemas/Book/properties/published (line 165)
+  in data/Book.json: a record of Book without published
+variation Book subtitle=null
+  at #/components/schemas/Book/properties/subtitle (line 158)
+  in data/Book.json: a record of Book whose subtitle is null
+variation Book subtitle left out
+  at #/components/schemas/Book/properties/subtitle (line 158)
+  in data/Book.json: a record of Book without subtitle
+variation Book tags left out
+  at #/components/schemas/Book/properties/tags (line 173)
+  in data/Book.json: a record of Book without tags

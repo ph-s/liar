@@ -1,0 +1,65 @@
+# The extensions that override what import recognizes: x-liar-resource false suppresses a
+# resource, x-liar-resource with a name forces one the evidence does not complete and names its
+# collection, and x-liar-key names the field an item path's parameter is matched against.
+# Written for these tests.
+openapi: 3.1.0
+info:
+  title: Escape hatches
+  version: "1"
+paths:
+  /logs:
+    x-liar-resource: false
+    get:
+      operationId: listLogs
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Log" } } } } } }
+    post:
+      operationId: addLog
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Log" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Log" } } } } }
+  /logs/{logId}:
+    get:
+      operationId: getLog
+      parameters: [{ name: logId, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Log" } } } } }
+  /tickets/{ticketId}:
+    x-liar-resource: tickets
+    parameters: [{ name: ticketId, in: path, required: true, schema: { type: integer } }]
+    get:
+      operationId: getTicket
+      responses: { "200": { description: no list anywhere, content: { application/json: { schema: { $ref: "#/components/schemas/Ticket" } } } }, "404": { description: none } }
+    put:
+      operationId: replaceTicket
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Ticket" } } } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Ticket" } } } }, "404": { description: none } }
+  /tickets:
+    post:
+      operationId: addTicket
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Ticket" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Ticket" } } } } }
+  /hosts:
+    get:
+      operationId: listHosts
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Host" } } } } } }
+    post:
+      operationId: addHost
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Host" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Host" } } } } }
+  /hosts/{name}:
+    x-liar-key: hostname
+    parameters: [{ name: name, in: path, required: true, schema: { type: string } }]
+    get:
+      operationId: getHost
+      responses: { "200": { description: "{name} is the hostname field", content: { application/json: { schema: { $ref: "#/components/schemas/Host" } } } }, "404": { description: none } }
+    delete:
+      operationId: deleteHost
+      responses: { "204": { description: gone }, "404": { description: none } }
+components:
+  schemas:
+    Log: { type: object, properties: { id: { type: integer, readOnly: true }, line: { type: string } } }
+    Ticket: { type: object, properties: { id: { type: integer, readOnly: true }, title: { type: string, example: broken } } }
+    Host:
+      type: object
+      required: [hostname]
+      properties:
+        hostname: { type: string, example: web1 }
+        ip: { type: string, example: 10.0.0.1 }

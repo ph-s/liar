@@ -1,0 +1,77 @@
+# Each $ref is read as RFC 6901 §6 says: the whole fragment is percent-decoded, then split
+# on "/", then each token unescaped, ~1 before ~0. Each schema a reference should reach has
+# a title naming it.
+openapi: 3.1.0
+info: { title: Pointers, version: "1" }
+paths:
+  /slash:
+    get:
+      responses:
+        "200":
+          description: a key with a / in it, spelt ~1
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/a~1b" }
+  /tilde:
+    get:
+      responses:
+        "200":
+          description: a key with a ~ in it, spelt ~0
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/c~0d" }
+  /tilde-one:
+    get:
+      responses:
+        "200":
+          description: ~01 is ~1, not /, since ~1 is unescaped first
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/e~01f" }
+  /split:
+    post:
+      requestBody:
+        content:
+          application/json:
+            # %2F decodes to a / before the split, so this is the property code of Nested.
+            schema: { $ref: "#/components/schemas/Nested%2Fproperties%2Fcode" }
+      responses:
+        "200":
+          description: a %2F is a separator
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Nested%2Fproperties%2Fcode" }
+  /cafe:
+    get:
+      responses:
+        "200":
+          description: a non-ASCII name, percent-encoded as UTF-8
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Caf%C3%A9" }
+  /encoded:
+    get:
+      responses:
+        "200": { $ref: "#%2Fcomponents%2Fresponses%2Fgone" }
+components:
+  responses:
+    gone: { description: gone }
+  schemas:
+    a/b:
+      title: a/b
+      type: object
+      properties:
+        id: { type: integer, examples: [1] }
+    c~d: { title: c~d, type: object }
+    e~1f: { title: e~1f, type: object }
+    Nested:
+      title: Nested
+      type: object
+      properties:
+        code: { title: code, type: string, enum: [N1] }
+    Café: { title: Café, type: object }
+    Both:
+      title: Both
+      allOf:
+        - { title: first, type: object }
+        - { title: second, type: object }

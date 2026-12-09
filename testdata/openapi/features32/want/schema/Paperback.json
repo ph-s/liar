@@ -1,0 +1,19 @@
+{
+  "$id": "Paperback.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "format": {
+      "type": "string"
+    },
+    "pages": {
+      "example": 412,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "format",
+    "pages"
+  ],
+  "type": "object"
+}

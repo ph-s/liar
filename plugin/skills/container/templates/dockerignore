@@ -1,0 +1,13 @@
+# What the image does not need: the repository's own files, the folders a new
+# version of the spec is taken in through, and the copy of the built-in
+# libraries an editor reads.
+.git/
+.github/
+.claude/
+.mcp.json
+.codex/
+.agents/
+update/
+.liar/lib/
+Dockerfile
+.dockerignore

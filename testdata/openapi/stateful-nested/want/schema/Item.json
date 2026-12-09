@@ -1,0 +1,41 @@
+{
+  "$id": "Item.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "color": {
+      "example": "red",
+      "type": "string"
+    },
+    "currency": {
+      "default": "EUR",
+      "enum": [
+        "EUR",
+        "USD"
+      ],
+      "example": "USD",
+      "type": "string"
+    },
+    "price": {
+      "maximum": 50000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "quantity": {
+      "maximum": 9,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "sku": {
+      "example": "SKU-1",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sku",
+    "quantity",
+    "price",
+    "currency",
+    "color"
+  ],
+  "type": "object"
+}

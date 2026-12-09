@@ -1,0 +1,64 @@
+openapi: 3.0.3
+info:
+  title: Combined
+  version: "1"
+  description: >
+    A model made of allOf parts and a field of anyOf alternatives, with the several bad fields per
+    record that the data check must report the same way on every run.
+paths:
+  /invoices:
+    get:
+      responses:
+        "200":
+          description: every invoice
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Invoice" } }
+  /invoices/{invoiceId}:
+    get:
+      parameters:
+        - { name: invoiceId, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: one invoice
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Invoice" }
+components:
+  schemas:
+    Billing:
+      type: object
+      properties:
+        b1: { type: string }
+        b2: { type: string }
+        b3: { type: string }
+        b4: { type: string }
+    Shipping:
+      type: object
+      properties:
+        s1: { type: integer }
+        s2: { type: integer }
+        s3: { type: integer }
+        s4: { type: integer }
+    Person:
+      type: object
+      properties:
+        name: { type: string }
+        age: { type: integer }
+    Company:
+      type: object
+      properties:
+        name: { type: string }
+        employees: { type: integer }
+    Invoice:
+      allOf:
+        - $ref: "#/components/schemas/Billing"
+        - $ref: "#/components/schemas/Shipping"
+        - type: object
+          required: [id]
+          properties:
+            id: { type: integer, example: 1 }
+            payer:
+              anyOf:
+                - $ref: "#/components/schemas/Person"
+                - $ref: "#/components/schemas/Company"

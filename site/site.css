@@ -1,0 +1,2100 @@
+/* liar's landing page. Every colour is one of liar's design tokens (a check holds them to
+   those); tints, hairlines and the lighter hues code is set in are those tokens mixed with each
+   other, so they need none of their own. No font file: text is in the reader's system face.
+
+   The page is dark only. It has no theme switch, and following the system's light or dark setting
+   gave a reader a theme they could not change from the page; dark is the ground its code and
+   terminals are set on. The docs keep both themes, and their own switch. */
+
+:root {
+  --bg: #181818;
+  --ink: #e8e8e8;
+  --muted: #a3a3a3;
+  --raised: #222222;
+
+  /* The five hues. Each clears 3:1 on the page's ground, so none sets body text on the page; on
+     code's ground they are lifted toward the code ink first. */
+  --brace: #4c7bcb;
+  --horns: #dc4639;
+  --green: #2e9b6f;
+  --amber: #b98410;
+  --violet: #8a6ad0;
+
+  /* Code and terminals sit on the code ground, a step darker than the page, as an editor and a
+     terminal do. */
+  --code: #141414;
+  --code-ink: #e8e8e8;
+  --code-muted: #a3a3a3;
+  --code-bar: color-mix(in srgb, var(--code-ink) 8%, var(--code));
+  --code-line: color-mix(in srgb, var(--code-ink) 12%, transparent);
+  --sx-blue: color-mix(in srgb, var(--brace) 60%, var(--code-ink));
+  --sx-red: color-mix(in srgb, var(--horns) 60%, var(--code-ink));
+  --sx-green: color-mix(in srgb, var(--green) 60%, var(--code-ink));
+  --sx-amber: color-mix(in srgb, var(--amber) 60%, var(--code-ink));
+  --sx-violet: color-mix(in srgb, var(--violet) 60%, var(--code-ink));
+
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --tint: color-mix(in srgb, var(--brace) 10%, var(--bg));
+  /* The light theme's ink, the docs': mixed into the brace, it gives a blue that white text
+     clears 4.5:1 on. */
+  --button: color-mix(in srgb, var(--brace) 82%, #242424);
+  --shadow: 0 1px 2px color-mix(in srgb, var(--code) 40%, transparent),
+    0 16px 40px -16px color-mix(in srgb, var(--code) 90%, transparent);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 16px;
+  --s4: 24px;
+  --s5: 40px;
+  --s6: 64px;
+  --s7: 96px;
+  --r1: 4px;
+  --r2: 8px;
+  --r3: 14px;
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Source Code Pro", "Liberation Mono", monospace;
+
+  color-scheme: dark;
+}
+
+/* A hue for one card or door: the glyph, the border and the tint take it from here. */
+.hue-blue { --hue: var(--brace); }
+.hue-red { --hue: var(--horns); }
+.hue-green { --hue: var(--green); }
+.hue-amber { --hue: var(--amber); }
+.hue-violet { --hue: var(--violet); }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* The header stays on screen, so a jump to a section lands below it. */
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.6 var(--sans);
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--brace);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brace);
+  outline-offset: 2px;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+/* Code inside a sentence: a light chip, so it reads as code without leaving the text's colours. */
+p code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--r1);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  font-size: 0.875em;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 0 0 var(--s3);
+  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+h3 {
+  margin: 0 0 var(--s1);
+  font-size: 1.0625rem;
+}
+
+/* These two have no line under them to make the gap to what follows. */
+#agent-title,
+#why-title {
+  margin-bottom: var(--s5);
+}
+
+/* Hidden from the eye, read by a screen reader. */
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: var(--s3);
+  top: -100px;
+  padding: var(--s2) var(--s3);
+  background: var(--ink);
+  color: var(--bg);
+  z-index: 20;
+}
+
+.skip:focus {
+  top: var(--s2);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--s3);
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding: 0 var(--s4);
+  }
+}
+
+/* Header: it stays on screen, over a frosted copy of the page. */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 60px;
+}
+
+.lockup {
+  position: relative;
+  display: inline-flex;
+}
+
+/* The evil twin, as the docs' header has it: the brace turned round, in red, while the pointer
+   is on the lockup or, on a touch screen, after a tap. It lies over the glimpse, which keeps the
+   lockup's size, and loads with the page, so the first hover does not wait for it. */
+.lockup .twin {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.lockup:hover .twin {
+  visibility: visible;
+}
+
+.lockup:hover img:not(.twin) {
+  visibility: hidden;
+}
+
+.lockup img {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+
+.top nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.top nav a:not(.button) {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.top nav a:not(.button):hover {
+  text-decoration: underline;
+  text-decoration-color: var(--brace);
+}
+
+@media (max-width: 639px) {
+  .wide-only {
+    display: none;
+  }
+}
+
+/* Sections */
+
+main > section {
+  padding: var(--s7) 0;
+}
+
+@media (max-width: 639px) {
+  main > section {
+    padding: var(--s6) 0;
+  }
+}
+
+.band,
+.see {
+  background: var(--raised);
+}
+
+.sub {
+  max-width: 60ch;
+  margin: 0 auto var(--s5);
+  text-align: center;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+/* Hero: three soft lights in the hues over a faint grid of dots, fading into the page. */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  overflow: clip; /* hidden makes a scroll box, where the app could not stay in view */
+  padding-top: var(--s6);
+  text-align: center;
+  background:
+    radial-gradient(55% 60% at 12% 0%, color-mix(in srgb, var(--brace) 20%, transparent), transparent 70%),
+    radial-gradient(45% 55% at 92% 8%, color-mix(in srgb, var(--violet) 18%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 50% 62%, color-mix(in srgb, var(--green) 9%, transparent), transparent 70%),
+    var(--bg);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  /* A mask reads only the alpha, so the ink is any opaque colour here. */
+  -webkit-mask-image: linear-gradient(to bottom, var(--ink), transparent 75%);
+  mask-image: linear-gradient(to bottom, var(--ink), transparent 75%);
+  pointer-events: none;
+}
+
+.hero .wrap {
+  position: relative;
+}
+
+.hero h1 {
+  max-width: 13em;
+  margin: 0 auto;
+  font-size: clamp(2.25rem, 1.3rem + 4vw, 4rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.lede {
+  max-width: 40rem;
+  margin: var(--s4) auto 0;
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+/* The smallest mock beside what liar answers to it, then the line that installs liar. Two columns
+   where both fit, so the hero stays within the first screen. The section's name outranks .demo,
+   which comes later. */
+.hero .hero-demo {
+  max-width: 960px;
+  margin: var(--s5) auto 0;
+  text-align: left;
+}
+
+@media (min-width: 900px) {
+  .hero .hero-demo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.hero-install {
+  max-width: 34rem;
+  margin: var(--s3) auto 0;
+  text-align: left;
+}
+
+/* What liar stands on, in a line under the lede, with the language's name in the code face. */
+.basis {
+  margin: var(--s3) auto 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* No chip here: the link's underline already sets the name apart, and a chip pushes the colon away. */
+.basis code {
+  padding: 0;
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s3);
+  margin: var(--s5) 0 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 26px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.button:hover {
+  border-color: var(--brace);
+  transform: translateY(-1px);
+}
+
+.button.primary {
+  border-color: var(--button);
+  background: var(--button);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--brace) 70%, transparent);
+}
+
+.button.primary:hover {
+  box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--brace) 80%, transparent);
+}
+
+.button.small {
+  padding: 6px 16px;
+  font-size: 0.9375rem;
+  box-shadow: none;
+}
+
+.overview-frame {
+  max-width: 1008px;
+  margin: var(--s5) auto 0;
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+/* The app being built and its eight integrations. Each one is a checkbox in a card with two
+   faces: the real system and the reason it slows the work down, or the liar mock in its place and
+   how that mock was made. The faces share one cell and turn over, so the mock is seen to take the
+   real system's place, not to sit beside it. The picture has no blue until liar brings it. The
+   cards stay quieter than the app, because the app coming together is the point. */
+
+.envs {
+  counter-reset: ready;
+}
+
+.env-hint {
+  max-width: 44rem;
+  margin: 0 auto var(--s4);
+  font-size: 0.9375rem;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.system {
+  --reach: 48px; /* the gap a call crosses, from the app to an integration */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 168px) minmax(0, 1fr);
+  column-gap: var(--reach);
+  text-align: left;
+}
+
+.sut {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s3);
+  border: 2px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  border-radius: var(--r3);
+  background: var(--raised);
+  text-align: center;
+  transition: border-color 0.4s;
+}
+
+.sut strong {
+  font-size: 1.1875rem;
+}
+
+/* The app's wireframe: one piece per system it calls, grey while that call has no answer, filled in
+   the brace once liar gives one. It shimmers for a moment, then waits for the reader: without an
+   end, it would look like an app that is about to load by itself. A browser without :has() keeps
+   it grey. */
+.screen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "rates rates login"
+    "ai ai ai"
+    "stock stock stock"
+    "pay pay flaky"
+    "people ship ship";
+  gap: 6px;
+  width: 100%;
+  max-width: 150px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  background: var(--bg);
+}
+
+.px {
+  height: 10px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  transition: background-color 0.4s, box-shadow 0.4s;
+  transition-delay: calc(var(--turn, 0ms) + 0.5s); /* after its line has reached the app */
+}
+
+.px-rates { grid-area: rates; }
+.px-login { grid-area: login; justify-self: end; width: 10px; border-radius: 50%; }
+.px-ai { grid-area: ai; height: 34px; }
+.px-stock { grid-area: stock; height: 18px; }
+.px-pay { grid-area: pay; }
+.px-flaky { grid-area: flaky; }
+.px-people { grid-area: people; }
+.px-ship { grid-area: ship; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .px {
+    background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 7%, transparent), transparent);
+    /* The light rests outside the piece, so none of it is left when the shimmer ends. */
+    background-position: 200% 0;
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear 2;
+  }
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -100% 0; }
+}
+
+.envs:has(input[name="mock-pay"]:checked) .px-pay,
+.envs:has(input[name="mock-people"]:checked) .px-people,
+.envs:has(input[name="mock-ai"]:checked) .px-ai,
+.envs:has(input[name="mock-rates"]:checked) .px-rates,
+.envs:has(input[name="mock-stock"]:checked) .px-stock,
+.envs:has(input[name="mock-ship"]:checked) .px-ship,
+.envs:has(input[name="mock-login"]:checked) .px-login,
+.envs:has(input[name="mock-flaky"]:checked) .px-flaky {
+  background: var(--brace);
+  box-shadow: 0 0 10px -2px color-mix(in srgb, var(--brace) 60%, transparent);
+  animation: none;
+}
+
+/* How many integrations are mocked, counted from the ticked boxes, which come before it. */
+.sut-state {
+  text-wrap: balance;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.sut-state::after {
+  content: counter(ready) " of 8 integrations mocked";
+}
+
+.deps {
+  display: grid;
+  grid-auto-rows: 1fr; /* every card one height, whatever its words */
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deps li {
+  display: grid;
+}
+
+.deps-left {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.deps-right {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.dep {
+  --turn: 0ms;
+  position: relative;
+  display: grid;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.dep input:checked {
+  counter-increment: ready;
+}
+
+/* When all are swapped, the cards turn one after another, round the app, and each piece of the app
+   waits for its card; a single click turns at once. */
+.cascade :is(.deps-left li:nth-child(2) .dep, .px-people) { --turn: 90ms; }
+.cascade :is(.deps-left li:nth-child(3) .dep, .px-ai) { --turn: 180ms; }
+.cascade :is(.deps-left li:nth-child(4) .dep, .px-rates) { --turn: 270ms; }
+.cascade :is(.deps-right li:nth-child(1) .dep, .px-stock) { --turn: 45ms; }
+.cascade :is(.deps-right li:nth-child(2) .dep, .px-ship) { --turn: 135ms; }
+.cascade :is(.deps-right li:nth-child(3) .dep, .px-login) { --turn: 225ms; }
+.cascade :is(.deps-right li:nth-child(4) .dep, .px-flaky) { --turn: 315ms; }
+
+/* The call from the app: broken and still while the real system is in the way, joined once liar
+   answers, with lighter dashes that run outward. Both lines wipe from the card to the app, so one
+   is seen to replace the other. Blue laid over red would leave red at its edges. */
+.call {
+  position: absolute;
+  top: 50%;
+  width: var(--reach);
+  height: 2px;
+  margin-top: -1px;
+}
+
+.deps-left .call {
+  left: 100%;
+}
+
+.deps-right .call {
+  right: 100%;
+}
+
+.call::before,
+.call::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transition: clip-path 0.25s ease-out calc(var(--turn) + 0.3s);
+}
+
+.call::before {
+  background: repeating-linear-gradient(90deg, var(--horns) 0 5px, transparent 5px 11px);
+  clip-path: inset(-1px 0);
+}
+
+.call::after {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--brace) 60%, var(--ink)) 0 4px, var(--brace) 4px 12px);
+  clip-path: inset(-1px 100% -1px 0);
+}
+
+.deps-right .call::after {
+  clip-path: inset(-1px 0 -1px 100%);
+}
+
+.dep input:checked ~ .call::before {
+  clip-path: inset(-1px 0 -1px 100%);
+}
+
+.deps-right .dep input:checked ~ .call::before {
+  clip-path: inset(-1px 100% -1px 0);
+}
+
+.dep input:checked ~ .call::after {
+  clip-path: inset(-1px 0);
+  animation: call-right 0.9s linear infinite;
+}
+
+.deps-left .dep input:checked ~ .call::after {
+  animation-name: call-left;
+}
+
+@keyframes call-left {
+  to { background-position: -12px 0; }
+}
+
+@keyframes call-right {
+  to { background-position: 12px 0; }
+}
+
+.face {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+  align-content: center;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  background: var(--raised);
+  backface-visibility: hidden;
+  transition: transform 0.6s cubic-bezier(0.4, 0.1, 0.2, 1) var(--turn), visibility 0s calc(var(--turn) + 0.3s), border-color 0.15s;
+}
+
+.dep-glyph {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: var(--r1);
+  background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+  color: var(--muted);
+  font: 800 0.8125rem var(--mono);
+  letter-spacing: -0.02em;
+}
+
+.dep-name {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.dep-what {
+  grid-column: 2;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.real .dep-what {
+  color: color-mix(in srgb, var(--horns) 55%, var(--ink));
+}
+
+/* What a click does, at the card's end: "swap" on a real system, "undo" on a mock. It is neutral
+   until the pointer is on it, and "undo" is plain text, so eight of them stay quiet. */
+.dep-act {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  padding: 3px 9px;
+  border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.fake .dep-act {
+  padding-inline: 0;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+/* A touch leaves hover behind on the card it turned, so only a real pointer gets this. */
+@media (hover: hover) {
+  .dep:hover .fake .dep-act {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--brace);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+}
+
+.dep:hover .real {
+  border-color: color-mix(in srgb, var(--brace) 60%, transparent);
+}
+
+.dep:hover .real .dep-act {
+  background: var(--button);
+  color: #ffffff;
+}
+
+.fake {
+  border-color: color-mix(in srgb, var(--brace) 70%, transparent);
+  background: var(--tint);
+}
+
+.dep:hover .fake {
+  border-color: var(--brace);
+}
+
+.fake .dep-glyph {
+  border-color: color-mix(in srgb, var(--brace) 40%, transparent);
+  background: color-mix(in srgb, var(--brace) 16%, var(--bg));
+  color: color-mix(in srgb, var(--brace) 62%, var(--ink));
+}
+
+.fake .dep-what {
+  color: color-mix(in srgb, var(--brace) 45%, var(--ink));
+}
+
+/* How the mock was made (from a spec, by hand, by an agent, from an example, or a static answer):
+   a tab on the card's top edge, so it takes no room from the words. */
+.dep-made {
+  position: absolute;
+  top: -13px; /* clear of a long name under it, and of the card above */
+  right: 12px;
+  padding: 1px 8px;
+  border: 1px solid color-mix(in srgb, var(--brace) 70%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brace) 22%, var(--bg));
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--brace) 40%, var(--ink));
+}
+
+.fake {
+  visibility: hidden;
+  transform: rotateX(180deg);
+}
+
+.dep input:checked ~ .fake {
+  visibility: visible;
+  transform: none;
+}
+
+.dep input:checked ~ .real {
+  visibility: hidden;
+  transform: rotateX(-180deg);
+}
+
+/* The focused box is a pixel at the card's top, so the browser must leave room for the whole card. */
+.dep input {
+  scroll-margin-bottom: 100px;
+}
+
+.dep input:focus-visible ~ .face {
+  outline: 3px solid var(--brace);
+  outline-offset: 2px;
+}
+
+/* The button that swaps them all, and a line once every one is a mock. */
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  margin: var(--s4) 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.tally-done {
+  display: none;
+  color: var(--ink);
+}
+
+@supports selector(:has(*)) {
+  .envs:not(:has(.dep input:not(:checked))) .tally-done {
+    display: inline;
+    animation: appear 0.3s ease-out 1.2s backwards;
+  }
+
+  /* The last thing to change, after the last piece. On the way back it changes at once. */
+  .envs:not(:has(.dep input:not(:checked))) .sut {
+    border-color: var(--brace);
+    transition-delay: 1.2s;
+  }
+
+  .envs:not(:has(.dep input:not(:checked))) .sut-state::after {
+    content: "all integrations mocked";
+    color: color-mix(in srgb, var(--brace) 45%, var(--ink));
+  }
+}
+
+.swap-all {
+  padding: 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--ink);
+  font: 600 0.875rem var(--sans);
+  cursor: pointer;
+}
+
+.swap-all:hover {
+  border-color: var(--brace);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face {
+    transition: none;
+  }
+
+  .dep input:checked ~ .call::after {
+    animation: none;
+  }
+}
+
+/* Narrower: the app on top, its integrations in two columns under it, with no lines. */
+@media (max-width: 1023px) {
+  .system {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .sut {
+    grid-column: 1 / -1;
+    padding: var(--s3);
+  }
+
+  .deps-left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .deps-right {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .call {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .system {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .deps-right {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .deps {
+    grid-auto-rows: auto;
+  }
+
+  .face {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+
+  .swap-all {
+    min-height: 44px;
+  }
+}
+
+/* In one column the app stays in view, small, while its integrations scroll under it, so the reader
+   sees what each swap does. A short screen has no room for it. */
+@media (max-width: 767px) and (min-height: 500px) {
+  .system {
+    display: flex; /* in a grid the app could only stay within its own row */
+    flex-direction: column;
+  }
+
+  .sut {
+    order: -1;
+    position: sticky;
+    top: 61px; /* under the header */
+    z-index: 2;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 16px;
+    justify-items: start;
+    padding: 10px 14px;
+    text-align: left;
+  }
+
+  .sut .screen {
+    grid-row: 1 / span 2;
+    width: 84px;
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .sut .px { height: 5px; }
+  .sut .px-login { width: 5px; }
+  .sut .px-ai { height: 12px; }
+  .sut .px-stock { height: 8px; }
+
+  .sut strong {
+    align-self: end;
+  }
+
+  .sut-state {
+    align-self: start;
+  }
+
+  .dep input {
+    scroll-margin-top: 110px; /* focus stays clear of the app */
+  }
+}
+
+@media (max-width: 1023px) {
+  .overview-frame {
+    padding: var(--s3);
+  }
+}
+
+/* With a coding agent: the page's one band on the code ground, because it is the way most mocks get written.
+   Its text is the code ground's own ink, so the hues lifted for code mark it here too. */
+
+.agent {
+  --panel: color-mix(in srgb, var(--code-ink) 5%, var(--code));
+  position: relative;
+  border-block: 1px solid var(--line);
+  background:
+    radial-gradient(45% 40% at 0% 0%, color-mix(in srgb, var(--violet) 26%, transparent), transparent 70%),
+    radial-gradient(40% 35% at 100% 20%, color-mix(in srgb, var(--brace) 22%, transparent), transparent 70%),
+    radial-gradient(40% 30% at 50% 100%, color-mix(in srgb, var(--green) 12%, transparent), transparent 70%),
+    var(--code);
+  color: var(--code-ink);
+}
+
+.agent p {
+  color: var(--code-muted);
+}
+
+.agent p code {
+  background: color-mix(in srgb, var(--code-ink) 12%, transparent);
+  color: var(--code-ink);
+}
+
+.agent a {
+  text-decoration-color: var(--sx-blue);
+}
+
+.agent :focus-visible {
+  outline-color: var(--sx-blue);
+}
+
+.agent .editor,
+.agent .term {
+  border-color: var(--code-line);
+  background: var(--panel);
+}
+
+.agent-grid {
+  display: grid;
+  gap: var(--s5);
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .agent-grid {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: var(--s6);
+  }
+
+  /* The steps stay beside the demo while it scrolls past. */
+  .agent-rail {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.agent-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.agent-steps li {
+  position: relative;
+  counter-increment: step;
+  padding: 0 0 var(--s4) 52px;
+}
+
+/* The number, in the step's hue, and the line down to the next one. */
+.agent-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--hue);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--hue) 22%, var(--code));
+  color: color-mix(in srgb, var(--hue) 60%, var(--code-ink));
+  font: 800 0.9375rem var(--mono);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.agent-steps li + li::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: calc(-1 * var(--s4) + 4px);
+  height: calc(var(--s4) - 8px);
+  border-left: 2px dotted var(--code-line);
+}
+
+.agent-steps h3 {
+  margin: 5px 0 var(--s1);
+  color: var(--code-ink);
+}
+
+.agent-steps p {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* The script follows the demo: the step it shows is lit. The others keep their full contrast,
+   since they are still text to read. */
+.agent-steps.tracking li.on h3 {
+  color: color-mix(in srgb, var(--hue) 60%, var(--code-ink));
+}
+
+.agent-steps.tracking li.on::before {
+  background: color-mix(in srgb, var(--hue) 60%, var(--code-ink));
+  color: var(--code);
+}
+
+.agent-review {
+  margin: var(--s2) 0 0;
+  padding: var(--s3);
+  border: 1px dashed var(--code-line);
+  border-radius: var(--r2);
+  font-size: 0.9375rem;
+}
+
+.agent-demo {
+  display: grid;
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.agent-files {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s3);
+  border: 1px solid color-mix(in srgb, var(--violet) 45%, transparent);
+  border-radius: var(--r3);
+  background: color-mix(in srgb, var(--violet) 10%, transparent);
+}
+
+.editor.by-agent figcaption[data-note]::after {
+  color: var(--sx-violet);
+}
+
+.editor.by-agent figcaption::before {
+  background: var(--violet);
+}
+
+/* On a phone, the agent's long lines would wrap into a column several screens tall. Here no line
+   is lit, so each keeps to one row and its panel scrolls sideways, as a terminal does. */
+@media (max-width: 639px) {
+  .agent .term pre,
+  .agent .pane-body,
+  .agent .editor pre {
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--code-ink) 40%, transparent) transparent;
+  }
+
+  .agent .editor pre > code {
+    width: max-content;
+    min-width: 100%;
+  }
+}
+
+.connect {
+  display: grid;
+  gap: var(--s4);
+  align-items: center;
+  margin-top: var(--s6);
+  padding: var(--s5);
+  border: 1px solid var(--code-line);
+  border-radius: var(--r3);
+  background: var(--panel);
+}
+
+@media (min-width: 860px) {
+  .connect {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s5);
+  }
+}
+
+@media (max-width: 639px) {
+  .connect {
+    padding: var(--s4);
+  }
+}
+
+.connect h3 {
+  margin: 0 0 var(--s2);
+  font-size: 1.25rem;
+  color: var(--code-ink);
+}
+
+.connect > div > p {
+  margin: 0 0 var(--s4);
+}
+
+.connect .editor {
+  background: var(--code);
+}
+
+/* Two ways to connect, each with its own setup page under its file. Both panels share one grid
+   cell and the hidden one keeps its space, so the box is as tall as the taller panel and nothing
+   below it moves when the tab changes. visibility, unlike display, keeps that space and still
+   takes the hidden panel out of the tab order and the accessibility tree. */
+.connect-tabs {
+  display: grid;
+  min-width: 0;
+}
+
+.connect-tabs .tab-list {
+  margin: 0 0 var(--s3);
+}
+
+.connect-tabs .tab-panel {
+  display: block;
+  grid-area: 2 / 1;
+  min-width: 0;
+  visibility: hidden;
+}
+
+#connect-mcp:checked ~ .tab-panel[data-for="connect-mcp"],
+#connect-plugin:checked ~ .tab-panel[data-for="connect-plugin"] {
+  visibility: visible;
+}
+
+.connect-tabs .tab-panel .button {
+  margin-top: var(--s4);
+}
+
+/* The plugin's panel holds an install for each agent it runs in, one file each. */
+.connect-tabs .tab-panel .editor + .editor {
+  margin-top: var(--s3);
+}
+
+/* A mock is a file you can read: tabs over a file and its terminal. */
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s1);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto var(--s4);
+  padding: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.tab-list label {
+  padding: 7px 18px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.tab-list label:hover {
+  color: var(--ink);
+}
+
+/* The names wrap on a phone, and a pill wrapped round two rows looks broken: corners, then. */
+@media (max-width: 480px) {
+  .tab-list {
+    border-radius: var(--r3);
+  }
+
+  .tab-list label {
+    padding: 6px 11px;
+    border-radius: var(--r2);
+    font-size: 0.875rem;
+  }
+}
+
+#demo-hello:checked ~ .tab-list label[for="demo-hello"],
+#demo-routes:checked ~ .tab-list label[for="demo-routes"],
+#demo-logic:checked ~ .tab-list label[for="demo-logic"],
+#demo-data:checked ~ .tab-list label[for="demo-data"],
+#demo-behaviour:checked ~ .tab-list label[for="demo-behaviour"],
+#connect-mcp:checked ~ .tab-list label[for="connect-mcp"],
+#connect-plugin:checked ~ .tab-list label[for="connect-plugin"] {
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+#demo-hello:focus-visible ~ .tab-list label[for="demo-hello"],
+#demo-routes:focus-visible ~ .tab-list label[for="demo-routes"],
+#demo-logic:focus-visible ~ .tab-list label[for="demo-logic"],
+#demo-data:focus-visible ~ .tab-list label[for="demo-data"],
+#demo-behaviour:focus-visible ~ .tab-list label[for="demo-behaviour"],
+#connect-mcp:focus-visible ~ .tab-list label[for="connect-mcp"],
+#connect-plugin:focus-visible ~ .tab-list label[for="connect-plugin"] {
+  outline: 3px solid var(--brace);
+}
+
+.tab-panel {
+  display: none;
+}
+
+#demo-hello:checked ~ .tab-panel[data-for="demo-hello"],
+#demo-routes:checked ~ .tab-panel[data-for="demo-routes"],
+#demo-logic:checked ~ .tab-panel[data-for="demo-logic"],
+#demo-data:checked ~ .tab-panel[data-for="demo-data"],
+#demo-behaviour:checked ~ .tab-panel[data-for="demo-behaviour"],
+#connect-mcp:checked ~ .tab-panel[data-for="connect-mcp"],
+#connect-plugin:checked ~ .tab-panel[data-for="connect-plugin"] {
+  display: block;
+}
+
+/* Demo: a file above its terminal. One column, so that no line of code is cut off. */
+
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  max-width: 820px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.editor,
+.term {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  background: var(--code);
+  color: var(--code-ink);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.editor figcaption,
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--code-line);
+  background: var(--code-bar);
+  font: 600 0.75rem var(--mono);
+  color: var(--code-muted);
+}
+
+/* A file's caption is its tab: a dot in the hue of what it is. */
+.editor figcaption::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brace);
+}
+
+.editor pre {
+  position: relative;
+  margin: 0;
+  padding: var(--s3) 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+/* On a phone, small enough that the first files' lines fit whole: a wrapped line hides their shape. */
+@media (max-width: 480px) {
+  .see .editor pre > code {
+    font-size: 0.75rem;
+  }
+}
+
+.editor figcaption[data-note]::after {
+  content: attr(data-note);
+  margin-left: auto;
+  font-family: var(--sans);
+  font-weight: 500;
+  color: var(--code-muted);
+}
+
+.editor pre.tall {
+  max-height: 24rem;
+  overflow-y: auto;
+  scrollbar-color: color-mix(in srgb, var(--code-ink) 40%, transparent) transparent;
+}
+
+.editor pre.short {
+  max-height: 15rem;
+}
+
+.editor pre.fit {
+  max-height: none;
+}
+
+/* A run of lines the script folded, and the button that shows them again. */
+.ln.hid {
+  display: none;
+}
+
+.unfold {
+  padding: 0 var(--s2);
+  border: 1px dashed var(--code-line);
+  border-radius: var(--r1);
+  background: transparent;
+  color: var(--code-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.unfold:hover {
+  border-color: var(--sx-blue);
+  color: var(--code-ink);
+}
+
+.editor pre > code {
+  display: block;
+  padding: 0 var(--s3);
+}
+
+/* A phone fits fewer characters to a line, so a smaller face wraps fewer lines of code. */
+@media (max-width: 480px) {
+  .editor pre,
+  .term pre,
+  .pane-body {
+    font-size: 0.75rem;
+  }
+}
+
+/* What happens in a block, in a line of its own above it, set as a code comment is. */
+.what {
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--code-line);
+  font: italic 0.8125rem/1.5 var(--mono);
+  color: var(--code-muted);
+}
+
+.what::before {
+  content: "// ";
+}
+
+/* Lines the agent wrote into a file the import made: marked in the page, and a whole line each
+   once the script has wrapped them. */
+mark.add {
+  background: color-mix(in srgb, var(--violet) 26%, transparent);
+  color: inherit;
+}
+
+.ln.add {
+  background: color-mix(in srgb, var(--violet) 22%, transparent);
+  border-left-color: var(--sx-violet);
+}
+
+.ln.add mark.add {
+  background: none;
+}
+
+/* Lines the script wraps, so a request can light up the lines that answered it. */
+.ln {
+  display: block;
+  margin: 0 calc(-1 * var(--s3));
+  padding: 0 var(--s3);
+  border-left: 3px solid transparent;
+  transition: background-color 0.25s, opacity 0.25s, border-color 0.25s;
+}
+
+/* Dimmer than this, a comment falls under 4.5:1. */
+.focusing .ln {
+  opacity: 0.75;
+}
+
+.focusing .ln.on {
+  opacity: 1;
+  background: color-mix(in srgb, var(--brace) 24%, transparent);
+  border-left-color: var(--sx-blue);
+}
+
+/* What the script colours: a comment, a key, a string, a number or literal, a keyword. */
+.t-c { color: var(--code-muted); font-style: italic; }
+.t-k { color: var(--sx-blue); }
+.t-s { color: var(--sx-green); }
+.t-n { color: var(--sx-amber); }
+.t-w { color: var(--sx-violet); }
+.t-liar { color: var(--sx-blue); font-weight: 700; }
+.t-dim { color: var(--code-muted); }
+.t-open { color: var(--sx-amber); font-weight: 700; }
+.t-ok { color: var(--sx-green); font-weight: 700; }
+
+/* "coverage: 9 of 14": the share as a bar after the line, amber until it is whole. */
+.meter {
+  display: inline-block;
+  width: 88px;
+  height: 8px;
+  margin-left: var(--s2);
+  border-radius: 999px;
+  background: var(--code-line);
+  vertical-align: middle;
+  overflow: hidden;
+}
+
+.meter i {
+  display: block;
+  width: var(--share);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sx-amber);
+  animation: fill 0.8s ease-out;
+}
+
+.meter.whole i {
+  background: var(--sx-green);
+}
+
+@keyframes fill {
+  from {
+    width: 0;
+  }
+}
+
+/* A status code at the end of a line: green when it went well, red when it did not. */
+.st {
+  padding: 0 5px;
+  border-radius: var(--r1);
+  font-weight: 700;
+}
+
+.st-ok {
+  color: var(--sx-green);
+  background: color-mix(in srgb, var(--green) 22%, transparent);
+}
+
+.st-err {
+  color: var(--sx-red);
+  background: color-mix(in srgb, var(--horns) 22%, transparent);
+}
+
+.term pre {
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+/* Without the script, each block shows whole, under the name of the terminal it ran in. */
+.term > pre[data-pane]::before {
+  content: attr(data-pane);
+  display: block;
+  color: var(--code-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.term > pre[data-pane] + pre[data-pane],
+.pane + .pane {
+  border-top: 1px solid var(--code-line);
+}
+
+.term-bar .dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.term-bar .dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.term-bar .dots i:nth-child(1) { background: var(--horns); }
+.term-bar .dots i:nth-child(2) { background: var(--amber); }
+.term-bar .dots i:nth-child(3) { background: var(--green); }
+
+.term-bar .title {
+  flex: 1;
+}
+
+.replay {
+  padding: 2px var(--s2);
+  border: 1px solid var(--code-line);
+  border-radius: var(--r1);
+  background: var(--code);
+  color: var(--code-ink);
+  font: 600 0.75rem var(--sans);
+  cursor: pointer;
+}
+
+.replay:hover {
+  border-color: var(--sx-blue);
+}
+
+.replay[hidden] {
+  display: inline-block;
+  visibility: hidden;
+}
+
+/* Shows a terminal's folded lines; once they show, it goes, and takes no room. */
+.replay.all[hidden] {
+  display: none;
+}
+
+.pane-body .fold-mark {
+  animation: none;
+}
+
+.pane-label {
+  display: block;
+  padding: var(--s2) var(--s3) 0;
+  font: 600 0.75rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--code-muted);
+}
+
+.pane-body {
+  margin: 0;
+  padding: var(--s1) var(--s3) var(--s3);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pane-body .p {
+  color: var(--sx-green);
+  font-weight: 700;
+}
+
+.pane-body .out {
+  display: block;
+  animation: appear 0.2s ease-out;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-bottom: -0.2em;
+  background: var(--sx-blue);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Why trust a liar: a card per reason, each with a typed glyph in its hue. */
+
+.features {
+  display: grid;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 600px) {
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.features li {
+  position: relative;
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  background: var(--bg);
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+/* The whole card is the heading's link. */
+.features li:hover,
+.features li:focus-within {
+  border-color: color-mix(in srgb, var(--hue) 60%, transparent);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.features h3 {
+  margin: var(--s3) 0 var(--s2);
+}
+
+.features h3 a {
+  text-decoration: none;
+}
+
+.features h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.features li::after {
+  content: "\2192";
+  position: absolute;
+  top: var(--s4);
+  right: var(--s4);
+  line-height: 36px;
+  color: var(--muted);
+  transition: color 0.15s, transform 0.15s;
+}
+
+.features li:hover::after {
+  color: color-mix(in srgb, var(--hue) 62%, var(--ink));
+  transform: translateX(3px);
+}
+
+/* The ring goes round the card, not the heading; a browser without :has() keeps the link's own. */
+@supports selector(:has(*)) {
+  .features h3 a:focus-visible {
+    outline: none;
+  }
+
+  .features li:has(a:focus-visible) {
+    outline: 3px solid var(--brace);
+    outline-offset: 2px;
+  }
+}
+
+.features p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.glyph {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--hue) 35%, transparent);
+  border-radius: var(--r2);
+  background: color-mix(in srgb, var(--hue) 14%, var(--bg));
+  color: color-mix(in srgb, var(--hue) 62%, var(--ink));
+  font: 800 0.9375rem var(--mono);
+  letter-spacing: -0.02em;
+}
+
+/* On a phone the cards stack, so each is a row: the glyph beside its heading. */
+@media (max-width: 599px) {
+  .features li {
+    display: grid;
+    /* One width for every glyph, so the text of each card starts at the same place. */
+    grid-template-columns: 72px 1fr;
+    column-gap: var(--s3);
+    padding: var(--s3) var(--s5) var(--s3) var(--s3);
+  }
+
+  .features .glyph {
+    grid-row: span 2;
+    justify-self: start;
+  }
+
+  .features h3 {
+    margin: 0 0 var(--s1);
+    align-self: center;
+  }
+
+  .features li::after {
+    top: var(--s3);
+    right: var(--s3);
+  }
+}
+
+/* Start from an example: what it is for, and the command that copies it. */
+
+.examples {
+  display: grid;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 600px) {
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .examples {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.examples li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  background: linear-gradient(color-mix(in srgb, var(--hue) 8%, var(--bg)), var(--bg) 60%);
+  overflow: hidden;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.examples li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--hue);
+}
+
+.examples li:hover,
+.examples li:focus-within {
+  border-color: color-mix(in srgb, var(--hue) 60%, transparent);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.examples h3 {
+  margin: 0;
+}
+
+.examples h3 a {
+  text-decoration: none;
+}
+
+.examples h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* The ring goes round the card, not the heading; a browser without :has() keeps the link's own. */
+@supports selector(:has(*)) {
+  .examples h3 a:focus-visible {
+    outline: none;
+  }
+
+  .examples li:has(a:focus-visible) {
+    outline: 3px solid var(--brace);
+    outline-offset: 2px;
+  }
+}
+
+/* Over the card's link, so the command can still be selected and copied. */
+.examples .cmd {
+  position: relative;
+  z-index: 1;
+}
+
+.examples p {
+  flex: 1;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.cmd {
+  display: block;
+  margin-top: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r2);
+  background: var(--code);
+  color: var(--code-ink);
+  overflow-wrap: anywhere;
+}
+
+.cmd::before,
+.install-panel > code::before {
+  content: "$ ";
+  color: var(--sx-green);
+  font-weight: 700;
+}
+
+.more-link {
+  margin: var(--s5) 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.more-link a::after {
+  content: " \2192";
+}
+
+/* Get started: two steps on a band in the brand's two blues. */
+
+.cta {
+  background:
+    radial-gradient(60% 80% at 0% 0%, color-mix(in srgb, var(--brace) 16%, transparent), transparent 70%),
+    radial-gradient(60% 80% at 100% 100%, color-mix(in srgb, var(--violet) 16%, transparent), transparent 70%),
+    var(--raised);
+}
+
+/* What a team needs to know before it installs liar. It is easy to see, but not an alarm, so it has
+   no hue: amber would say that something is open, and a bar at its edge would make it a link. */
+.notice {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  background: var(--bg);
+  font-size: 0.9375rem;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--muted);
+}
+
+.notice a {
+  color: var(--ink);
+}
+
+.start {
+  display: grid;
+  gap: var(--s5) var(--s5);
+  max-width: 1040px;
+  margin: var(--s5) auto 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+@media (min-width: 860px) {
+  .start {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+.start > li {
+  counter-increment: step;
+  min-width: 0;
+}
+
+.start > li > h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+  font-size: 1.1875rem;
+}
+
+.start > li > h3::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--button);
+  color: #ffffff;
+  font-size: 0.9375rem;
+}
+
+.hint {
+  margin: var(--s3) 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* A second way to install follows the first's hint, set apart as the hint is from its panel. */
+.hint + .install-panel {
+  margin-top: var(--s4);
+}
+
+.doors {
+  display: grid;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doors a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--hue);
+  border-radius: var(--r2);
+  background: var(--bg);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.doors a:hover {
+  border-color: var(--hue);
+  box-shadow: var(--shadow);
+  transform: translateX(2px);
+}
+
+.door-who {
+  font-weight: 600;
+}
+
+/* The second value leaves the arrow out of the link's name, where a browser supports it. */
+.doors a::after {
+  content: "\2192";
+  content: "\2192" / "";
+  color: var(--muted);
+}
+
+.install-panel {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 56px;
+  padding: var(--s2) var(--s2) var(--s2) var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  background: var(--code);
+  color: var(--code-ink);
+  box-shadow: var(--shadow);
+}
+
+.install-panel > code {
+  flex: 1;
+  min-width: 0;
+  /* A command broken across lines reads as two; one that scrolls is still one, and the copy
+     button takes it whole either way. */
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--code-ink) 40%, transparent) transparent;
+  padding: var(--s1) 0;
+}
+
+.copy {
+  flex: none;
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--code-line);
+  border-radius: var(--r1);
+  background: var(--code-bar);
+  color: var(--code-ink);
+  font: 600 0.8125rem var(--sans);
+  cursor: pointer;
+}
+
+.copy:hover {
+  border-color: var(--sx-blue);
+}
+
+/* Footer */
+
+.bottom {
+  padding: var(--s5) 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.bottom .links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s2) var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.copyright {
+  margin: var(--s3) 0 0;
+  color: var(--muted);
+}
+
+/* Motion: only where the reader has not asked for less. Without the script nothing is hidden. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .js .reveal.seen {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .top {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .features li:hover,
+  .features li:focus-within,
+  .features li:hover::after,
+  .examples li:hover,
+  .examples li:focus-within,
+  .doors a:hover,
+  .button:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,68 @@
+# Every 4xx response answers one component schema, Error: liar's own 400, 404, 405 and 413
+# answer in it too, with liar's message in its required `message`; `code` is drawn.
+openapi: 3.1.0
+info: { title: Errors shared, version: "1" }
+paths:
+  /widgets:
+    get:
+      operationId: listWidgets
+      responses:
+        "200":
+          description: the widgets
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Widget" } }
+        "400":
+          description: a malformed query
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+    post:
+      operationId: createWidget
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Widget" }
+      responses:
+        "201":
+          description: created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Widget" }
+        "400":
+          description: a body that breaks the schema
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /widgets/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      operationId: getWidget
+      responses:
+        "200":
+          description: one widget
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Widget" }
+        "404":
+          description: no such widget
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+components:
+  schemas:
+    Widget:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: integer, readOnly: true }
+        name: { type: string, example: sprocket }
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string, minLength: 1, example: bad_request }
+        message: { type: string, minLength: 1 }
+        details: { type: array, items: { type: string } }

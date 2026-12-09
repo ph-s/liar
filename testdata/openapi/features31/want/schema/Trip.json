@@ -1,0 +1,17 @@
+{
+  "$id": "Trip.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "km": {
+      "exclusiveMinimum": 0,
+      "type": "number"
+    },
+    "vehicle": {
+      "$ref": "Vehicle.json"
+    }
+  },
+  "required": [
+    "km"
+  ],
+  "type": "object"
+}

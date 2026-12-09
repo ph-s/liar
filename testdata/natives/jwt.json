@@ -1,0 +1,139 @@
+[
+  {
+    "name": "sign is deterministic and sorts the claims",
+    "expr": "jwt.sign({ sub: 'u1', iat: 1735689600 }, 'secret', 'HS256')",
+    "want": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3MzU2ODk2MDAsInN1YiI6InUxIn0.tNRWOYyu3dGylRSddmwLtGiXK4H2dVsERKW1W4oSEEI"
+  },
+  {
+    "name": "sign adds header fields",
+    "expr": "jwt.decode(jwt.sign({}, 'secret', 'HS256', { kid: 'k1' })).header",
+    "want": {
+      "alg": "HS256",
+      "kid": "k1",
+      "typ": "JWT"
+    }
+  },
+  {
+    "name": "a signed token verifies",
+    "expr": "jwt.verify(jwt.sign({ sub: 'u1' }, 'secret', 'HS512'), 'secret', ['HS512'])",
+    "want": {
+      "ok": true,
+      "header": {
+        "alg": "HS512",
+        "typ": "JWT"
+      },
+      "claims": {
+        "sub": "u1"
+      }
+    }
+  },
+  {
+    "name": "RFC 7515's HS256 example is expired by the default clock",
+    "expr": "local v = jwt.verify('eyJ0eXAiOiJKV1QiLA0KICJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk', std.base64DecodeBytes('AyM1SysPpbyDfgZld3umj1qzKObwVMkoqQ+EstJQLr/T+1qS0gZH75aKtMN3Yj0iPS4hcgUuTwjAzZr1Z9CAow=='), ['HS256']); v",
+    "want": {
+      "ok": false,
+      "reason": "expired at 2011-03-22T18:43:00Z; the mock's clock reads 2025-04-01T12:34:56Z"
+    }
+  },
+  {
+    "name": "RFC 7515's HS256 example verifies by a clock before its exp",
+    "expr": "local v = jwt.verify('eyJ0eXAiOiJKV1QiLA0KICJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk', std.base64DecodeBytes('AyM1SysPpbyDfgZld3umj1qzKObwVMkoqQ+EstJQLr/T+1qS0gZH75aKtMN3Yj0iPS4hcgUuTwjAzZr1Z9CAow=='), ['HS256']); v",
+    "want": {
+      "ok": true,
+      "header": {
+        "typ": "JWT",
+        "alg": "HS256"
+      },
+      "claims": {
+        "iss": "joe",
+        "exp": 1300819380,
+        "http://example.com/is_root": true
+      }
+    },
+    "clock": "2011-03-22T18:42:59Z"
+  },
+  {
+    "name": "RFC 7515's HS256 example is expired at its exp exactly",
+    "expr": "local v = jwt.verify('eyJ0eXAiOiJKV1QiLA0KICJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk', std.base64DecodeBytes('AyM1SysPpbyDfgZld3umj1qzKObwVMkoqQ+EstJQLr/T+1qS0gZH75aKtMN3Yj0iPS4hcgUuTwjAzZr1Z9CAow=='), ['HS256']); v",
+    "want": {
+      "ok": false,
+      "reason": "expired at 2011-03-22T18:43:00Z; the mock's clock reads 2011-03-22T18:43:00Z"
+    },
+    "clock": "2011-03-22T18:43:00Z"
+  },
+  {
+    "name": "decode reads a token without a key",
+    "expr": "jwt.decode('eyJ0eXAiOiJKV1QiLA0KICJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk').claims",
+    "want": {
+      "iss": "joe",
+      "exp": 1300819380,
+      "http://example.com/is_root": true
+    }
+  },
+  {
+    "name": "decode answers a malformed token as a value",
+    "expr": "jwt.decode('a.b')",
+    "want": {
+      "ok": false,
+      "reason": "malformed token: want three dot-separated parts, got 2"
+    }
+  },
+  {
+    "name": "verify answers a bad signature as a value",
+    "expr": "jwt.verify(jwt.sign({}, 'secret', 'HS256'), 'other', ['HS256'])",
+    "want": {
+      "ok": false,
+      "reason": "bad signature"
+    }
+  },
+  {
+    "name": "verify refuses alg none even when asked to",
+    "expr": "jwt.verify('x.y.z', 'k', ['none'])",
+    "error": "std.native('jwt.verify'): algs: alg \"none\" is an unsigned token, which liar never makes or accepts"
+  },
+  {
+    "name": "verify wants some algorithms",
+    "expr": "jwt.verify('x.y.z', 'k', [])",
+    "error": "std.native('jwt.verify'): algs is empty"
+  },
+  {
+    "name": "verify wants an array of algorithms",
+    "expr": "jwt.verify('x.y.z', 'k', 'HS256')",
+    "error": "std.native('jwt.verify'): algs must be an array of algorithm names, got string"
+  },
+  {
+    "name": "verify wants every algorithm named by a string",
+    "expr": "jwt.verify('x.y.z', 'k', ['HS256', 1])",
+    "error": "std.native('jwt.verify'): algs must be an array of algorithm names; element 1 is number"
+  },
+  {
+    "name": "verify names an unknown algorithm",
+    "expr": "jwt.verify('x.y.z', 'k', ['PS256'])",
+    "error": "std.native('jwt.verify'): algs: alg \"PS256\" is not one of HS256, HS384, HS512, RS256, RS384, RS512, ES256, ES384, ES512, EdDSA"
+  },
+  {
+    "name": "sign wants object claims",
+    "expr": "jwt.sign([], 'k', 'HS256')",
+    "error": "std.native('jwt.sign'): claims must be an object, got array"
+  },
+  {
+    "name": "sign refuses alg in the header",
+    "expr": "jwt.sign({}, 'k', 'HS256', { alg: 'none' })",
+    "error": "std.native('jwt.sign'): header sets alg; pass the algorithm as alg instead"
+  },
+  {
+    "name": "sign refuses an empty secret",
+    "expr": "jwt.sign({}, '', 'HS256')",
+    "error": "std.native('jwt.sign'): alg HS256 needs a shared secret, but the key is empty"
+  },
+  {
+    "name": "sign refuses a PEM key as an HMAC secret",
+    "expr": "jwt.sign({}, '-----BEGIN PUBLIC KEY-----\\nAAAA\\n-----END PUBLIC KEY-----\\n', 'HS256')",
+    "error": "std.native('jwt.sign'): alg HS256 needs a shared secret, but the key is a PEM key"
+  },
+  {
+    "name": "sign names a key that is not PEM for RS256",
+    "expr": "jwt.sign({}, 'secret', 'RS256')",
+    "error": "std.native('jwt.sign'): key: not a PEM block"
+  }
+]

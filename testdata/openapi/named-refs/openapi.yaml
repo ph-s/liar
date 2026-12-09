@@ -1,0 +1,44 @@
+# A field that names another model's record by a name the import's rule does not read
+# (owner holds a User's username), one the rule would read that the spec says is no reference
+# (petId), and an x-liar-ref that names no model. Written for these tests.
+openapi: 3.1.0
+info: { title: Named references, version: "1" }
+paths:
+  /users:
+    get:
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/User" } } } } }
+  /users/{username}:
+    get:
+      parameters: [{ name: username, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/User" } } } }
+        "404": { description: none }
+  /pets:
+    get:
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Pet" } } } } }
+  /orders:
+    get:
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Order" } } } } }
+components:
+  schemas:
+    User:
+      type: object
+      required: [username]
+      properties:
+        username: { type: string, examples: [ada] }
+    Pet:
+      type: object
+      required: [id]
+      properties:
+        id: { type: integer, examples: [1] }
+    Order:
+      type: object
+      required: [id, owner]
+      properties:
+        id: { type: integer, examples: [1] }
+        owner: { type: string, x-liar-ref: User.username, examples: [ada] }
+        petId: { type: integer, x-liar-ref: false }
+        vet: { type: string, x-liar-ref: Vet }

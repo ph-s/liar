@@ -1,0 +1,27 @@
+# What YAML 1.1 reads differently from the YAML 1.2 an OpenAPI document is
+# written in: y and on are keys, yes and no are strings, and openapi and
+# info.version are written unquoted, so they look like numbers.
+openapi: 3.1
+info:
+  title: Switches
+  version: 1.0
+paths:
+  /switches:
+    get:
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Switch"
+components:
+  schemas:
+    Switch:
+      type: object
+      required: [y, on]
+      properties:
+        y: { type: integer }
+        on: { type: string, enum: [yes, no] }
+        off: { type: string, enum: [on, off] }
+        n: { type: string, enum: [null] }

@@ -1,0 +1,8 @@
+stateful Bird at /birds and /birds/{birdId}, keyed by id (a create without one takes the next integer), from data/Bird.json: POST /birds creates; PUT /birds replaces the record its body's id names; GET /birds/all lists; GET /birds/{birdId} reads
+stateful Card at /cards and /cards/{cardId}, keyed by id (a create without one takes the next integer), from data/Card.json: GET /cards lists; POST /cards creates; GET /cards/{cardId} reads; PATCH /cards/{cardId} applies a JSON Patch
+stateful Customer at /customers and /customers/{customer}, keyed by id (a create without one takes the next integer, as a string), from data/Customer.json: GET /customers lists; POST /customers creates; GET /customers/{customer} reads; POST /customers/{customer} merges
+stateful Doc at /docs and /docs/{docId}, keyed by id (a create without one takes the next integer), from data/Doc.json: GET /docs lists; POST /docs creates; GET /docs/{docId} reads; PUT /docs/{docId} replaces
+stateful Key at /keys and /keys/{name}, keyed by name, from data/Key.json: GET /keys lists; GET /keys/{name} reads; PUT /keys/{name} replaces, or creates the record its key names; DELETE /keys/{name} removes
+stateful Note at /notes and /notes/{noteId}, keyed by id (a create without one takes the next integer), from data/Note.json: GET /notes lists; POST /notes creates; GET /notes/{noteId} reads; PATCH /notes/{noteId} merges
+stateful Tag at /tags and /tags/{tagId}, keyed by id (a create without one takes the next integer), from data/Tag.json: GET /tags lists; POST /tags creates; GET /tags/{tagId} reads; PATCH /tags/{tagId} applies a JSON Patch, or merges a merge patch
+7 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

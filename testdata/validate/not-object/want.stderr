@@ -1,0 +1,2 @@
+liar: warning: data/Pet.json[1]: a record must be an object, got string
+liar: warning: data/Pet.json[2]: a record must be an object, got null

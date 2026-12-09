@@ -1,0 +1,51 @@
+# Component schemas named for what lib/errors.jsonnet's at() sets in each, when it is the
+# shared error shape (errorFillOf): a code, a message and a status where the spec gives the
+# property no value of its own, and nothing it does give one.
+openapi: 3.1.0
+info: { title: Error fill, version: "1" }
+paths:
+  /a:
+    get:
+      responses:
+        "200": { description: ok }
+components:
+  schemas:
+    CodeAndMessage:
+      type: object
+      required: [code, message]
+      properties: { code: { type: string }, message: { type: string, minLength: 1 } }
+    ExamplesKept:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string, example: bad_request }
+        message: { type: string, example: it went wrong }
+    SchemaExampleKept:
+      type: object
+      required: [code, message]
+      properties: { code: { type: string }, message: { type: string } }
+      example: { code: E1, message: it went wrong }
+    MessageOnlyWhereCodeIsGiven:
+      type: object
+      required: [code, message]
+      properties: { code: { type: string, default: error }, message: { type: string } }
+    ErrorCodeAndDetail:
+      type: object
+      required: [error_code, detail]
+      properties: { error_code: { type: string }, detail: { type: string } }
+    NoConstrainedCode:
+      type: object
+      required: [code, message]
+      properties: { code: { type: string, enum: [E1, E2] }, message: { type: string } }
+    NoIntegerCode:
+      type: object
+      required: [code, message]
+      properties: { code: { type: integer }, message: { type: string } }
+    StatusAndTitle:
+      type: object
+      required: [title]
+      properties: { status: { type: integer }, title: { type: string } }
+    NoPinnedStatus:
+      type: object
+      required: [title]
+      properties: { status: { type: integer, enum: [400] }, title: { type: string } }

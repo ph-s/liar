@@ -1,0 +1,22 @@
+{
+  "$id": "Book.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "readOnly": true,
+      "type": "integer"
+    },
+    "title": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "year"
+  ],
+  "type": "object"
+}

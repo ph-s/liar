@@ -1,0 +1,16 @@
+GET /subscriptions as walked: 200
+GET /subscriptions Prefer: code=200: 200
+GET /subscriptions Prefer: code=418: 400
+GET /subscriptions/1 as walked: 200
+GET /subscriptions/1 Prefer: code=200: 200
+GET /subscriptions/1 Prefer: code=404: 404
+GET /subscriptions/1 Prefer: code=418: 400
+GET /subscriptions/abc bad path id: 404
+POST /jobs/x/run as walked: 202
+POST /jobs/x/run Prefer: code=202: 202
+POST /jobs/x/run Prefer: code=418: 400
+POST /subscriptions as walked: 201
+POST /subscriptions Prefer: code=201: 201
+POST /subscriptions Prefer: code=422: 422
+POST /subscriptions Prefer: code=418: 400
+POST /subscriptions body []: 422

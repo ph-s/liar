@@ -1,0 +1,19 @@
+{
+  "$id": "OtherEdition.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "format": {
+      "example": "ebook",
+      "type": "string"
+    },
+    "note": {
+      "example": "a format of its own",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "note"
+  ],
+  "type": "object"
+}

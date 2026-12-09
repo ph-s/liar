@@ -1,0 +1,46 @@
+# Component schemas named for where liar's own error message goes in each, when the router's
+# onError:: answers in its shape (errorField); None means nowhere: the message is left out.
+openapi: 3.1.0
+info: { title: Error fields, version: "1" }
+paths:
+  /a:
+    get:
+      responses:
+        "200": { description: ok }
+components:
+  schemas:
+    MessageNamedBeatsFirst:
+      type: object
+      required: [code, message]
+      properties: { code: { type: string }, message: { type: string } }
+    DetailWithoutCase:
+      type: object
+      required: [code, Detail]
+      properties: { code: { type: integer }, Detail: { type: string } }
+    FirstRequiredString:
+      type: object
+      required: [count, reason, note]
+      properties: { count: { type: integer }, reason: { type: string }, note: { type: string } }
+    ConstrainedSkipped:
+      type: object
+      required: [message, kind, text]
+      properties:
+        message: { type: string, format: date-time }
+        kind: { type: string, enum: [a, b] }
+        text: { type: string, minLength: 1 }
+    FromAllOf:
+      allOf:
+        - type: object
+          required: [title]
+          properties: { title: { type: string } }
+        - type: object
+          properties: { extra: { type: integer } }
+    NoneRequired:
+      type: object
+      properties: { message: { type: string } }
+    NoneAString:
+      type: object
+      required: [code]
+      properties: { code: { type: integer } }
+    NoneNotAnObject:
+      type: string

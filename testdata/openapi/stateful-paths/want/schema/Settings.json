@@ -1,0 +1,19 @@
+{
+  "$id": "Settings.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "language": {
+      "example": "en",
+      "type": "string"
+    },
+    "theme": {
+      "enum": [
+        "light",
+        "dark"
+      ],
+      "example": "dark",
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

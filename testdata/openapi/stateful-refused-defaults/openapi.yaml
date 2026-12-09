@@ -1,0 +1,58 @@
+# A create that fills in a field below the record's top level, where the field's declared
+# default is not a value of the field's own type: an item's currency is a string whose default
+# is the number 7. The create does not store 7. It falls back to the field's example, USD, as it
+# does for a field with no default. Written for these tests.
+openapi: 3.1.0
+info:
+  title: Refused defaults
+  version: "1"
+paths:
+  /baskets:
+    get:
+      operationId: listBaskets
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Basket" } } } } } }
+    post:
+      operationId: addBasket
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/NewBasket" } } } }
+      responses:
+        "201":
+          description: created
+          content: { application/json: { schema: { $ref: "#/components/schemas/Basket" } } }
+        "400": { description: refused }
+  /baskets/{basketId}:
+    parameters: [{ name: basketId, in: path, required: true, schema: { type: integer, minimum: 1 } }]
+    get:
+      operationId: getBasket
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Basket" } } } }, "404": { description: none } }
+components:
+  schemas:
+    Basket:
+      type: object
+      required: [id, items]
+      properties:
+        id: { type: integer, minimum: 1, readOnly: true }
+        items:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/Item" }
+    Item:
+      type: object
+      required: [sku, quantity, currency]
+      properties:
+        sku: { type: string, example: SKU-1 }
+        quantity: { type: integer, minimum: 1, maximum: 9 }
+        currency: { type: string, default: 7, example: USD }
+    NewBasket:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/NewItem" }
+    NewItem:
+      type: object
+      required: [sku, quantity]
+      properties:
+        sku: { type: string }
+        quantity: { type: integer, minimum: 1, maximum: 9 }

@@ -1,0 +1,5 @@
+stateful Account at /accounts and /accounts/{id}, keyed by id (a create without one takes the next integer, as a string), from data/Account.json: GET /accounts lists; POST /accounts creates; GET /accounts/{id} reads; PATCH /accounts/{id} merges; DELETE /accounts/{id} removes
+to do on POST /accounts: when the owner is under 18, or the currency is not one the bank holds, return '422'.
+to do on PATCH /accounts/{id}: when the request should get '412' (Precondition Failed), return it.
+to do on DELETE /accounts/{id}: when the request should get '409', return it.
+4 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

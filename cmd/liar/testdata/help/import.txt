@@ -1,0 +1,90 @@
+liar import: write a mock from an OpenAPI 3.0, 3.1 or 3.2 spec.
+
+<spec> is a YAML or JSON file, or the http or https URL of one:
+
+  liar import https://api.example.com/openapi.yaml
+
+A URL is fetched once, through the proxy HTTP_PROXY, HTTPS_PROXY and
+NO_PROXY name, with no credentials: for a spec behind a login, download it
+yourself and import the file. The spec is kept in the spec folder of
+[dir], where 'liar test --coverage' reads it again. Its $refs must point
+inside it: nothing else is fetched.
+
+The mock is written into [dir], the current folder by default, which is
+created if it does not exist:
+
+  liar.jsonnet               adds the route files together
+  routes/<resource>.jsonnet  what each operation answers, a file per tag
+  data/<Model>.json          the records a list or a lookup answers
+  model/<Model>.libsonnet    per schema: what a record looks like, new(fields)
+  schema/<Model>.json        per schema: JSON Schema, for a request body
+  lib/check.libsonnet        what data/ is checked against
+  lib/errors.jsonnet         when the spec's errors share one shape
+  lib/schemas.libsonnet      when a schema refers to another
+  lib/bundles.json           the schema files each of those needs
+  lib/authorize.libsonnet    when an operation requires a security scheme
+  lib/webhooks.libsonnet     when the spec has webhooks
+  tests/<resource>.seed.json     requests made from the spec's structure
+  tests/<resource>.example.json  requests made from the spec's request examples
+
+The import writes a test only when the mock it wrote answers it as the test
+says. It names each request example the mock does not answer so.
+
+--dry-run prints the files it would write and what it would report, and
+writes nothing.
+
+A GET that answers a list of a model answers the records in data/, filtered
+by any query parameter named like a field, sorted by a sort parameter whose
+values are its fields, and paged by the ones named like a page. A GET with a
+path parameter named for a field (petId, or id, for a Pet) answers that
+record, or a 404. data/ starts with the spec's examples; write the records a
+test needs there. Any other operation answers with the spec's example, or
+with a value of its model's shape where there is none. A request with
+Prefer: code=<status> gets that declared status instead. A request body that breaks
+its schema gets the spec's declared 4xx, and the violations go to std.trace,
+which 'liar serve --verbose' shows. To answer with the violations as Problem
+Details instead, add showViolations: true to an operation's table in its
+route file, beside its responses; each route answers with liar/http.libsonnet.
+
+A resource the spec shows in full, a collection path and an item path below
+it with a list, a read and a write of one model, is stateful: what a client
+creates, replaces, patches or deletes is kept in memory, from data/, and read
+back in the spec's own shapes. liar import prints which resources it made
+stateful and which operations it left stateless and why. Each write of such
+a resource has compute and refuse in its route, for the logic the spec states
+only in words; every place left to write is a // TODO(liar): comment saying
+what, and the report counts them.
+x-liar-resource and x-liar-key in the spec force or suppress a resource,
+and x-liar-ref on a field names the record it refers to;
+--stateless makes none.
+
+From then on the files are yours to edit. An existing file is not
+overwritten: if the mock or a test the import proposes would replace one, liar
+import names each one and writes nothing.
+With --overwrite it replaces them, and names each file in the folders it
+writes into that it did not write this time, and leaves it. To import a new
+version of the spec:
+
+  1. Commit the mock.
+  2. Run liar import again with --overwrite.
+  3. Bring your edits back from the diff.
+
+liar import ends by saying what 'liar check' would report about the mock it
+wrote, and how much of the spec it covers, which 'liar test --coverage'
+lists.
+
+Exit codes: 0 written, 1 a failure on liar's side, refusing to overwrite a
+file included, 2 usage, 3 a spec that cannot be fetched or read.
+
+Usage:
+  liar import <spec> [dir] [flags]
+
+Flags:
+      --stateless   make no resource stateful: every operation answers as the
+                    spec describes, and nothing a client writes is kept
+      --overwrite   replace the files this import writes where they exist, the
+                    copy of a fetched spec included; any other file is left as
+                    it is
+      --dry-run     print the files the import would write and what it would
+                    report, and write nothing
+  -h, --help        help for import

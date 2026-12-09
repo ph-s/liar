@@ -1,0 +1,21 @@
+{
+  "$id": "Book.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "author": {
+      "type": "string"
+    },
+    "isbn": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "isbn",
+    "title",
+    "author"
+  ],
+  "type": "object"
+}

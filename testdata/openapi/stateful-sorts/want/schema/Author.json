@@ -1,0 +1,21 @@
+{
+  "$id": "Author.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "born": {
+      "type": "integer"
+    },
+    "id": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "born"
+  ],
+  "type": "object"
+}

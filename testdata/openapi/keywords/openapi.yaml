@@ -1,0 +1,170 @@
+# The schema keywords and request parts liar import reads beyond a type: readOnly and
+# writeOnly, a discriminator, what a drawn value must satisfy, checked parameters, declared
+# headers, the servers' base path, and a resource whose writes change its records.
+openapi: 3.1.0
+info: { title: Keywords, version: "1" }
+servers:
+  - url: "{scheme}://api.example.com/{version}"
+    variables:
+      scheme: { default: https, enum: [https, http] }
+      version: { default: v1 }
+  - url: https://staging.example.com/beta
+paths:
+  /accounts:
+    get:
+      operationId: listAccounts
+      parameters:
+        - { name: roles, in: query, style: form, explode: false, schema: { type: array, items: { type: string } } }
+        - { name: X-Tenant, in: header, required: true, schema: { type: string, pattern: "^t-[0-9]{3}$" } }
+      responses:
+        "200":
+          description: the accounts
+          headers:
+            X-Total-Count: { schema: { type: integer, minimum: 0 } }
+            X-Page: { example: 1, schema: { type: integer } }
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Account" } }
+    post:
+      operationId: addAccount
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Account" }
+      responses:
+        "201":
+          description: created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Account" }
+        "422":
+          description: not an account
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+  /accounts/{accountId}:
+    parameters:
+      - { name: accountId, in: path, required: true, schema: { type: integer, minimum: 1 } }
+    get:
+      operationId: getAccount
+      responses:
+        "200":
+          description: one account
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Account" }
+        "404":
+          description: no such account
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+    put:
+      operationId: replaceAccount
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Account" }
+      responses:
+        "200":
+          description: replaced
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Account" }
+        "404":
+          description: no such account
+    patch:
+      operationId: updateAccount
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Account" }
+      responses:
+        "200":
+          description: updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Account" }
+    delete:
+      operationId: removeAccount
+      responses:
+        "204": { description: removed }
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: the pets
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Pet" } }
+    post:
+      operationId: addPet
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Pet" }
+      responses:
+        "200":
+          description: the pet
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Pet" }
+  /labels:
+    get:
+      operationId: getLabels
+      responses:
+        "200":
+          description: the labels
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Labels" }
+components:
+  schemas:
+    Account:
+      type: object
+      required: [id, handle, password, roles]
+      properties:
+        id: { type: integer, readOnly: true }
+        handle: { type: string, minLength: 6, maxLength: 8 }
+        code: { type: string, pattern: "^[A-Z]{3}-[0-9]{2}$" }
+        password: { type: string, writeOnly: true, minLength: 8 }
+        balance: { type: number, multipleOf: 0.25, minimum: 1, exclusiveMaximum: 2 }
+        shares: { type: integer, multipleOf: 5, minimum: 12, maximum: 40 }
+        ratio: { type: number, exclusiveMinimum: 0, exclusiveMaximum: 1 }
+        roles:
+          type: array
+          minItems: 2
+          maxItems: 3
+          uniqueItems: true
+          items: { type: string, enum: [admin, owner, viewer] }
+        scores: { type: array, minItems: 2, items: { type: integer, minimum: 0, maximum: 9 } }
+        initials: { type: string, maxLength: 2 }
+    Pet:
+      oneOf:
+        - $ref: "#/components/schemas/Cat"
+        - $ref: "#/components/schemas/Dog"
+      discriminator:
+        propertyName: kind
+        mapping:
+          cat: "#/components/schemas/Cat"
+          dog: Dog
+    Cat:
+      type: object
+      required: [kind, lives]
+      properties:
+        kind: { type: string }
+        lives: { type: integer, minimum: 1, maximum: 9 }
+    Dog:
+      type: object
+      required: [kind, bark]
+      properties:
+        kind: { type: string }
+        bark: { type: string, enum: [woof, yap] }
+    Labels:
+      type: object
+      additionalProperties: { type: string, minLength: 2 }
+    Problem:
+      type: object
+      properties:
+        title: { type: string, example: not an account }

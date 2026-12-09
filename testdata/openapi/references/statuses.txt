@@ -1,0 +1,13 @@
+GET /categories as walked: 200
+GET /categories Prefer: code=200: 200
+GET /categories Prefer: code=418: 400
+GET /pets as walked: 200
+GET /pets Prefer: code=200: 200
+GET /pets Prefer: code=418: 400
+GET /pets/1 as walked: 200
+GET /pets/1 Prefer: code=200: 200
+GET /pets/1 Prefer: code=418: 400
+GET /pets/abc bad path petId: 404
+GET /tags as walked: 200
+GET /tags Prefer: code=200: 200
+GET /tags Prefer: code=418: 400

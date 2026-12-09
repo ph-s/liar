@@ -1,0 +1,10 @@
+[
+  {
+    "id": 10,
+    "name": "doggie",
+    "photoUrls": [],
+    "staus": "sold",
+    "category": { "id": 1, "nmae": "Dogs" },
+    "tags": [{ "id": 1, "name": "good" }, { "id": 2, "label": "loud" }]
+  }
+]

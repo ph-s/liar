@@ -1,0 +1,54 @@
+# A query parameter that neither pages, filters nor sorts, on a list, a lookup, a write and a
+# stateless operation, and one named like a page that liar does not read. Written for these
+# tests.
+openapi: 3.1.0
+info:
+  title: Params
+  version: "1"
+paths:
+  /items:
+    get:
+      operationId: listItems
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0 } }
+        - { name: color, in: query, schema: { type: string } }
+        - { name: q, in: query, description: Words the item's name holds., schema: { type: string } }
+        - { name: since_page, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: items
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Item" } } } }
+    post:
+      operationId: addItem
+      parameters:
+        - { name: dry_run, in: query, schema: { type: boolean } }
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Item" } } } }
+      responses: { "201": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Item" } } } } }
+  /items/{id}:
+    parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+    get:
+      operationId: getItem
+      parameters:
+        - { name: expand, in: query, schema: { type: string } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Item" } } } }, "404": { description: none } }
+  /stats:
+    get:
+      operationId: getStats
+      parameters:
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+        - { name: X-Region, in: header, schema: { type: string } }
+      responses:
+        "200":
+          description: stats
+          content: { application/json: { schema: { type: object, properties: { count: { type: integer } } } } }
+components:
+  schemas:
+    Item:
+      type: object
+      required: [id, name, color]
+      properties:
+        id: { type: integer, readOnly: true }
+        name: { type: string }
+        color: { type: string }

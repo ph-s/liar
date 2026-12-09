@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+#
+# A release: release.yml runs this on a pushed v* tag, and `just release-snapshot` runs it
+# locally with nothing published. It builds the six binaries, their archives, checksums and
+# SBOMs, and the image, and drafts the GitHub release. Nothing is public until the owner
+# publishes the draft, which moves the image's latest tag (release.yml).
+version: 2
+
+project_name: liar
+
+before:
+  hooks:
+    # Into a folder git ignores, so the tree the binaries are built from stays clean.
+    - scripts/licenses.sh save THIRD_PARTY_LICENSES
+
+builds:
+  - id: liar
+    main: ./cmd/liar
+    binary: liar
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    # -buildvcs=true over a GOFLAGS that turns the stamp off: the binary records the commit it
+    # was built from.
+    flags:
+      - -trimpath
+      - -buildvcs=true
+    # buildinfo.version is what `liar version` prints: the tag, where the toolchain would
+    # stamp a pseudo-version for a tree holding THIRD_PARTY_LICENSES/.
+    ldflags:
+      - -s -w -X github.com/ph-s/liar/internal/buildinfo.version=v{{ .Version }}
+    # The same commit builds the same bytes.
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: liar
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - LICENSE
+      - NOTICE
+      - TRADEMARK.md
+      - THIRD_PARTY_LICENSES/**/*
+
+checksum:
+  name_template: "{{ .ProjectName }}_{{ .Version }}_checksums.txt"
+  algorithm: sha256
+
+# One SBOM per archive, by syft (versions.env pins it).
+sboms:
+  - artifacts: archive
+
+snapshot:
+  # A tag name must not hold a "+", so the commit follows a dot.
+  version_template: "{{ incpatch .Version }}-snapshot.{{ .ShortCommit }}"
+
+dockers_v2:
+  - id: liar
+    ids: [liar]
+    dockerfile: Dockerfile
+    # The repository the workflow runs in, so a fork or a rehearsal pushes to its own package.
+    images:
+      - "ghcr.io/{{ envOrDefault \"GITHUB_REPOSITORY\" \"ph-s/liar\" }}"
+    # vX.Y.Z, and vX.Y for a release that is not a prerelease. No bare major before 1.0, and
+    # latest is moved by release.yml once the draft is published.
+    tags:
+      - "v{{ .Version }}"
+      - "{{ if and (not .IsSnapshot) (not .Prerelease) }}v{{ .Major }}.{{ .Minor }}{{ end }}"
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    extra_files:
+      - LICENSE
+      - NOTICE
+      - TRADEMARK.md
+      - THIRD_PARTY_LICENSES
+    labels:
+      org.opencontainers.image.title: liar
+      org.opencontainers.image.description: A mock HTTP server.
+      org.opencontainers.image.source: "https://github.com/{{ envOrDefault \"GITHUB_REPOSITORY\" \"ph-s/liar\" }}"
+      org.opencontainers.image.url: https://liar.ph-s.ch/
+      org.opencontainers.image.version: "v{{ .Version }}"
+      org.opencontainers.image.revision: "{{ .FullCommit }}"
+      org.opencontainers.image.created: "{{ .CommitDate }}"
+      org.opencontainers.image.licenses: Apache-2.0
+
+# The release notes are the squash-merge titles since the previous tag, which are
+# Conventional Commits, grouped by type. The owner edits them in the draft.
+changelog:
+  use: git
+  sort: asc
+  # A short hash before each title, as `git log --oneline` shows it.
+  abbrev: 7
+  filters:
+    exclude:
+      # chore: covers Dependabot's titles too, whose prefix dependabot.yml sets.
+      - "^chore"
+  groups:
+    - title: Features
+      regexp: '^feat(\([^)]*\))?!?:'
+      order: 0
+    - title: Fixes
+      regexp: '^fix(\([^)]*\))?!?:'
+      order: 1
+    - title: Other changes
+      order: 999
+
+release:
+  # A draft is public only once published. An immutable release would refuse a file added
+  # after publishing, so everything is attached before.
+  draft: true
+  # A re-run of the workflow for the same tag replaces its draft, not adds a second.
+  replace_existing_draft: true
+  prerelease: auto

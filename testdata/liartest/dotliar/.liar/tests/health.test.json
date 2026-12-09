@@ -1,0 +1,1 @@
+{ "tests": [{ "name": "beside the router", "steps": [{ "method": "GET", "path": "/health", "status": 200 }] }] }

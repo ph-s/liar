@@ -1,0 +1,62 @@
+{
+  "$id": "Edition.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "format": {
+            "const": "paper"
+          }
+        },
+        "required": [
+          "format"
+        ]
+      },
+      "then": {
+        "$ref": "Paperback.json"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "format": {
+            "const": "audio"
+          }
+        },
+        "required": [
+          "format"
+        ]
+      },
+      "then": {
+        "$ref": "Audiobook.json"
+      }
+    },
+    {
+      "else": {
+        "$ref": "OtherEdition.json"
+      },
+      "if": {
+        "properties": {
+          "format": {
+            "enum": [
+              "paper",
+              "audio"
+            ]
+          }
+        },
+        "required": [
+          "format"
+        ]
+      }
+    }
+  ],
+  "discriminator": {
+    "defaultMapping": "#/components/schemas/OtherEdition",
+    "mapping": {
+      "audio": "#/components/schemas/Audiobook",
+      "paper": "#/components/schemas/Paperback"
+    },
+    "propertyName": "format"
+  }
+}

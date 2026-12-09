@@ -1,0 +1,45 @@
+{
+  "tests": [
+    {
+      "name": "GET /orders answers 200",
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/orders",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "POST /orders with a body its schema refuses answers 400",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/orders",
+          "body": "not what the schema describes",
+          "status": 400
+        }
+      ]
+    },
+    {
+      "name": "GET /orders/{orderId} answers 200",
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/orders/1",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "GET /orders/{orderId} of a record that is not there answers 404",
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/orders/no-such-record",
+          "status": 404
+        }
+      ]
+    }
+  ]
+}

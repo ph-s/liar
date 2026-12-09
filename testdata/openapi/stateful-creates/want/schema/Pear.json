@@ -1,0 +1,15 @@
+{
+  "$id": "Pear.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "readOnly": true,
+      "type": "integer"
+    },
+    "variety": {
+      "example": "conference",
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

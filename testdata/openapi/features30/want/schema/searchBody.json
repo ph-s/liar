@@ -1,0 +1,19 @@
+{
+  "$id": "searchBody.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "limit": {
+      "exclusiveMinimum": 0,
+      "maximum": 50,
+      "type": "integer"
+    },
+    "q": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "q"
+  ],
+  "type": "object"
+}

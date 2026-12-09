@@ -1,0 +1,7 @@
+stateful Book at /books and /books/{book-id}, keyed by id (a create without one takes the next integer), from data/Book.json: GET /books lists; POST /books creates; GET /books/{book-id} reads; DELETE /books/{book-id} removes
+stateless GET /books/{id}/cover.png: it is on no resource's paths
+stateless GET /health: it is on no resource's paths
+stateless POST /search: it is on no resource's paths
+to do on POST /search: if a later request reads what this request changes, keep the change in the store here.
+liar's own 400, 404, 405 and 413 answer as Problem, drawn from its schema; liar's message is left out, since Problem has no required string property to put it in
+2 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

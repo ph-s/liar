@@ -1,0 +1,7 @@
+{
+  "Book": [
+    "Book.json",
+    "Author.json",
+    "Person.json"
+  ]
+}

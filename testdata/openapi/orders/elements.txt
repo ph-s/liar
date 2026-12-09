@@ -1,0 +1,213 @@
+operation GET /customers
+  at #/paths/~1customers/get (line 18)
+  in routes/customers.jsonnet: a request to it
+response GET /customers 200 application/json
+  at #/paths/~1customers/get/responses/200/content/application~1json (line 40)
+  in routes/customers.jsonnet: a request it answers 200 without Prefer: code=
+response GET /customers 400 application/json
+  at #/paths/~1customers/get/responses/400/content/application~1json (line 46)
+  in routes/customers.jsonnet: a request it answers 400 without Prefer: code=; the spec says: A query parameter is invalid.
+parameter GET /customers query limit
+  at #/paths/~1customers/get/parameters/0 (line 23)
+  in routes/customers.jsonnet: enough records that limit changes the answer
+parameter GET /customers query offset
+  at #/paths/~1customers/get/parameters/1 (line 24)
+  in routes/customers.jsonnet: enough records that offset changes the answer
+parameter GET /customers query tier
+  at #/paths/~1customers/get/parameters/2 (line 25)
+  in routes/customers.jsonnet: enough records that tier changes the answer
+parameter GET /customers query country
+  at #/paths/~1customers/get/parameters/3 (line 30)
+  in routes/customers.jsonnet: enough records that country changes the answer
+list GET /customers page
+  at #/paths/~1customers/get (line 18)
+  in data/Customer.json: more records of Customer than one page holds, and a request for the second (offset)
+list GET /customers filter tier
+  at #/paths/~1customers/get (line 18)
+  in data/Customer.json: records of Customer some of which tier leaves out, and a request that sends it
+list GET /customers filter country
+  at #/paths/~1customers/get (line 18)
+  in data/Customer.json: records of Customer some of which country leaves out, and a request that sends it
+operation GET /customers/{customerId}
+  at #/paths/~1customers~1{customerId}/get (line 57)
+  in routes/customers.jsonnet: a request to it
+response GET /customers/{customerId} 200 application/json
+  at #/paths/~1customers~1{customerId}/get/responses/200/content/application~1json (line 65)
+  in routes/customers.jsonnet: a request it answers 200 without Prefer: code=
+response GET /customers/{customerId} 404 application/json
+  at #/paths/~1customers~1{customerId}/get/responses/404/content/application~1json (line 71)
+  in routes/customers.jsonnet: a request naming a record that is not there
+parameter GET /customers/{customerId} path customerId
+  at #/paths/~1customers~1{customerId}/parameters/0 (line 51)
+  in routes/customers.jsonnet: a request to it
+operation GET /orders
+  at #/paths/~1orders/get (line 126)
+  in routes/orders.jsonnet: a request to it
+response GET /orders 200 application/json
+  at #/paths/~1orders/get/responses/200/content/application~1json (line 159)
+  in routes/orders.jsonnet: a request it answers 200 without Prefer: code=
+response GET /orders 400 application/json
+  at #/paths/~1orders/get/responses/400/content/application~1json (line 165)
+  in routes/orders.jsonnet: a request it answers 400 without Prefer: code=; the spec says: A query parameter is invalid.
+parameter GET /orders query limit
+  at #/paths/~1orders/get/parameters/0 (line 131)
+  in routes/orders.jsonnet: enough records that limit changes the answer
+parameter GET /orders query offset
+  at #/paths/~1orders/get/parameters/1 (line 132)
+  in routes/orders.jsonnet: enough records that offset changes the answer
+parameter GET /orders query status
+  at #/paths/~1orders/get/parameters/2 (line 133)
+  in routes/orders.jsonnet: enough records that status changes the answer
+parameter GET /orders query customer_id
+  at #/paths/~1orders/get/parameters/3 (line 140)
+  in routes/orders.jsonnet: enough records that customer_id changes the answer
+parameter GET /orders query sort
+  at #/paths/~1orders/get/parameters/4 (line 146)
+  in routes/orders.jsonnet: enough records that sort changes the answer
+list GET /orders page
+  at #/paths/~1orders/get (line 126)
+  in data/Order.json: more records of Order than one page holds, and a request for the second (offset)
+list GET /orders sort sort
+  at #/paths/~1orders/get (line 126)
+  in data/Order.json: records of Order in an order sort changes, and a request that sends it
+list GET /orders filter status
+  at #/paths/~1orders/get (line 126)
+  in data/Order.json: records of Order some of which status leaves out, and a request that sends it
+list GET /orders filter customer_id
+  at #/paths/~1orders/get (line 126)
+  in data/Order.json: records of Order some of which customer_id leaves out, and a request that sends it
+operation POST /orders
+  at #/paths/~1orders/post (line 168)
+  in routes/orders.jsonnet: a request to it
+response POST /orders 201 application/json
+  at #/paths/~1orders/post/responses/201/content/application~1json (line 191)
+  in routes/orders.jsonnet: a request it answers 201 without Prefer: code=
+response POST /orders 400 application/json
+  at #/paths/~1orders/post/responses/400/content/application~1json (line 197)
+  in routes/orders.jsonnet: a request whose body breaks its schema
+response POST /orders 422 application/json
+  at #/paths/~1orders/post/responses/422/content/application~1json (line 203)
+  in routes/orders.jsonnet: a request it answers 422 without Prefer: code=; the spec says: The body names a customer or a product that does not exist.
+request body POST /orders application/json
+  at #/paths/~1orders/post/requestBody/content/application~1json (line 178)
+  in routes/orders.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /orders/summary
+  at #/paths/~1orders~1summary/get (line 207)
+  in routes/orders.jsonnet: a request to it
+response GET /orders/summary 200 application/json
+  at #/paths/~1orders~1summary/get/responses/200/content/application~1json (line 222)
+  in routes/orders.jsonnet: a request it answers 200 without Prefer: code=
+response GET /orders/summary 400 application/json
+  at #/paths/~1orders~1summary/get/responses/400/content/application~1json (line 228)
+  in routes/orders.jsonnet: a request it answers 400 without Prefer: code=; the spec says: A query parameter is invalid.
+parameter GET /orders/summary query customer_id
+  at #/paths/~1orders~1summary/get/parameters/0 (line 212)
+  in routes/orders.jsonnet: a request whose query customer_id breaks its schema, refused
+operation GET /orders/{orderId}
+  at #/paths/~1orders~1{orderId}/get (line 239)
+  in routes/orders.jsonnet: a request to it
+response GET /orders/{orderId} 200 application/json
+  at #/paths/~1orders~1{orderId}/get/responses/200/content/application~1json (line 247)
+  in routes/orders.jsonnet: a request it answers 200 without Prefer: code=
+response GET /orders/{orderId} 404 application/json
+  at #/paths/~1orders~1{orderId}/get/responses/404/content/application~1json (line 253)
+  in routes/orders.jsonnet: a request naming a record that is not there
+parameter GET /orders/{orderId} path orderId
+  at #/paths/~1orders~1{orderId}/parameters/0 (line 233)
+  in routes/orders.jsonnet: a request to it
+operation PATCH /orders/{orderId}
+  at #/paths/~1orders~1{orderId}/patch (line 256)
+  in routes/orders.jsonnet: a request to it
+response PATCH /orders/{orderId} 200 application/json
+  at #/paths/~1orders~1{orderId}/patch/responses/200/content/application~1json (line 270)
+  in routes/orders.jsonnet: a request it answers 200 without Prefer: code=
+response PATCH /orders/{orderId} 400 application/json
+  at #/paths/~1orders~1{orderId}/patch/responses/400/content/application~1json (line 276)
+  in routes/orders.jsonnet: a request whose body breaks its schema
+response PATCH /orders/{orderId} 404 application/json
+  at #/paths/~1orders~1{orderId}/patch/responses/404/content/application~1json (line 282)
+  in routes/orders.jsonnet: a request naming a record that is not there
+request body PATCH /orders/{orderId} application/json
+  at #/paths/~1orders~1{orderId}/patch/requestBody/content/application~1json (line 263)
+  in routes/orders.jsonnet: a request whose body is application/json, answered as the spec says
+parameter PATCH /orders/{orderId} path orderId
+  at #/paths/~1orders~1{orderId}/parameters/0 (line 233)
+  in routes/orders.jsonnet: a request to it
+operation GET /products
+  at #/paths/~1products/get (line 75)
+  in routes/products.jsonnet: a request to it
+response GET /products 200 application/json
+  at #/paths/~1products/get/responses/200/content/application~1json (line 91)
+  in routes/products.jsonnet: a request it answers 200 without Prefer: code=
+response GET /products 400 application/json
+  at #/paths/~1products/get/responses/400/content/application~1json (line 97)
+  in routes/products.jsonnet: a request it answers 400 without Prefer: code=; the spec says: A query parameter is invalid.
+parameter GET /products query limit
+  at #/paths/~1products/get/parameters/0 (line 80)
+  in routes/products.jsonnet: enough records that limit changes the answer
+parameter GET /products query offset
+  at #/paths/~1products/get/parameters/1 (line 81)
+  in routes/products.jsonnet: enough records that offset changes the answer
+parameter GET /products query category
+  at #/paths/~1products/get/parameters/2 (line 82)
+  in routes/products.jsonnet: enough records that category changes the answer
+list GET /products page
+  at #/paths/~1products/get (line 75)
+  in data/Product.json: more records of Product than one page holds, and a request for the second (offset)
+list GET /products filter category
+  at #/paths/~1products/get (line 75)
+  in data/Product.json: records of Product some of which category leaves out, and a request that sends it
+operation GET /products/{productId}
+  at #/paths/~1products~1{productId}/get (line 108)
+  in routes/products.jsonnet: a request to it
+response GET /products/{productId} 200 application/json
+  at #/paths/~1products~1{productId}/get/responses/200/content/application~1json (line 116)
+  in routes/products.jsonnet: a request it answers 200 without Prefer: code=
+response GET /products/{productId} 404 application/json
+  at #/paths/~1products~1{productId}/get/responses/404/content/application~1json (line 122)
+  in routes/products.jsonnet: a request naming a record that is not there
+parameter GET /products/{productId} path productId
+  at #/paths/~1products~1{productId}/parameters/0 (line 102)
+  in routes/products.jsonnet: a request to it
+variation Customer tier=standard
+  at #/components/schemas/Customer/properties/tier (line 329)
+  in data/Customer.json: a record of Customer whose tier is standard
+variation Customer tier=silver
+  at #/components/schemas/Customer/properties/tier (line 329)
+  in data/Customer.json: a record of Customer whose tier is silver
+variation Customer tier=gold
+  at #/components/schemas/Customer/properties/tier (line 329)
+  in data/Customer.json: a record of Customer whose tier is gold
+variation Order status=pending
+  at #/components/schemas/Order/properties/status (line 402)
+  in data/Order.json: a record of Order whose status is pending
+variation Order status=paid
+  at #/components/schemas/Order/properties/status (line 402)
+  in data/Order.json: a record of Order whose status is paid
+variation Order status=shipped
+  at #/components/schemas/Order/properties/status (line 402)
+  in data/Order.json: a record of Order whose status is shipped
+variation Order status=cancelled
+  at #/components/schemas/Order/properties/status (line 402)
+  in data/Order.json: a record of Order whose status is cancelled
+relation Order customer_id
+  at #/components/schemas/Order (line 391)
+  in data/Order.json: a record of Order whose customer_id names a record of Customer by its id, that record first
+variation Product category=electronics
+  at #/components/schemas/Product/properties/category (line 361)
+  in data/Product.json: a record of Product whose category is electronics
+variation Product category=books
+  at #/components/schemas/Product/properties/category (line 361)
+  in data/Product.json: a record of Product whose category is books
+variation Product category=home
+  at #/components/schemas/Product/properties/category (line 361)
+  in data/Product.json: a record of Product whose category is home
+variation Product category=garden
+  at #/components/schemas/Product/properties/category (line 361)
+  in data/Product.json: a record of Product whose category is garden
+variation Product category=toys
+  at #/components/schemas/Product/properties/category (line 361)
+  in data/Product.json: a record of Product whose category is toys
+variation Product category=sports
+  at #/components/schemas/Product/properties/category (line 361)
+  in data/Product.json: a record of Product whose category is sports

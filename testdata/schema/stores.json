@@ -1,0 +1,9 @@
+[
+  {"name": "no collections", "ok": true, "value": {}},
+  {"name": "records of any type", "ok": true, "value": {"a": {"1": {}, "2": 2, "3": "x", "4": [], "5": false}, "b": {}}},
+  {"name": "null", "value": null},
+  {"name": "array", "value": []},
+  {"name": "collection array", "value": {"a": []}},
+  {"name": "collection null", "value": {"a": null}},
+  {"name": "null record", "value": {"a": {"1": null}}}
+]

@@ -1,0 +1,25 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[{*.go,go.mod}]
+indent_style = tab
+
+# What `just --fmt` writes.
+[justfile]
+indent_size = 4
+
+[*.md]
+trim_trailing_whitespace = false
+
+# Golden files and fixtures are compared byte for byte; an editor must not
+# "fix" them.
+[**/testdata/**]
+insert_final_newline = unset
+trim_trailing_whitespace = unset

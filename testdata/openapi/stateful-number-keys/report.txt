@@ -1,0 +1,3 @@
+stateful Gauge at /gauges and /gauges/{gaugeId}, keyed by id, from data/Gauge.json: GET /gauges lists; GET /gauges/{gaugeId} reads; PUT /gauges/{gaugeId} replaces, or creates the record its key names
+stateful Reading at /stations/{stationId}/readings and /stations/{stationId}/readings/{readingId}, keyed by id (a create without one takes the next integer), from data/Reading.json: GET /stations/{stationId}/readings lists; POST /stations/{stationId}/readings creates; GET /stations/{stationId}/readings/{readingId} reads
+2 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

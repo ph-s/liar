@@ -1,0 +1,16 @@
+{
+  "$id": "Jug.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "example": "jug_1",
+      "readOnly": true,
+      "type": "string"
+    },
+    "litres": {
+      "example": 1.5,
+      "type": "number"
+    }
+  },
+  "type": "object"
+}

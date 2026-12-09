@@ -1,0 +1,4 @@
+[
+  { "id": "account1", "owner": "Ada", "currency": "EUR" },
+  { "id": "acc-bank", "owner": "bank", "currency": "EUR" }
+]

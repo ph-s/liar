@@ -1,0 +1,813 @@
+<!doctype html>
+<!--
+  liar's landing page: one file of HTML, one stylesheet and one script, with no build step.
+  `just site` puts it beside the built docs in dist/pages.
+
+  Every transcript on this page runs. A liar: comment on the line before a pre is one of
+  systest/docs.sh's markers, and a site:demo comment starts a demo that runs in a folder of its
+  own. systest/site.sh turns each demo into a markdown page and runs docs.sh on it, so the bytes a
+  terminal shows are the bytes liar printed. site.js animates those same blocks and colours them.
+
+  Few words: the page is for someone deciding whether liar is worth a look. The docs explain.
+  The order follows what that reader asks: what is it, what does a mock look like, how does my
+  agent build one, why this one, what could I build, where do I start. The agent's section is the
+  page's one band on the code ground, because it is how most mocks get written: from a spec, by
+  the import and the agent together. The page is dark only; site.css says why.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>liar: a mock HTTP server</title>
+  <meta name="description" content="liar is a mock HTTP server. Your coding agent writes the mock from your OpenAPI spec or from what you ask for. The same request sequence gets the same answers on every run.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#181818">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="liar: a mock HTTP server">
+  <meta property="og:description" content="A mock HTTP server. Your coding agent writes the mock from your OpenAPI spec or from what you ask for.">
+  <meta property="og:image" content="https://liar.ph-s.ch/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32">
+  <link rel="alternate" type="text/markdown" href="docs/llms.txt" title="The docs' pages, listed for a coding agent">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="lockup" href="./" aria-label="liar, home">
+      <img src="assets/lockup-glimpse-dark.svg" alt="liar" width="112" height="28">
+      <img class="twin" src="assets/lockup-twin-dark.svg" alt="" width="112" height="28">
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="docs/">Docs</a></li>
+        <li class="wide-only"><a href="docs/examples.html">Examples</a></li>
+        <li><a href="https://github.com/ph-s/liar">GitHub</a></li>
+        <li class="wide-only"><a class="button primary small" href="#start">Get started</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 id="hero-title">A consistent lie until the real API tells the truth.</h1>
+    <p class="lede">liar is a mock HTTP server. Your coding agent writes the mock from your OpenAPI spec or from what you ask for.</p>
+    <!-- The smallest mock and what liar answers to it, on the first screen: a reader who reads no
+         further has seen how liar is used. -->
+<!-- site:demo hero -->
+    <div class="demo hero-demo" data-demo>
+      <figure class="editor">
+        <figcaption>liar.json</figcaption>
+<!-- liar:write liar.json -->
+<pre><code>{
+  "/hello": {
+    "GET": {
+      "body": { "hello": "world" }
+    }
+  }
+}</code></pre>
+      </figure>
+      <div class="term" role="group" aria-label="Terminal: start liar, then send a GET">
+<!-- liar:serve -->
+<pre data-pane="liar"><code>$ liar serve
+liar: listening on 127.0.0.1:8080</code></pre>
+<!-- liar:run -->
+<pre data-pane="requests" data-focus="4"><code>$ curl -s localhost:8080/hello
+{"hello":"world"}</code></pre>
+      </div>
+    </div>
+    <div class="install-panel hero-install">
+      <code>go install github.com/ph-s/liar/cmd/liar@latest</code>
+    </div>
+    <!-- What everything else stands on, once the reader has seen a mock. -->
+    <p class="basis">Built on <a href="docs/jsonnet.html"><code>Jsonnet</code></a>, which adds logic to JSON.</p>
+    <p class="actions">
+      <a class="button primary" href="#agent">Build with your agent</a>
+      <a class="button" href="#start">Get started</a>
+    </p>
+    <div class="overview-frame">
+      <!-- The app a developer is building, and its eight integrations, each with the reason it slows
+           the work down. An integration is a checkbox: ticked, a liar mock takes its place in the same
+           card, the line to the app joins up, and its piece of the app's wireframe fills in, so the
+           app comes together as the reader swaps. The cause comes before the result: the card, then
+           the line, then the piece, and the app's edge once all are mocks. A card says what a click
+           does, swap or undo, and each mock says how it was made. Checkboxes need no script, and the
+           count in the app is a CSS counter; the script adds the button that swaps them all and tells
+           a screen reader the count. -->
+      <div class="envs">
+        <p class="env-hint">Your app's integrations are slowing you and your agent down. Select one to swap it for a liar mock.</p>
+        <div class="system">
+          <ul class="deps deps-left" aria-label="Integrations your app needs">
+            <li>
+              <label class="dep">
+                <input class="vh" type="checkbox" name="mock-pay">
+                <span class="call" aria-hidden="true"></span>
+                <span class="face real"><span class="dep-glyph" aria-hidden="true">$</span><span class="dep-name">Payments</span><span class="dep-what">paid per call</span><span class="dep-act" aria-hidden="true">swap</span></span>
+                <span class="face fake"><span class="dep-glyph" aria-hidden="true">$</span><span class="dep-name">Payments</span><span class="dep-what">liar can decline a payment</span><span class="dep-act" aria-hidden="true">undo</span><span class="dep-made"><span class="vh">, a mock </span>from spec</span></span>
+              </label>
+            </li>
+            <li>
+              <label class="dep">
+                <input class="vh" type="checkbox" name="mock-people">
+                <span class="call" aria-hidden="true"></span>
+                <span class="face real"><span class="dep-glyph" aria-hidden="true">[{}]</span><span class="dep-name">Customer records</span><span class="dep-what">no test data yet</span><span class="dep-act" aria-hidden="true">swap</span></span>
+                <span class="face fake"><span class="dep-glyph" aria-hidden="true">[{}]</span><span class="dep-name">Customer records</span><span class="dep-what">liar serves test records</span><span class="dep-act" aria-hidden="true">undo</span><span class="dep-made"><span class="vh">, a mock </span>by your agent</span></span>
+              </label>
+            </li>
+            <li>
+              <label class="dep">
+                <input class="vh" type="checkbox" name="mock-ai">
+                <span class="call" aria-hidden="true"></span>
+                <span class="face real"><span class="dep-glyph" aria-hidden="true">data:</span><span class="dep-name">Model API</span><span class="dep-what">billed per token</span><span class="dep-act" aria-hidden="true">swap</span></span>
+                <span class="face fake"><span class="dep-glyph" aria-hidden="true">data:</span><span class="dep-name">Model API</span><span class="dep-what">liar streams a reply</span><span class="dep-act" aria-hidden="true">undo</span><span class="dep-made"><span class="vh">, a mock </span>by your agent</span></span>
+              </label>
+            </li>
+            <li>
+              <label class="dep">
+                <input class="vh" type="checkbox" name="mock-rates">
+                <span class="call" aria-hidden="true"></span>
+                <span class="face real"><span class="dep-glyph" aria-hidden="true">1.08</span><span class="dep-name">Exchange rates</span><span class="dep-what">change by the minute</span><span class="dep-act" aria-hidden="true">swap</span></span>
+                <span class="face fake"><span class="dep-glyph" aria-hidden="true">1.08</span><span class="dep-name">Exchange rates</span><span class="dep-what">liar holds the rates still</span><span class="dep-act" aria-hidden="true">undo</span><span class="dep-made"><span class="vh">, a </span>static<span class="vh"> mock</span></span></span>
+              </label>
+            </li>
+          </ul>
+          <ul class="deps deps-right" aria-label="More integrations your app needs">
+            <li>
+              <label class="dep">
+                <input class="vh" type="checkbox" name="mock-stock">
+                <span class="call" aria-hidden="true"></span>
+                <span class="face real"><span class="dep-glyph" aria-hidden="true">{id}</span><span class="dep-name">Inventory service</span><span class="dep-what">not built yet</span><span class="dep-act" aria-hidden="true">swap</span></span>
+                <span class="face fake"><span class="dep-glyph" aria-hidden="true">{id}</span><span class="dep-name">Inventory service</span><span class="dep-what">liar remembers changes</span><span class="dep-act" aria-hidden="true">undo</span><span class="dep-made"><span class="vh">, a mock </span>by your agent</span></span>
+              </label>
+            </li>
+            <li>
+              <label class="dep">
+                <input class="vh" type="checkbox" name="mock-ship">
+                <span class="call" aria-hidden="true"></span>
+                <span class="face real"><span class="dep-glyph" aria-hidden="true">hook</span><span class="dep-name">Shipping carrier</span><span class="dep-what">can't reach your laptop</span><span class="dep-act" aria-hidden="true">swap</span></span>
+                <span class="face fake"><span class="dep-glyph" aria-hidden="true">hook</span><span class="dep-name">Shipping carrier</span><span class="dep-what">liar calls your webhook</span><span class="dep-act" aria-hidden="true">undo</span><span class="dep-made"><span class="vh">, a mock </span>by your agent</span></span>
+              </label>
+            </li>
+            <li>
+              <label class="dep">
+                <input class="vh" type="checkbox" name="mock-login">
+                <span class="call" aria-hidden="true"></span>
+                <span class="face real"><span class="dep-glyph" aria-hidden="true">JWT</span><span class="dep-name">Sign-in</span><span class="dep-what">needs a test account</span><span class="dep-act" aria-hidden="true">swap</span></span>
+                <span class="face fake"><span class="dep-glyph" aria-hidden="true">JWT</span><span class="dep-name">Sign-in</span><span class="dep-what">liar checks sample tokens</span><span class="dep-act" aria-hidden="true">undo</span><span class="dep-made"><span class="vh">, a mock from an </span>example</span></span>
+              </label>
+            </li>
+            <li>
+              <label class="dep">
+                <input class="vh" type="checkbox" name="mock-flaky">
+                <span class="call" aria-hidden="true"></span>
+                <span class="face real"><span class="dep-glyph" aria-hidden="true">503</span><span class="dep-name">Partner API</span><span class="dep-what">fails when it likes</span><span class="dep-act" aria-hidden="true">swap</span></span>
+                <span class="face fake"><span class="dep-glyph" aria-hidden="true">503</span><span class="dep-name">Partner API</span><span class="dep-what">liar fails when you say</span><span class="dep-act" aria-hidden="true">undo</span><span class="dep-made"><span class="vh">, a mock </span>by your agent</span></span>
+              </label>
+            </li>
+          </ul>
+          <div class="sut">
+            <strong>Your app</strong>
+            <span class="screen" aria-hidden="true"><span class="px px-pay"></span><span class="px px-people"></span><span class="px px-ai"></span><span class="px px-rates"></span><span class="px px-stock"></span><span class="px px-ship"></span><span class="px px-login"></span><span class="px px-flaky"></span></span>
+            <span class="sut-state"></span>
+          </div>
+        </div>
+        <p class="tally"><span class="tally-done">Keep building now, and test the real integrations before release.</span><button class="swap-all" type="button" hidden>Swap all for mocks</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="see" class="see reveal" aria-labelledby="see-title">
+  <div class="wrap">
+    <h2 id="see-title">Responses are functions of requests</h2>
+    <p class="sub">A route answers with a fixed value, or twists the response with a function that reads the request. Each tab shows a mock and what liar answers.</p>
+
+    <!-- Radio buttons drive the tabs, so they work without the script. -->
+    <div class="tabs" role="group" aria-label="Parts of a mock">
+      <input class="vh" type="radio" name="demo" id="demo-hello" checked>
+      <input class="vh" type="radio" name="demo" id="demo-routes">
+      <input class="vh" type="radio" name="demo" id="demo-logic">
+      <input class="vh" type="radio" name="demo" id="demo-data">
+      <input class="vh" type="radio" name="demo" id="demo-behaviour">
+      <!-- The first tab answers the hero's request again, from a function of the request: the section's point. Then each tab is named for one part of a mock, the simplest first: the routes it answers, the rules it applies, the records it holds, how it behaves over calls. -->
+      <div class="tab-list">
+        <label for="demo-hello">Requests</label>
+        <label for="demo-routes">Routes</label>
+        <label for="demo-logic">Rules</label>
+        <label for="demo-data">Records</label>
+        <label for="demo-behaviour">Behaviour</label>
+      </div>
+
+<!-- site:demo hello-function -->
+      <div class="tab-panel" data-for="demo-hello">
+        <div class="demo" data-demo>
+          <figure class="editor">
+            <figcaption>liar.jsonnet</figcaption>
+            <p class="what">The answer from the top of the page, now built from the request.</p>
+<!-- liar:write liar.jsonnet -->
+<pre><code>{
+  '/hello': {
+    GET(req): {
+      body: { hello: std.get(req.query, 'name', 'world') },
+    },
+  },
+}</code></pre>
+          </figure>
+          <div class="term" role="group" aria-label="Terminal: start liar, then send a GET with and without a name">
+<!-- liar:serve -->
+<pre data-pane="liar"><code>$ liar serve
+liar: listening on 127.0.0.1:8080</code></pre>
+<!-- liar:run -->
+<pre data-pane="requests" data-focus="4 4"><code>$ curl -s localhost:8080/hello
+{"hello":"world"}
+$ curl -s 'localhost:8080/hello?name=liar'
+{"hello":"liar"}</code></pre>
+          </div>
+        </div>
+      </div>
+
+<!-- site:demo routes -->
+      <div class="tab-panel" data-for="demo-routes">
+        <div class="demo" data-demo>
+          <figure class="editor">
+            <figcaption>liar.json</figcaption>
+            <p class="what">Plain JSON: a path, a method, its answer.</p>
+<!-- liar:write liar.json -->
+<pre><code>{
+  "/orders": {
+    "GET": {
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": [
+        { "id": 1, "item": "desk" },
+        { "id": 2, "item": "lamp" }
+      ]
+    },
+    "POST": {
+      "status": 201,
+      "body": { "id": 3 }
+    }
+  }
+}</code></pre>
+          </figure>
+          <div class="term" role="group" aria-label="Terminal: start liar, then send a GET and a POST">
+<!-- liar:serve -->
+<pre data-pane="liar"><code>$ liar serve
+liar: listening on 127.0.0.1:8080</code></pre>
+<!-- liar:run -->
+<pre data-pane="requests" data-focus="3-11 12-15"><code>$ curl -s -w ' %{content_type} %{http_code}\n' localhost:8080/orders
+[{"id":1,"item":"desk"},{"id":2,"item":"lamp"}] application/json 200
+$ curl -s -w ' %{content_type} %{http_code}\n' --json '{"item":"lamp"}' localhost:8080/orders
+{"id":3} application/json 201</code></pre>
+          </div>
+        </div>
+      </div>
+
+<!-- site:demo logic -->
+      <div class="tab-panel" data-for="demo-logic">
+        <div class="demo" data-demo>
+          <figure class="editor">
+            <figcaption>liar.jsonnet</figcaption>
+            <p class="what">This file replaces the last one and adds a rule to POST.</p>
+<!-- liar:write liar.jsonnet -->
+<pre><code>{
+  // An order for more than 5 of an item is out of stock.
+  '/orders': {
+    POST(req):
+      if std.get(req.body, 'qty', 1) &gt; 5 then {
+        status: 409,
+        body: { message: 'out of stock' },
+      } else {
+        status: 201,
+        body: { id: 3 },
+      },
+  },
+}</code></pre>
+          </figure>
+          <div class="term" role="group" aria-label="Terminal: start liar, then order 2 lamps and 9 lamps">
+<!-- liar:serve -->
+<pre data-pane="liar"><code>$ liar serve
+liar: listening on 127.0.0.1:8080</code></pre>
+<!-- liar:run -->
+<pre data-pane="requests" data-focus="8-11 5-8"><code>$ curl -s -w ' %{http_code}\n' --json '{"item":"lamp","qty":2}' localhost:8080/orders
+{"id":3} 201
+$ curl -s -w ' %{http_code}\n' --json '{"item":"lamp","qty":9}' localhost:8080/orders
+{"message":"out of stock"} 409</code></pre>
+          </div>
+        </div>
+      </div>
+
+<!-- site:demo data -->
+      <div class="tab-panel" data-for="demo-data">
+        <div class="demo" data-demo>
+          <figure class="editor">
+            <figcaption>liar.jsonnet</figcaption>
+            <p class="what">The list filters by category and has pages.</p>
+<!-- liar:write liar.jsonnet -->
+<pre><code>local api = import 'liar/api.libsonnet';
+local rand = import 'liar/rand.libsonnet';
+local time = import 'liar/time.libsonnet';
+
+// A thousand products, each drawn from its own seed.
+local products = [
+  {
+    id: n,
+    category: rand.pick(n, ['books', 'games', 'garden', 'music', 'tools']),
+    price: rand.between(rand.derive(n, 1), 5, 250),
+    stock: rand.between(rand.derive(n, 2), 0, 40),
+    updated: time.add(time.now(), '-%dh' % rand.between(rand.derive(n, 3), 1, 2000)),
+  }
+  for n in std.range(1, 1000)
+];
+
+{
+  '/products': {
+    GET(req):
+      local page = api.page(api.filter(products, req, ['category']), req);
+      if page.invalid != null then page.invalid
+      else { body: { total: page.total, items: page.items } },
+  },
+}</code></pre>
+          </figure>
+          <div class="term" role="group" aria-label="Terminal: ask, restart, ask again">
+            <p class="what">The clock stands still by default, and <code>--clock</code> sets it. A restart gives the same products.</p>
+<!-- liar:serve -->
+<pre data-pane="liar"><code>$ liar serve --clock 2026-06-01T09:00:00Z
+liar: listening on 127.0.0.1:8080</code></pre>
+<!-- liar:run -->
+<pre data-pane="requests" data-focus="20-22"><code>$ curl -s 'localhost:8080/products?category=games&amp;limit=2'
+{"items":[{"category":"games","id":7,"price":25,"stock":9,"updated":"2026-04-24T04:00:00Z"},{"category":"games","id":9,"price":57,"stock":26,"updated":"2026-03-17T18:00:00Z"}],"total":191}</code></pre>
+<!-- liar:stop -->
+<pre data-pane="liar"><code>^C</code></pre>
+<!-- liar:serve -->
+<pre data-pane="liar"><code>$ liar serve --clock 2026-06-01T09:00:00Z
+liar: listening on 127.0.0.1:8080</code></pre>
+<!-- liar:run -->
+<pre data-pane="requests" data-focus="20-22"><code>$ curl -s 'localhost:8080/products?category=games&amp;limit=2'
+{"items":[{"category":"games","id":7,"price":25,"stock":9,"updated":"2026-04-24T04:00:00Z"},{"category":"games","id":9,"price":57,"stock":26,"updated":"2026-03-17T18:00:00Z"}],"total":191}</code></pre>
+          </div>
+        </div>
+      </div>
+
+<!-- site:demo behaviour -->
+      <div class="tab-panel" data-for="demo-behaviour">
+        <div class="demo" data-demo>
+          <figure class="editor">
+            <figcaption>liar.jsonnet</figcaption>
+            <p class="what">Test how your app handles slow answers and errors.</p>
+<!-- liar:write liar.jsonnet -->
+<pre><code>{
+  // req.count.route numbers this route's calls from 1. Each call
+  // waits half a second longer than the last, and every third fails.
+  '/shipping/rates': {
+    GET(req):
+      local n = req.count.route;
+      if n % 3 == 0
+      then { status: 503, delay: 500 * n, body: { message: 'carrier unavailable' } }
+      else { delay: 500 * n, body: { standard: 5, express: 15 } },
+  },
+}</code></pre>
+          </figure>
+          <div class="term" role="group" aria-label="Terminal: start liar, then call it three times">
+<!-- liar:serve -->
+<pre data-pane="liar"><code>$ liar serve
+liar: listening on 127.0.0.1:8080</code></pre>
+<!-- liar:run -->
+<pre data-pane="requests" data-focus="9 9 8" data-wait="500 1000 1500"><code>$ curl -s -w ' %{http_code}\n' localhost:8080/shipping/rates
+{"express":15,"standard":5} 200
+$ curl -s -w ' %{http_code}\n' localhost:8080/shipping/rates
+{"express":15,"standard":5} 200
+$ curl -s -w ' %{http_code}\n' localhost:8080/shipping/rates
+{"message":"carrier unavailable"} 503</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- site:demo agent -->
+<section id="agent" class="agent" aria-labelledby="agent-title">
+  <div class="wrap">
+    <h2 id="agent-title">Your agent gets the story straight</h2>
+
+    <div class="agent-grid">
+      <div class="agent-rail">
+        <ol class="agent-steps">
+          <li class="hue-blue" data-step="1">
+            <h3>Import the spec</h3>
+            <p>liar writes the first version.</p>
+          </li>
+          <li class="hue-amber" data-step="2">
+            <h3>See what is open</h3>
+            <p>liar lists the parts of the spec that no test or record shows yet.</p>
+          </li>
+          <li class="hue-violet" data-step="3">
+            <h3>The agent fills it in</h3>
+            <p>From your prompt and the API's documentation, it adds the rules, records and tests that an import cannot infer.</p>
+          </li>
+          <li class="hue-green" data-step="4">
+            <h3>Your app calls it</h3>
+            <p>If an answer is unexpected, the agent can read the log.</p>
+          </li>
+        </ol>
+        <p class="agent-review">Then you review a diff of plain files.</p>
+      </div>
+
+      <div class="agent-demo" data-demo>
+        <figure class="editor" data-step="1">
+          <figcaption data-note="your API spec">todos.yaml</figcaption>
+          <p class="what">The spec states the rule for the 422 only in words.</p>
+<!-- liar:write todos.yaml -->
+<pre class="tall short" tabindex="0" aria-label="todos.yaml"><code>openapi: 3.1.0
+info: { title: Todos, version: "1" }
+paths:
+  /todos:
+    get:
+      operationId: listTodos
+      parameters:
+        - { name: done, in: query, schema: { type: boolean } }
+        - { name: sort, in: query, schema: { type: string, enum: [title, -title] } }
+      responses:
+        "200":
+          description: the todos
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Todo" }
+    post:
+      operationId: addTodo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Todo" }
+      responses:
+        "201":
+          description: created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Todo" }
+        "400":
+          description: not a todo
+        "422":
+          description: a todo with this title already exists
+  /todos/{todoId}:
+    get:
+      operationId: getTodo
+      responses:
+        "200":
+          description: one todo
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Todo" }
+        "404":
+          description: no such todo
+components:
+  schemas:
+    Todo:
+      type: object
+      required: [title]
+      properties:
+        id: { type: integer, examples: [1] }
+        title: { type: string, examples: [Write the router] }
+        done: { type: boolean }</code></pre>
+        </figure>
+        <div class="term" role="group" aria-label="Terminal: import the spec, then list what is open" data-step="2">
+<!-- liar:run -->
+<pre data-pane="agent"><code>$ liar import todos.yaml
+<span class="fold">data/Todo.json
+liar.jsonnet
+lib/check.libsonnet
+model/Todo.libsonnet
+routes/todos.jsonnet
+schema/Todo.json</span>
+<span class="fold">liar import: stateful Todo at /todos and /todos/{todoId}, keyed by id (a create without one takes the next integer), from data/Todo.json: GET /todos lists (sorts by sort, ties in ascending id, liar's choice); POST /todos creates; GET /todos/{todoId} reads</span>
+liar import: to do on POST /todos: when a todo with this title already exists, return '422'.
+<span class="fold">liar import: 2 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .
+liar import: a commit now keeps your edits apart in a diff; if this folder is in git, commit these files before you edit them
+tests/todos.seed.json
+liar import: coverage: 9 of 15 spec elements shown by a test or a record; liar test --coverage lists what is open</span>
+$ liar test --coverage
+<span class="fold">open parameter GET /todos query done: enough records that done changes the answer; routes/todos.jsonnet (spec line 8)
+open parameter GET /todos query sort: enough records that sort changes the answer; routes/todos.jsonnet (spec line 9)
+open list GET /todos sort sort: records of Todo in an order sort changes, and a request that sends it; data/Todo.json (spec line 5)
+open list GET /todos filter done: records of Todo some of which done leaves out, and a request that sends it; data/Todo.json (spec line 5)
+open response POST /todos 201 application/json: a request it answers 201 without Prefer: code=; routes/todos.jsonnet (spec line 29)</span>
+open response POST /todos 422: a request it answers 422 without Prefer: code=; the spec says: a todo with this title already exists; routes/todos.jsonnet (spec line 33)
+tests: 4 of 4 passed
+coverage: 9 of 15 spec elements shown by a test or a record</code></pre>
+        </div>
+        <div class="agent-files" data-step="3">
+          <figure class="editor by-agent">
+            <figcaption data-note="edited by your agent">routes/todos.jsonnet</figcaption>
+            <p class="what">The agent replaces the TODO with a rule. The import wrote the rest.</p>
+<!-- liar:write routes/todos.jsonnet -->
+<pre class="tall short" tabindex="0" aria-label="routes/todos.jsonnet"><code><span class="fold">// The todos operations.
+//
+// Each builds the response it answers with, and declares what the spec does: every status
+// it can answer (responses), its parameters and its request body. http.answer gives the
+// declared response a client asks for with Prefer: code=NNN, or the one for a parameter or
+// a body that breaks its schema, in place of the operation's own.
+
+local Todo = import '../model/Todo.libsonnet';
+local api = import 'liar/api.libsonnet';
+local http = import 'liar/http.libsonnet';
+local store = import 'liar/store.libsonnet';
+local url = import 'liar/url.libsonnet';
+
+// The request body schemas, each with the schemas it refers to.
+local schemas = {
+  Todo: import '../schema/Todo.json',
+};
+</span>
+{
+  '/todos': {
+    // listTodos
+    GET(req):
+<span class="fold">      local responses = {
+        '200': { status: 200, body: api.sort(api.filter([Todo.new(r) for r in store.rows('Todo')], req, 'done'), req, { key: 'id', param: 'sort' }) },
+      };
+      local response = responses['200'];
+      http.answer(req, {
+        responses: responses,
+        params: [
+          { name: 'done', 'in': 'query', type: 'boolean', schema: { type: 'boolean' }, invalid: '400' },
+          { name: 'sort', 'in': 'query', schema: { enum: ['title', '-title'], type: 'string' }, invalid: '400' },
+        ],
+      }, response),</span>
+    // addTodo
+    POST(req):
+<span class="fold">      // compute and refuse run only on a body Todo accepts; one that breaks it is answered '400' first.
+      // Set computed fields here.
+      local compute(rec) = rec;</span>
+<mark class="add">      // A title that is taken gets the spec's 422.
+      local refuse(rec) =
+        local titles = [t.title for t in store.rows('Todo')];
+        if std.member(titles, rec.title) then '422' else null;</mark>
+<span class="fold">      local fields = if std.isObject(req.body) then req.body else {};
+      local proposed = fields + (if 'id' in fields then {} else { id: store.nextId('Todo') });
+      local refused = refuse(proposed);
+      local rec = compute(proposed);
+      local responses = {
+        '201': { status: 201, headers: { Location: std.rstripChars(std.split(req.target, '?')[0], '/') + '/' + url.encode(std.toString(rec.id)) }, body: Todo.new(rec) },
+        '400': http.empty(400),
+        '422': http.empty(422),
+      };
+      local response = if refused != null then responses[refused] else responses['201'] { store: { Todo: { [std.toString(rec.id)]: rec } } };
+      http.answer(req, {
+        responses: responses,
+        requestBody: { schema: schemas.Todo, invalid: '400', required: true },
+      }, response),</span>
+  },
+  '/todos/{todoId}': {
+<span class="fold">    // getTodo
+    GET(req):
+      local stored = store.get('Todo', req.path.todoId);
+      local found = if stored == null then null else Todo.new(stored);
+      local responses = {
+        '200': { status: 200, body: found },
+        '404': http.empty(404),
+      };
+      local response = if found == null then responses['404'] else responses['200'];
+      http.answer(req, {
+        responses: responses,
+      }, response),</span>
+  },
+}</code></pre>
+          </figure>
+          <figure class="editor by-agent">
+            <figcaption data-note="written by your agent">data/Todo.json</figcaption>
+<!-- liar:write data/Todo.json -->
+<pre><code>[
+  { "id": 1, "title": "Write the router" },
+  { "id": 2, "title": "Ask the agent", "done": true },
+  { "id": 3, "title": "Ship it", "done": false },
+  { "id": 4, "title": "" },
+  { "id": 5, "title": "Celebrate 🎉" }
+]</code></pre>
+          </figure>
+          <figure class="editor by-agent">
+            <figcaption data-note="written by your agent">tests/todos.test.json</figcaption>
+            <p class="what">Each rule gets a test.</p>
+<!-- liar:write tests/todos.test.json -->
+<pre class="tall short" tabindex="0" aria-label="tests/todos.test.json"><code>{
+  "tests": [
+    { "name": "a client adds a todo",
+      "steps": [{ "method": "POST", "path": "/todos",
+                  "body": { "title": "Review the diff" }, "status": 201 }] },
+    { "name": "a title that is taken is refused",
+      "steps": [{ "method": "POST", "path": "/todos",
+                  "body": { "title": "Ship it" }, "status": 422 }] },
+    { "name": "done filters the list",
+      "steps": [{ "method": "GET", "path": "/todos?done=false",
+                  "status": 200 }] },
+    { "name": "sort orders the list",
+      "steps": [{ "method": "GET", "path": "/todos?sort=title",
+                  "status": 200 }] }
+  ]
+}</code></pre>
+          </figure>
+        </div>
+        <div class="term" role="group" aria-label="Terminal: list what is open again, then start liar and call it" data-step="4">
+          <p class="what">Your app now gets the 422 for a taken title.</p>
+<!-- liar:run -->
+<pre data-pane="agent"><code>$ liar test --coverage
+tests: 8 of 8 passed
+coverage: 15 of 15 spec elements shown by a test or a record</code></pre>
+<!-- liar:serve -->
+<pre data-pane="liar"><code>$ liar serve
+liar: listening on 127.0.0.1:8080</code></pre>
+<!-- liar:run -->
+<pre data-pane="your app"><code>$ curl -s -o /dev/null -w '%{http_code}\n' --json '{"title":"Ship it"}' localhost:8080/todos
+422
+$ curl -s --json '{"title":"Review the diff"}' localhost:8080/todos
+{"done":false,"id":6,"title":"Review the diff"}
+$ curl -s localhost:8080/todos/6
+{"done":false,"id":6,"title":"Review the diff"}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="connect">
+      <div>
+        <h3>Connect your agent</h3>
+        <p>Add liar to your MCP client, or install the liar plugin in Claude Code or Codex. Then ask for a mock.</p>
+      </div>
+      <!-- Radio buttons drive the tabs, so they work without the script. Any MCP client comes first: the plugin is one more way in, never the required one. -->
+      <div class="tabs connect-tabs" role="group" aria-label="Ways to connect your agent">
+        <input class="vh" type="radio" name="connect" id="connect-mcp" checked>
+        <input class="vh" type="radio" name="connect" id="connect-plugin">
+        <div class="tab-list">
+          <label for="connect-mcp">Any MCP client</label>
+          <label for="connect-plugin">The liar plugin</label>
+        </div>
+        <div class="tab-panel" data-for="connect-mcp">
+          <figure class="editor">
+            <figcaption>.mcp.json</figcaption>
+<pre><code>{
+  "mcpServers": {
+    "liar": {
+      "command": "liar",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+          </figure>
+          <a class="button primary" href="docs/with-an-agent.html">Set it up with your agent</a>
+        </div>
+        <div class="tab-panel" data-for="connect-plugin">
+          <figure class="editor">
+            <figcaption>in Claude Code</figcaption>
+<pre><code>/plugin marketplace add ph-s/liar
+/plugin install liar@liar</code></pre>
+          </figure>
+          <figure class="editor">
+            <figcaption>in Codex</figcaption>
+<pre><code>codex plugin marketplace add ph-s/liar
+codex plugin add liar@liar</code></pre>
+          </figure>
+          <a class="button primary" href="docs/with-the-plugin.html">Set it up with the plugin</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band reveal" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 id="why-title">Why trust a liar</h2>
+    <ul class="features">
+      <li class="hue-blue">
+        <span class="glyph" aria-hidden="true">{ }</span>
+        <h3><a href="docs/getting-started.html">One binary, no account</a></h3>
+        <p>liar needs no runtime and no other service.</p>
+      </li>
+      <li class="hue-violet">
+        <span class="glyph" aria-hidden="true">f(req)</span>
+        <h3><a href="docs/jsonnet.html">Logic where you need it</a></h3>
+        <p>A route is a fixed answer or a function of the request.</p>
+      </li>
+      <li class="hue-amber">
+        <span class="glyph" aria-hidden="true">+1</span>
+        <h3><a href="docs/guides/writes.html">Writes that the next read sees</a></h3>
+        <p>A route can store changes until a restart.</p>
+      </li>
+      <li class="hue-red">
+        <span class="glyph" aria-hidden="true">503</span>
+        <h3><a href="docs/reference/router.html#the-request">Failures on a schedule</a></h3>
+        <p>The same calls fail on every run.</p>
+      </li>
+      <li class="hue-blue">
+        <span class="glyph" aria-hidden="true">404?</span>
+        <h3><a href="docs/reference/router.html#errors-and-the-liar-marker">Answers you can tell apart</a></h3>
+        <p>If liar answers instead of your mock, it adds a <code>Liar</code> header.</p>
+      </li>
+      <li class="hue-green">
+        <span class="glyph" aria-hidden="true">data:</span>
+        <h3><a href="docs/reference/router.html#streaming-a-response-stream">Answers that stream</a></h3>
+        <p>A route can send server-sent events or lines of JSON.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="reveal" aria-labelledby="ex-title">
+  <div class="wrap">
+    <h2 id="ex-title">Start from an example</h2>
+    <p class="sub">Each card links to the mock's source. <code>liar init</code> copies it into a folder.</p>
+    <ul class="examples">
+      <li class="hue-green">
+        <h3><a href="https://github.com/ph-s/liar/blob/main/examples/crud/liar.jsonnet">Front ends, before the back end</a></h3>
+        <p>Create, read, update and delete stored records.</p>
+        <code class="cmd">liar init crud</code>
+      </li>
+      <li class="hue-blue">
+        <h3><a href="https://github.com/ph-s/liar/blob/main/examples/component-test/liar.jsonnet">Component tests</a></h3>
+        <p>A page and a mock that checks its orders.</p>
+        <code class="cmd">liar init component-test</code>
+      </li>
+      <li class="hue-violet">
+        <h3><a href="https://github.com/ph-s/liar/blob/main/examples/auth-jwt/liar.jsonnet">Auth flows</a></h3>
+        <p>JWT checks with sample tokens that pass and fail.</p>
+        <code class="cmd">liar init auth-jwt</code>
+      </li>
+      <li class="hue-amber">
+        <h3><a href="https://github.com/ph-s/liar/blob/main/examples/llm-frontend/liar.jsonnet">Chat and AI features</a></h3>
+        <p>A mock model API with slow and cut-off replies.</p>
+        <code class="cmd">liar init llm-frontend</code>
+      </li>
+      <li class="hue-red">
+        <h3><a href="https://github.com/ph-s/liar/blob/main/examples/status/liar.jsonnet">Retries and timeouts</a></h3>
+        <p>HTTP statuses with optional delays, and a route that fails every third call.</p>
+        <code class="cmd">liar init status</code>
+      </li>
+      <li class="hue-blue">
+        <h3><a href="https://github.com/ph-s/liar/blob/main/examples/proxy/liar.jsonnet">One origin in the browser</a></h3>
+        <p>The mock forwards your dev server's pages, so the browser needs no CORS.</p>
+        <code class="cmd">liar init proxy</code>
+      </li>
+    </ul>
+    <p class="more-link"><a href="docs/examples.html">All fourteen examples</a></p>
+  </div>
+</section>
+
+<section id="start" class="cta reveal" aria-labelledby="start-title">
+  <div class="wrap">
+    <h2 id="start-title">Get started</h2>
+    <p class="notice">liar is <a href="docs/reference/features.html">experimental</a>. It is open source under the <a href="https://github.com/ph-s/liar/blob/main/LICENSE">Apache License 2.0</a>.</p>
+    <ol class="start">
+      <li>
+        <h3 id="install-title">Install liar</h3>
+        <div class="install-panel">
+          <code>go install github.com/ph-s/liar/cmd/liar@latest</code>
+        </div>
+        <p class="hint">With Go 1.26.11 or later, on Linux, macOS or Windows. Or download a binary from the <a href="https://github.com/ph-s/liar/releases">releases page</a>.</p>
+        <!-- The command the README and the docs show, run against the image the release builds. -->
+        <div class="install-panel">
+          <code>docker run --rm -v "$PWD:$PWD" -w "$PWD" -p 8080:8080 ghcr.io/ph-s/liar</code>
+        </div>
+        <p class="hint">With Docker, no install: serves the mock in this folder on port 8080.</p>
+      </li>
+      <li>
+        <h3>Choose how to build your mock</h3>
+        <ul class="doors">
+          <li class="hue-violet"><a href="docs/with-an-agent.html"><span class="door-who">Your agent writes it</span></a></li>
+          <li class="hue-blue"><a href="docs/from-a-spec.html"><span class="door-who">You have an OpenAPI spec</span></a></li>
+          <li class="hue-green"><a href="docs/tutorial.html"><span class="door-who">You write it by hand</span></a></li>
+        </ul>
+        <p class="hint">Not sure yet? Read <a href="docs/getting-started.html">Getting started</a>.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <ul class="links">
+      <li><a href="docs/">Docs</a></li>
+      <li><a href="docs/examples.html">Examples</a></li>
+      <li><a href="https://github.com/ph-s/liar">GitHub</a></li>
+      <li><a href="https://github.com/ph-s/liar/discussions">Discussions</a></li>
+      <!-- The talk: the page's story in ten minutes, with notes, for anyone who has to explain liar. -->
+      <li><a href="present.html">Presentation</a></li>
+      <li><a href="docs/privacy.html">Privacy</a></li>
+      <li><a href="docs/legal.html">Legal notice</a></li>
+      <li><a href="https://github.com/ph-s/liar/blob/main/LICENSE">Apache-2.0</a></li>
+    </ul>
+    <p class="copyright">© 2026 ph-s</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[
+  { "id": 10, "name": "doggie", "photoUrls": [] },
+  { "id": 11, "name": "cat", "photoUrls": [] },
+  { "id": 10, "name": "other doggie", "photoUrls": [] },
+  { "name": "no id, so the model's own, which is 10", "photoUrls": [] }
+]

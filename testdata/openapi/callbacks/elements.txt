@@ -1,0 +1,75 @@
+operation POST /jobs/{jobId}/run
+  at #/paths/~1jobs~1{jobId}~1run/post (line 92)
+  in routes/jobs.jsonnet: a request to it
+response POST /jobs/{jobId}/run 202 application/json
+  at #/paths/~1jobs~1{jobId}~1run/post/responses/202/content/application~1json (line 112)
+  in routes/jobs.jsonnet: a request it answers 202 without Prefer: code=
+parameter POST /jobs/{jobId}/run path jobId
+  at #/paths/~1jobs~1{jobId}~1run/post/parameters/0 (line 95)
+  in routes/jobs.jsonnet: a request to it
+parameter POST /jobs/{jobId}/run query notify
+  at #/paths/~1jobs~1{jobId}~1run/post/parameters/1 (line 100)
+  in routes/jobs.jsonnet: a request whose query notify changes the answer
+parameter POST /jobs/{jobId}/run header X-Audit
+  at #/paths/~1jobs~1{jobId}~1run/post/parameters/2 (line 104)
+  in routes/jobs.jsonnet: a request whose header X-Audit changes the answer
+operation GET /subscriptions
+  at #/paths/~1subscriptions/get (line 12)
+  in routes/subscriptions.jsonnet: a request to it
+response GET /subscriptions 200 application/json
+  at #/paths/~1subscriptions/get/responses/200/content/application~1json (line 18)
+  in routes/subscriptions.jsonnet: a request it answers 200 without Prefer: code=
+operation POST /subscriptions
+  at #/paths/~1subscriptions/post (line 23)
+  in routes/subscriptions.jsonnet: a request to it
+response POST /subscriptions 201 application/json
+  at #/paths/~1subscriptions/post/responses/201/content/application~1json (line 41)
+  in routes/subscriptions.jsonnet: a request it answers 201 without Prefer: code=
+response POST /subscriptions 422
+  at #/paths/~1subscriptions/post/responses/422 (line 44)
+  in routes/subscriptions.jsonnet: a request whose body breaks its schema
+request body POST /subscriptions application/json
+  at #/paths/~1subscriptions/post/requestBody/content/application~1json (line 29)
+  in routes/subscriptions.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /subscriptions/{id}
+  at #/paths/~1subscriptions~1{id}/get (line 74)
+  in routes/subscriptions.jsonnet: a request to it
+response GET /subscriptions/{id} 200 application/json
+  at #/paths/~1subscriptions~1{id}/get/responses/200/content/application~1json (line 86)
+  in routes/subscriptions.jsonnet: a request it answers 200 without Prefer: code=
+response GET /subscriptions/{id} 404
+  at #/paths/~1subscriptions~1{id}/get/responses/404 (line 89)
+  in routes/subscriptions.jsonnet: a request naming a record that is not there
+parameter GET /subscriptions/{id} path id
+  at #/paths/~1subscriptions~1{id}/get/parameters/0 (line 77)
+  in routes/subscriptions.jsonnet: a request to it
+variation Subscription callbackUrl left out
+  at #/components/schemas/Subscription/properties/callbackUrl (line 246)
+  in data/Subscription.json: a record of Subscription without callbackUrl
+callback POST /jobs/{jobId}/run audit NOTIFY
+  at #/paths/~1jobs~1{jobId}~1run/post/callbacks/audit (line 120)
+  in routes/jobs.jsonnet: a request to POST /jobs/{jobId}/run answered 202, whose answer sends NOTIFY {$request.header.X-Audit}/audit/{$method}
+callback POST /jobs/{jobId}/run echo POST
+  at #/paths/~1jobs~1{jobId}~1run/post/callbacks/echo (line 134)
+  in routes/jobs.jsonnet: a request to POST /jobs/{jobId}/run answered 202, whose answer sends POST {$request.query.notify}/echo?of={$url}
+callback POST /jobs/{jobId}/run progress POST
+  at #/paths/~1jobs~1{jobId}~1run/post/callbacks/progress (line 141)
+  in routes/jobs.jsonnet: a request to POST /jobs/{jobId}/run answered 202, whose answer sends POST {$request.query.notify}/jobs/{$request.path.jobId}
+callback POST /jobs/{jobId}/run progress QUERY
+  at #/paths/~1jobs~1{jobId}~1run/post/callbacks/progress (line 141)
+  in routes/jobs.jsonnet: a request to POST /jobs/{jobId}/run answered 202, whose answer sends QUERY {$request.query.notify}/jobs/{$request.path.jobId}
+callback POST /jobs/{jobId}/run status
+  at #/paths/~1jobs~1{jobId}~1run/post/callbacks/status (line 145)
+  unserved: it uses $statusCode, which liar does not read
+callback POST /jobs/{jobId}/run stream POST
+  at #/paths/~1jobs~1{jobId}~1run/post/callbacks/stream (line 152)
+  unserved: its request body (application/jsonl) is only an itemSchema, a stream, and a request liar sends has none
+callback POST /subscriptions created POST
+  at #/paths/~1subscriptions/post/callbacks/created (line 48)
+  in routes/subscriptions.jsonnet: a request to POST /subscriptions answered 201, whose answer sends POST {$request.body#/callbackUrl}/created
+callback POST /subscriptions stored PUT
+  at #/paths/~1subscriptions/post/callbacks/stored (line 62)
+  in routes/subscriptions.jsonnet: a request to POST /subscriptions answered 201, whose answer sends PUT {$request.body#/callbackUrl}{$response.header.Location}?id={$response.body#/id}
+webhook jobFinished POST
+  at #/webhooks/jobFinished/post (line 165)
+  in lib/webhooks.libsonnet: a route that sends webhooks.jobFinished(url), and a request to it

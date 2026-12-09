@@ -1,0 +1,41 @@
+stateful Pet at /pet and /pet/{petId}, keyed by id (a create without one takes the next integer), from data/Pet.json: POST /pet creates; PUT /pet replaces the record its body's id names; GET /pet/findByStatus lists; GET /pet/findByTags lists; GET /pet/{petId} reads; DELETE /pet/{petId} removes
+stateless POST /pet/{petId}: a POST to one Pet that sends no Pet: an action, whose effect the spec does not say
+stateless POST /pet/{petId}/uploadImage: an action on one Pet, whose effect the spec does not say
+stateless GET /store/inventory: it is on no resource's paths
+stateless POST /store/order: the resource at /store/order and /store/order/{orderId} is not stateful: no GET answers a list of Order
+stateless GET /store/order/{orderId}: the resource at /store/order and /store/order/{orderId} is not stateful: no GET answers a list of Order
+stateless DELETE /store/order/{orderId}: the resource at /store/order and /store/order/{orderId} is not stateful: no GET answers a list of Order
+stateless POST /user: the resource at /user and /user/{username} is not stateful: no GET answers a list of User
+stateless POST /user/createWithList: it is on no resource's paths
+stateless GET /user/login: it is on no resource's paths
+stateless GET /user/logout: it is on no resource's paths
+stateless GET /user/{username}: the resource at /user and /user/{username} is not stateful: no GET answers a list of User
+stateless PUT /user/{username}: the resource at /user and /user/{username} is not stateful: no GET answers a list of User
+stateless DELETE /user/{username}: the resource at /user and /user/{username} is not stateful: no GET answers a list of User
+to do on POST /pet: when Accept asks for application/xml, answer with that type.
+to do on POST /pet: when the request should get '422' (Validation exception), return it.
+to do on PUT /pet: when Accept asks for application/xml, answer with that type.
+to do on PUT /pet: when the request should get '422' (Validation exception), return it.
+to do on GET /pet/findByStatus: when Accept asks for application/xml, answer with that type.
+to do on GET /pet/findByTags: when Accept asks for application/xml, answer with that type.
+to do on GET /pet/{petId}: when Accept asks for application/xml, answer with that type.
+to do on POST /pet/{petId}: use name and status in this answer.
+to do on POST /pet/{petId}: when Accept asks for application/xml, answer with that type.
+to do on POST /pet/{petId}: if a later request reads what this request changes, keep the change in the store here.
+to do on DELETE /pet/{petId}: use the api_key header in this answer.
+to do on DELETE /pet/{petId}: when invalid pet value, return '400'.
+to do on POST /pet/{petId}/uploadImage: use additionalMetadata in this answer.
+to do on POST /pet/{petId}/uploadImage: if a later request reads what this request changes, keep the change in the store here.
+to do on POST /store/order: if a later request reads what this request changes, keep the change in the store here.
+to do on GET /store/order/{orderId}: when Accept asks for application/xml, answer with that type.
+to do on DELETE /store/order/{orderId}: if a later request reads what this request changes, keep the change in the store here.
+to do on POST /user: when Accept asks for application/xml, answer with that type.
+to do on POST /user: if a later request reads what this request changes, keep the change in the store here.
+to do on POST /user/createWithList: when Accept asks for application/xml, answer with that type.
+to do on POST /user/createWithList: if a later request reads what this request changes, keep the change in the store here.
+to do on GET /user/login: use username and password in this answer.
+to do on GET /user/login: when Accept asks for application/xml, answer with that type.
+to do on GET /user/{username}: when Accept asks for application/xml, answer with that type.
+to do on PUT /user/{username}: if a later request reads what this request changes, keep the change in the store here.
+to do on DELETE /user/{username}: if a later request reads what this request changes, keep the change in the store here.
+31 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

@@ -1,0 +1,16 @@
+{
+  "ArticleResource": [
+    "ArticleResource.json",
+    "ArticleAttributes.json"
+  ],
+  "createArticleBody": [
+    "createArticleBody.json",
+    "ArticleAttributes.json",
+    "ArticleNew.json"
+  ],
+  "updateArticleBody": [
+    "updateArticleBody.json",
+    "ArticleAttributes.json",
+    "ArticleNew.json"
+  ]
+}

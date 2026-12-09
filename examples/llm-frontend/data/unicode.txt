@@ -1,0 +1,13 @@
+Text that a byte, a code point and a character count differently.
+
+A family, one character made of seven code points: 👩‍👩‍👧‍👦. Flags, each two code points: 🇨🇭 🇯🇵 🇧🇷. Skin tones: 👍🏽 👋🏿. A heart with a variation selector: ❤️.
+
+Japanese: 日本語のテキストは単語の間に空白がありません。
+Chinese: 这是一段没有空格的中文文本。
+Korean: 한국어 텍스트입니다.
+
+Right to left, Arabic: مرحبا بالعالم، هذا نص عربي.
+Right to left, Hebrew: שלום עולם, זה טקסט בעברית.
+Mixed direction: the word שלום sits inside an English sentence.
+
+An accent as its own code point: é, which looks like é but is two. Mathematical letters: 𝔘𝔫𝔦𝔠𝔬𝔡𝔢 𝕋𝕖𝕩𝕥.

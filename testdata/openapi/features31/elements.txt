@@ -1,0 +1,81 @@
+operation GET /vehicles
+  at #/paths/~1vehicles/get (line 18)
+  in routes/fleet-vehicles.jsonnet: a request to it
+response GET /vehicles 200 application/json
+  at #/paths/~1vehicles/get/responses/200/content/application~1json (line 29)
+  in routes/fleet-vehicles.jsonnet: a request it answers 200 without Prefer: code=
+response GET /vehicles 503 application/json
+  at #/paths/~1vehicles/get/responses/503/content/application~1json (line 39)
+  in routes/fleet-vehicles.jsonnet: a request it answers 503; the spec gives no condition a request can meet, so Prefer: code=503 shows it
+parameter GET /vehicles query kind
+  at #/paths/~1vehicles/get/parameters/0 (line 22)
+  in routes/fleet-vehicles.jsonnet: enough records that kind changes the answer
+parameter GET /vehicles query limit
+  at #/paths/~1vehicles/get/parameters/1 (line 23)
+  in routes/fleet-vehicles.jsonnet: enough records that limit changes the answer
+list GET /vehicles page
+  at #/paths/~1vehicles/get (line 18)
+  in data/Vehicle.json: more records of Vehicle than limit asks for, and a request that sends it
+list GET /vehicles filter kind
+  at #/paths/~1vehicles/get (line 18)
+  in data/Vehicle.json: records of Vehicle some of which kind leaves out, and a request that sends it
+operation POST /vehicles
+  at #/paths/~1vehicles/post (line 6)
+  in routes/fleet-vehicles.jsonnet: a request to it
+response POST /vehicles 201 application/json
+  at #/components/responses/OneVehicle/content/application~1json (line 90)
+  in routes/fleet-vehicles.jsonnet: a request it answers 201 without Prefer: code=
+link POST /vehicles 201 GetVehicle
+  at #/components/responses/OneVehicle/links/GetVehicle (line 91)
+  in routes/fleet-vehicles.jsonnet: a request to GET /vehicles/{vin} with what the 201 answer of POST /vehicles gives it, after it
+response POST /vehicles 400 application/problem+json
+  at #/paths/~1vehicles/post/responses/400/content/application~1problem+json (line 14)
+  in routes/fleet-vehicles.jsonnet: a request whose body breaks its schema
+request body POST /vehicles application/json
+  at #/components/requestBodies/NewVehicle/content/application~1json (line 84)
+  in routes/fleet-vehicles.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /vehicles/{vin}
+  at #/paths/~1vehicles~1{vin}/get (line 45)
+  in routes/fleet-vehicles.jsonnet: a request to it
+response GET /vehicles/{vin} 200 application/json
+  at #/components/responses/OneVehicle/content/application~1json (line 90)
+  in routes/fleet-vehicles.jsonnet: a request it answers 200 without Prefer: code=
+link GET /vehicles/{vin} 200 GetVehicle
+  at #/components/responses/OneVehicle/links/GetVehicle (line 91)
+  in routes/fleet-vehicles.jsonnet: a request to GET /vehicles/{vin} with what the 200 answer of GET /vehicles/{vin} gives it, after it
+parameter GET /vehicles/{vin} path vin
+  at #/paths/~1vehicles~1{vin}/get/parameters/0 (line 48)
+  in routes/fleet-vehicles.jsonnet: a request to it
+operation PUT /vehicles/{vin}/trips
+  at #/paths/~1vehicles~1{vin}~1trips/put (line 55)
+  in routes/fleet-vehicles.jsonnet: a request to it
+response PUT /vehicles/{vin}/trips 204
+  at #/paths/~1vehicles~1{vin}~1trips/put/responses/204 (line 71)
+  in routes/fleet-vehicles.jsonnet: a request it answers 204 without Prefer: code=
+response PUT /vehicles/{vin}/trips 422 application/json
+  at #/paths/~1vehicles~1{vin}~1trips/put/responses/422/content/application~1json (line 74)
+  in routes/fleet-vehicles.jsonnet: a request whose body breaks its schema
+request body PUT /vehicles/{vin}/trips application/json
+  at #/paths/~1vehicles~1{vin}~1trips/put/requestBody/content/application~1json (line 61)
+  in routes/fleet-vehicles.jsonnet: a request whose body is application/json, answered as the spec says
+variation Vehicle depot left out
+  at #/components/schemas/Vehicle/properties/depot (line 112)
+  in data/Vehicle.json: a record of Vehicle without depot
+variation Vehicle kind=car
+  at #/components/schemas/Vehicle/properties/kind (line 109)
+  in data/Vehicle.json: a record of Vehicle whose kind is car
+variation Vehicle kind=van
+  at #/components/schemas/Vehicle/properties/kind (line 109)
+  in data/Vehicle.json: a record of Vehicle whose kind is van
+variation Vehicle kind=truck
+  at #/components/schemas/Vehicle/properties/kind (line 109)
+  in data/Vehicle.json: a record of Vehicle whose kind is truck
+variation Vehicle plate=null
+  at #/components/schemas/Vehicle/properties/plate (line 110)
+  in data/Vehicle.json: a record of Vehicle whose plate is null
+variation Vehicle plate left out
+  at #/components/schemas/Vehicle/properties/plate (line 110)
+  in data/Vehicle.json: a record of Vehicle without plate
+variation Vehicle schema left out
+  at #/components/schemas/Vehicle/properties/schema (line 111)
+  in data/Vehicle.json: a record of Vehicle without schema

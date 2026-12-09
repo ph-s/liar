@@ -1,0 +1,32 @@
+[
+  {
+    "name": "apply runs the operations in order",
+    "expr": "jsonpatch.apply({ name: 'rex', tags: [] }, [{ op: 'add', path: '/tags/-', value: 'good' }, { op: 'replace', path: '/name', value: 'max' }, { op: 'test', path: '/tags/0', value: 'good' }])",
+    "want": {"name": "max", "tags": ["good"]}
+  },
+  {
+    "name": "apply raises the failed operation as an error",
+    "expr": "jsonpatch.apply({ a: 1 }, [{ op: 'remove', path: '/b' }])",
+    "error": "operation 0: nothing at \"/b\""
+  },
+  {
+    "name": "attempt answers a patch that applies with a null error",
+    "expr": "jsonpatch.attempt({ a: 1 }, [{ op: 'move', from: '/a', path: '/b' }])",
+    "want": {"doc": {"b": 1}, "error": null}
+  },
+  {
+    "name": "attempt answers a patch that fails with why, and no document",
+    "expr": "jsonpatch.attempt({ a: 1 }, [{ op: 'test', path: '/a', value: 2 }])",
+    "want": {"doc": null, "error": "operation 0: test failed: \"/a\" is not the value given"}
+  },
+  {
+    "name": "a patch that is not an array is a failed patch",
+    "expr": "jsonpatch.attempt({}, { op: 'add' })",
+    "want": {"doc": null, "error": "a JSON Patch is an array of operations, got object"}
+  },
+  {
+    "name": "the native is what the library wraps",
+    "expr": "std.native('jsonpatch.attempt')([1], [{ op: 'add', path: '/0', value: 0 }])",
+    "want": {"doc": [0, 1], "error": null}
+  }
+]

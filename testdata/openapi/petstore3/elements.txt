@@ -1,0 +1,483 @@
+operation POST /pet
+  at #/paths/~1pet/post (line 84)
+  in routes/pet.jsonnet: a request to it
+response POST /pet 200 application/json
+  at #/paths/~1pet/post/responses/200/content/application~1json (line 107)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=
+response POST /pet 200 application/xml
+  at #/paths/~1pet/post/responses/200/content/application~1xml (line 110)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=, sent with Accept: application/xml
+response POST /pet 400
+  at #/paths/~1pet/post/responses/400 (line 113)
+  in routes/pet.jsonnet: a request whose body breaks its schema
+response POST /pet 422
+  at #/paths/~1pet/post/responses/422 (line 115)
+  in routes/pet.jsonnet: a request it answers 422 without Prefer: code=; the spec says: Validation exception
+response POST /pet default
+  at #/paths/~1pet/post/responses/default (line 117)
+  in routes/pet.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+request body POST /pet application/json
+  at #/paths/~1pet/post/requestBody/content/application~1json (line 93)
+  in routes/pet.jsonnet: a request whose body is application/json, answered as the spec says
+request body POST /pet application/x-www-form-urlencoded
+  at #/paths/~1pet/post/requestBody/content/application~1x-www-form-urlencoded (line 99)
+  in routes/pet.jsonnet: a request whose body is application/x-www-form-urlencoded, answered as the spec says
+request body POST /pet application/xml
+  at #/paths/~1pet/post/requestBody/content/application~1xml (line 96)
+  in routes/pet.jsonnet: a request whose body is application/xml, answered as the spec says
+security POST /pet petstore_auth
+  at #/paths/~1pet/post/security/0 (line 120)
+  in routes/pet.jsonnet: a request without petstore_auth's credential, refused
+operation PUT /pet
+  at #/paths/~1pet/put (line 43)
+  in routes/pet.jsonnet: a request to it
+response PUT /pet 200 application/json
+  at #/paths/~1pet/put/responses/200/content/application~1json (line 66)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=
+response PUT /pet 200 application/xml
+  at #/paths/~1pet/put/responses/200/content/application~1xml (line 69)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=, sent with Accept: application/xml
+response PUT /pet 400
+  at #/paths/~1pet/put/responses/400 (line 72)
+  in routes/pet.jsonnet: a request whose body breaks its schema
+response PUT /pet 404
+  at #/paths/~1pet/put/responses/404 (line 74)
+  in routes/pet.jsonnet: a request naming a record that is not there
+response PUT /pet 422
+  at #/paths/~1pet/put/responses/422 (line 76)
+  in routes/pet.jsonnet: a request it answers 422 without Prefer: code=; the spec says: Validation exception
+response PUT /pet default
+  at #/paths/~1pet/put/responses/default (line 78)
+  in routes/pet.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+request body PUT /pet application/json
+  at #/paths/~1pet/put/requestBody/content/application~1json (line 52)
+  in routes/pet.jsonnet: a request whose body is application/json, answered as the spec says
+request body PUT /pet application/x-www-form-urlencoded
+  at #/paths/~1pet/put/requestBody/content/application~1x-www-form-urlencoded (line 58)
+  in routes/pet.jsonnet: a request whose body is application/x-www-form-urlencoded, answered as the spec says
+request body PUT /pet application/xml
+  at #/paths/~1pet/put/requestBody/content/application~1xml (line 55)
+  in routes/pet.jsonnet: a request whose body is application/xml, answered as the spec says
+security PUT /pet petstore_auth
+  at #/paths/~1pet/put/security/0 (line 81)
+  in routes/pet.jsonnet: a request without petstore_auth's credential, refused
+operation GET /pet/findByStatus
+  at #/paths/~1pet~1findByStatus/get (line 124)
+  in routes/pet.jsonnet: a request to it
+response GET /pet/findByStatus 200 application/json
+  at #/paths/~1pet~1findByStatus/get/responses/200/content/application~1json (line 147)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=
+response GET /pet/findByStatus 200 application/xml
+  at #/paths/~1pet~1findByStatus/get/responses/200/content/application~1xml (line 152)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=, sent with Accept: application/xml
+response GET /pet/findByStatus 400
+  at #/paths/~1pet~1findByStatus/get/responses/400 (line 157)
+  in routes/pet.jsonnet: a request it answers 400 without Prefer: code=; the spec says: Invalid status value
+response GET /pet/findByStatus default
+  at #/paths/~1pet~1findByStatus/get/responses/default (line 159)
+  in routes/pet.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+parameter GET /pet/findByStatus query status
+  at #/paths/~1pet~1findByStatus/get/parameters/0 (line 131)
+  in routes/pet.jsonnet: enough records that status changes the answer
+security GET /pet/findByStatus petstore_auth
+  at #/paths/~1pet~1findByStatus/get/security/0 (line 162)
+  in routes/pet.jsonnet: a request without petstore_auth's credential, refused
+list GET /pet/findByStatus filter status
+  at #/paths/~1pet~1findByStatus/get (line 124)
+  in data/Pet.json: records of Pet some of which status leaves out, and a request that sends it
+operation GET /pet/findByTags
+  at #/paths/~1pet~1findByTags/get (line 166)
+  in routes/pet.jsonnet: a request to it
+response GET /pet/findByTags 200 application/json
+  at #/paths/~1pet~1findByTags/get/responses/200/content/application~1json (line 186)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=
+response GET /pet/findByTags 200 application/xml
+  at #/paths/~1pet~1findByTags/get/responses/200/content/application~1xml (line 191)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=, sent with Accept: application/xml
+response GET /pet/findByTags 400
+  at #/paths/~1pet~1findByTags/get/responses/400 (line 196)
+  in routes/pet.jsonnet: a request it answers 400 without Prefer: code=; the spec says: Invalid tag value
+response GET /pet/findByTags default
+  at #/paths/~1pet~1findByTags/get/responses/default (line 198)
+  in routes/pet.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+parameter GET /pet/findByTags query tags
+  at #/paths/~1pet~1findByTags/get/parameters/0 (line 173)
+  in routes/pet.jsonnet: enough records that tags changes the answer
+security GET /pet/findByTags petstore_auth
+  at #/paths/~1pet~1findByTags/get/security/0 (line 201)
+  in routes/pet.jsonnet: a request without petstore_auth's credential, refused
+list GET /pet/findByTags filter tags
+  at #/paths/~1pet~1findByTags/get (line 166)
+  in data/Pet.json: records of Pet some of which tags leaves out, and a request that sends it
+operation GET /pet/{petId}
+  at #/paths/~1pet~1{petId}/get (line 205)
+  in routes/pet.jsonnet: a request to it
+response GET /pet/{petId} 200 application/json
+  at #/paths/~1pet~1{petId}/get/responses/200/content/application~1json (line 223)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=
+response GET /pet/{petId} 200 application/xml
+  at #/paths/~1pet~1{petId}/get/responses/200/content/application~1xml (line 226)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=, sent with Accept: application/xml
+response GET /pet/{petId} 400
+  at #/paths/~1pet~1{petId}/get/responses/400 (line 229)
+  in routes/pet.jsonnet: a request it answers 400 without Prefer: code=; the spec says: Invalid ID supplied
+response GET /pet/{petId} 404
+  at #/paths/~1pet~1{petId}/get/responses/404 (line 231)
+  in routes/pet.jsonnet: a request naming a record that is not there
+response GET /pet/{petId} default
+  at #/paths/~1pet~1{petId}/get/responses/default (line 233)
+  in routes/pet.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+parameter GET /pet/{petId} path petId
+  at #/paths/~1pet~1{petId}/get/parameters/0 (line 212)
+  in routes/pet.jsonnet: a request to it
+security GET /pet/{petId} api_key
+  at #/paths/~1pet~1{petId}/get/security/0 (line 236)
+  in routes/pet.jsonnet: a request without api_key's credential, refused
+security GET /pet/{petId} petstore_auth
+  at #/paths/~1pet~1{petId}/get/security/1 (line 237)
+  in routes/pet.jsonnet: a request without petstore_auth's credential, refused
+operation POST /pet/{petId}
+  at #/paths/~1pet~1{petId}/post (line 240)
+  in routes/pet.jsonnet: a request to it
+response POST /pet/{petId} 200 application/json
+  at #/paths/~1pet~1{petId}/post/responses/200/content/application~1json (line 268)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=
+response POST /pet/{petId} 200 application/xml
+  at #/paths/~1pet~1{petId}/post/responses/200/content/application~1xml (line 271)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=, sent with Accept: application/xml
+response POST /pet/{petId} 400
+  at #/paths/~1pet~1{petId}/post/responses/400 (line 274)
+  in routes/pet.jsonnet: a request it answers 400 without Prefer: code=; the spec says: Invalid input
+response POST /pet/{petId} default
+  at #/paths/~1pet~1{petId}/post/responses/default (line 276)
+  in routes/pet.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+parameter POST /pet/{petId} path petId
+  at #/paths/~1pet~1{petId}/post/parameters/0 (line 247)
+  in routes/pet.jsonnet: a request to it
+parameter POST /pet/{petId} query name
+  at #/paths/~1pet~1{petId}/post/parameters/1 (line 254)
+  in routes/pet.jsonnet: a request whose query name changes the answer
+parameter POST /pet/{petId} query status
+  at #/paths/~1pet~1{petId}/post/parameters/2 (line 259)
+  in routes/pet.jsonnet: a request whose query status changes the answer
+security POST /pet/{petId} petstore_auth
+  at #/paths/~1pet~1{petId}/post/security/0 (line 279)
+  in routes/pet.jsonnet: a request without petstore_auth's credential, refused
+operation DELETE /pet/{petId}
+  at #/paths/~1pet~1{petId}/delete (line 282)
+  in routes/pet.jsonnet: a request to it
+response DELETE /pet/{petId} 200
+  at #/paths/~1pet~1{petId}/delete/responses/200 (line 303)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=
+response DELETE /pet/{petId} 400
+  at #/paths/~1pet~1{petId}/delete/responses/400 (line 305)
+  in routes/pet.jsonnet: a request it answers 400 without Prefer: code=; the spec says: Invalid pet value
+response DELETE /pet/{petId} default
+  at #/paths/~1pet~1{petId}/delete/responses/default (line 307)
+  in routes/pet.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+parameter DELETE /pet/{petId} header api_key
+  at #/paths/~1pet~1{petId}/delete/parameters/0 (line 289)
+  in routes/pet.jsonnet: a request whose header api_key changes the answer
+parameter DELETE /pet/{petId} path petId
+  at #/paths/~1pet~1{petId}/delete/parameters/1 (line 295)
+  in routes/pet.jsonnet: a request to it
+security DELETE /pet/{petId} petstore_auth
+  at #/paths/~1pet~1{petId}/delete/security/0 (line 310)
+  in routes/pet.jsonnet: a request without petstore_auth's credential, refused
+operation POST /pet/{petId}/uploadImage
+  at #/paths/~1pet~1{petId}~1uploadImage/post (line 314)
+  in routes/pet.jsonnet: a request to it
+response POST /pet/{petId}/uploadImage 200 application/json
+  at #/paths/~1pet~1{petId}~1uploadImage/post/responses/200/content/application~1json (line 344)
+  in routes/pet.jsonnet: a request it answers 200 without Prefer: code=
+response POST /pet/{petId}/uploadImage 400
+  at #/paths/~1pet~1{petId}~1uploadImage/post/responses/400 (line 347)
+  in routes/pet.jsonnet: a request it answers 400 without Prefer: code=; the spec says: No file uploaded
+response POST /pet/{petId}/uploadImage 404
+  at #/paths/~1pet~1{petId}~1uploadImage/post/responses/404 (line 349)
+  in routes/pet.jsonnet: a request it answers 404 without Prefer: code=; the spec says: Pet not found
+response POST /pet/{petId}/uploadImage default
+  at #/paths/~1pet~1{petId}~1uploadImage/post/responses/default (line 351)
+  in routes/pet.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+request body POST /pet/{petId}/uploadImage application/octet-stream
+  at #/paths/~1pet~1{petId}~1uploadImage/post/requestBody/content/application~1octet-stream (line 336)
+  in routes/pet.jsonnet: a request whose body is application/octet-stream, answered as the spec says
+parameter POST /pet/{petId}/uploadImage path petId
+  at #/paths/~1pet~1{petId}~1uploadImage/post/parameters/0 (line 321)
+  in routes/pet.jsonnet: a request to it
+parameter POST /pet/{petId}/uploadImage query additionalMetadata
+  at #/paths/~1pet~1{petId}~1uploadImage/post/parameters/1 (line 328)
+  in routes/pet.jsonnet: a request whose query additionalMetadata changes the answer
+security POST /pet/{petId}/uploadImage petstore_auth
+  at #/paths/~1pet~1{petId}~1uploadImage/post/security/0 (line 354)
+  in routes/pet.jsonnet: a request without petstore_auth's credential, refused
+operation GET /store/inventory
+  at #/paths/~1store~1inventory/get (line 358)
+  in routes/store.jsonnet: a request to it
+response GET /store/inventory 200 application/json
+  at #/paths/~1store~1inventory/get/responses/200/content/application~1json (line 369)
+  in routes/store.jsonnet: a request it answers 200 without Prefer: code=
+response GET /store/inventory default
+  at #/paths/~1store~1inventory/get/responses/default (line 375)
+  in routes/store.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+security GET /store/inventory api_key
+  at #/paths/~1store~1inventory/get/security/0 (line 378)
+  in routes/store.jsonnet: a request without api_key's credential, refused
+operation POST /store/order
+  at #/paths/~1store~1order/post (line 380)
+  in routes/store.jsonnet: a request to it
+response POST /store/order 200 application/json
+  at #/paths/~1store~1order/post/responses/200/content/application~1json (line 402)
+  in routes/store.jsonnet: a request it answers 200 without Prefer: code=
+response POST /store/order 400
+  at #/paths/~1store~1order/post/responses/400 (line 405)
+  in routes/store.jsonnet: a request whose body breaks its schema
+response POST /store/order 422
+  at #/paths/~1store~1order/post/responses/422 (line 407)
+  in routes/store.jsonnet: a request it answers 422 without Prefer: code=; the spec says: Validation exception
+response POST /store/order default
+  at #/paths/~1store~1order/post/responses/default (line 409)
+  in routes/store.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+request body POST /store/order application/json
+  at #/paths/~1store~1order/post/requestBody/content/application~1json (line 389)
+  in routes/store.jsonnet: a request whose body is application/json, answered as the spec says
+request body POST /store/order application/x-www-form-urlencoded
+  at #/paths/~1store~1order/post/requestBody/content/application~1x-www-form-urlencoded (line 395)
+  in routes/store.jsonnet: a request whose body is application/x-www-form-urlencoded, answered as the spec says
+request body POST /store/order application/xml
+  at #/paths/~1store~1order/post/requestBody/content/application~1xml (line 392)
+  in routes/store.jsonnet: a request whose body is application/xml, answered as the spec says
+operation GET /store/order/{orderId}
+  at #/paths/~1store~1order~1{orderId}/get (line 412)
+  in routes/store.jsonnet: a request to it
+response GET /store/order/{orderId} 200 application/json
+  at #/paths/~1store~1order~1{orderId}/get/responses/200/content/application~1json (line 431)
+  in routes/store.jsonnet: a request it answers 200 without Prefer: code=
+response GET /store/order/{orderId} 200 application/xml
+  at #/paths/~1store~1order~1{orderId}/get/responses/200/content/application~1xml (line 434)
+  in routes/store.jsonnet: a request it answers 200 without Prefer: code=, sent with Accept: application/xml
+response GET /store/order/{orderId} 400
+  at #/paths/~1store~1order~1{orderId}/get/responses/400 (line 437)
+  in routes/store.jsonnet: a request it answers 400 without Prefer: code=; the spec says: Invalid ID supplied
+response GET /store/order/{orderId} 404
+  at #/paths/~1store~1order~1{orderId}/get/responses/404 (line 439)
+  in routes/store.jsonnet: a request naming a record that is not there
+response GET /store/order/{orderId} default
+  at #/paths/~1store~1order~1{orderId}/get/responses/default (line 441)
+  in routes/store.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+parameter GET /store/order/{orderId} path orderId
+  at #/paths/~1store~1order~1{orderId}/get/parameters/0 (line 420)
+  in routes/store.jsonnet: a request to it
+operation DELETE /store/order/{orderId}
+  at #/paths/~1store~1order~1{orderId}/delete (line 443)
+  in routes/store.jsonnet: a request to it
+response DELETE /store/order/{orderId} 200
+  at #/paths/~1store~1order~1{orderId}/delete/responses/200 (line 459)
+  in routes/store.jsonnet: a request it answers 200 without Prefer: code=
+response DELETE /store/order/{orderId} 400
+  at #/paths/~1store~1order~1{orderId}/delete/responses/400 (line 461)
+  in routes/store.jsonnet: a request it answers 400 without Prefer: code=; the spec says: Invalid ID supplied
+response DELETE /store/order/{orderId} 404
+  at #/paths/~1store~1order~1{orderId}/delete/responses/404 (line 463)
+  in routes/store.jsonnet: a request it answers 404 without Prefer: code=; the spec says: Order not found
+response DELETE /store/order/{orderId} default
+  at #/paths/~1store~1order~1{orderId}/delete/responses/default (line 465)
+  in routes/store.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+parameter DELETE /store/order/{orderId} path orderId
+  at #/paths/~1store~1order~1{orderId}/delete/parameters/0 (line 451)
+  in routes/store.jsonnet: a request to it
+operation POST /user
+  at #/paths/~1user/post (line 468)
+  in routes/user.jsonnet: a request to it
+response POST /user 200 application/json
+  at #/paths/~1user/post/responses/200/content/application~1json (line 491)
+  in routes/user.jsonnet: a request it answers 200 without Prefer: code=
+response POST /user 200 application/xml
+  at #/paths/~1user/post/responses/200/content/application~1xml (line 494)
+  in routes/user.jsonnet: a request it answers 200 without Prefer: code=, sent with Accept: application/xml
+response POST /user default
+  at #/paths/~1user/post/responses/default (line 497)
+  in routes/user.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+request body POST /user application/json
+  at #/paths/~1user/post/requestBody/content/application~1json (line 478)
+  in routes/user.jsonnet: a request whose body is application/json, answered as the spec says
+request body POST /user application/x-www-form-urlencoded
+  at #/paths/~1user/post/requestBody/content/application~1x-www-form-urlencoded (line 484)
+  in routes/user.jsonnet: a request whose body is application/x-www-form-urlencoded, answered as the spec says
+request body POST /user application/xml
+  at #/paths/~1user/post/requestBody/content/application~1xml (line 481)
+  in routes/user.jsonnet: a request whose body is application/xml, answered as the spec says
+operation POST /user/createWithList
+  at #/paths/~1user~1createWithList/post (line 500)
+  in routes/user.jsonnet: a request to it
+response POST /user/createWithList 200 application/json
+  at #/paths/~1user~1createWithList/post/responses/200/content/application~1json (line 518)
+  in routes/user.jsonnet: a request it answers 200 without Prefer: code=
+response POST /user/createWithList 200 application/xml
+  at #/paths/~1user~1createWithList/post/responses/200/content/application~1xml (line 521)
+  in routes/user.jsonnet: a request it answers 200 without Prefer: code=, sent with Accept: application/xml
+response POST /user/createWithList default
+  at #/paths/~1user~1createWithList/post/responses/default (line 524)
+  in routes/user.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+request body POST /user/createWithList application/json
+  at #/paths/~1user~1createWithList/post/requestBody/content/application~1json (line 509)
+  in routes/user.jsonnet: a request whose body is application/json, answered as the spec says
+operation GET /user/login
+  at #/paths/~1user~1login/get (line 527)
+  in routes/user.jsonnet: a request to it
+response GET /user/login 200 application/json
+  at #/paths/~1user~1login/get/responses/200/content/application~1json (line 564)
+  in routes/user.jsonnet: a request it answers 200 without Prefer: code=
+response GET /user/login 200 application/xml
+  at #/paths/~1user~1login/get/responses/200/content/application~1xml (line 561)
+  in routes/user.jsonnet: a request it answers 200 without Prefer: code=, sent with Accept: application/xml
+response GET /user/login 400
+  at #/paths/~1user~1login/get/responses/400 (line 567)
+  in routes/user.jsonnet: a request it answers 400 without Prefer: code=; the spec says: Invalid username/password supplied
+response GET /user/login default
+  at #/paths/~1user~1login/get/responses/default (line 569)
+  in routes/user.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+parameter GET /user/login query username
+  at #/paths/~1user~1login/get/parameters/0 (line 534)
+  in routes/user.jsonnet: a request whose query username changes the answer
+parameter GET /user/login query password
+  at #/paths/~1user~1login/get/parameters/1 (line 540)
+  in routes/user.jsonnet: a request whose query password changes the answer
+operation GET /user/logout
+  at #/paths/~1user~1logout/get (line 572)
+  in routes/user.jsonnet: a request to it
+response GET /user/logout 200
+  at #/paths/~1user~1logout/get/responses/200 (line 580)
+  in routes/user.jsonnet: a request it answers 200 without Prefer: code=
+response GET /user/logout default
+  at #/paths/~1user~1logout/get/responses/default (line 582)
+  in routes/user.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+operation GET /user/{username}
+  at #/paths/~1user~1{username}/get (line 585)
+  in routes/user.jsonnet: a request to it
+response GET /user/{username} 200 application/json
+  at #/paths/~1user~1{username}/get/responses/200/content/application~1json (line 602)
+  in routes/user.jsonnet: a request it answers 200 without Prefer: code=
+response GET /user/{username} 200 application/xml
+  at #/paths/~1user~1{username}/get/responses/200/content/application~1xml (line 605)
+  in routes/user.jsonnet: a request it answers 200 without Prefer: code=, sent with Accept: application/xml
+response GET /user/{username} 400
+  at #/paths/~1user~1{username}/get/responses/400 (line 608)
+  in routes/user.jsonnet: a request it answers 400 without Prefer: code=; the spec says: Invalid username supplied
+response GET /user/{username} 404
+  at #/paths/~1user~1{username}/get/responses/404 (line 610)
+  in routes/user.jsonnet: a request naming a record that is not there
+response GET /user/{username} default
+  at #/paths/~1user~1{username}/get/responses/default (line 612)
+  in routes/user.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+parameter GET /user/{username} path username
+  at #/paths/~1user~1{username}/get/parameters/0 (line 592)
+  in routes/user.jsonnet: a request to it
+operation PUT /user/{username}
+  at #/paths/~1user~1{username}/put (line 614)
+  in routes/user.jsonnet: a request to it
+response PUT /user/{username} 200
+  at #/paths/~1user~1{username}/put/responses/200 (line 641)
+  in routes/user.jsonnet: a request it answers 200 without Prefer: code=
+response PUT /user/{username} 400
+  at #/paths/~1user~1{username}/put/responses/400 (line 643)
+  in routes/user.jsonnet: a request whose body breaks its schema
+response PUT /user/{username} 404
+  at #/paths/~1user~1{username}/put/responses/404 (line 645)
+  in routes/user.jsonnet: a request it answers 404 without Prefer: code=; the spec says: user not found
+response PUT /user/{username} default
+  at #/paths/~1user~1{username}/put/responses/default (line 647)
+  in routes/user.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+request body PUT /user/{username} application/json
+  at #/paths/~1user~1{username}/put/requestBody/content/application~1json (line 631)
+  in routes/user.jsonnet: a request whose body is application/json, answered as the spec says
+request body PUT /user/{username} application/x-www-form-urlencoded
+  at #/paths/~1user~1{username}/put/requestBody/content/application~1x-www-form-urlencoded (line 637)
+  in routes/user.jsonnet: a request whose body is application/x-www-form-urlencoded, answered as the spec says
+request body PUT /user/{username} application/xml
+  at #/paths/~1user~1{username}/put/requestBody/content/application~1xml (line 634)
+  in routes/user.jsonnet: a request whose body is application/xml, answered as the spec says
+parameter PUT /user/{username} path username
+  at #/paths/~1user~1{username}/put/parameters/0 (line 622)
+  in routes/user.jsonnet: a request to it
+operation DELETE /user/{username}
+  at #/paths/~1user~1{username}/delete (line 649)
+  in routes/user.jsonnet: a request to it
+response DELETE /user/{username} 200
+  at #/paths/~1user~1{username}/delete/responses/200 (line 663)
+  in routes/user.jsonnet: a request it answers 200 without Prefer: code=
+response DELETE /user/{username} 400
+  at #/paths/~1user~1{username}/delete/responses/400 (line 665)
+  in routes/user.jsonnet: a request it answers 400 without Prefer: code=; the spec says: Invalid username supplied
+response DELETE /user/{username} 404
+  at #/paths/~1user~1{username}/delete/responses/404 (line 667)
+  in routes/user.jsonnet: a request it answers 404 without Prefer: code=; the spec says: User not found
+response DELETE /user/{username} default
+  at #/paths/~1user~1{username}/delete/responses/default (line 669)
+  in routes/user.jsonnet: a request it answers default without Prefer: code=; the spec says: Unexpected error
+parameter DELETE /user/{username} path username
+  at #/paths/~1user~1{username}/delete/parameters/0 (line 656)
+  in routes/user.jsonnet: a request to it
+variation Order complete left out
+  at #/components/schemas/Order/properties/complete (line 700)
+  in data/Order.json: a record of Order without complete
+variation Order quantity left out
+  at #/components/schemas/Order/properties/quantity (line 685)
+  in data/Order.json: a record of Order without quantity
+variation Order shipDate left out
+  at #/components/schemas/Order/properties/shipDate (line 689)
+  in data/Order.json: a record of Order without shipDate
+variation Order status=placed
+  at #/components/schemas/Order/properties/status (line 692)
+  in data/Order.json: a record of Order whose status is placed
+variation Order status=approved
+  at #/components/schemas/Order/properties/status (line 692)
+  in data/Order.json: a record of Order whose status is approved
+variation Order status=delivered
+  at #/components/schemas/Order/properties/status (line 692)
+  in data/Order.json: a record of Order whose status is delivered
+variation Order status left out
+  at #/components/schemas/Order/properties/status (line 692)
+  in data/Order.json: a record of Order without status
+relation Order petId
+  at #/components/schemas/Order (line 673)
+  in data/Order.json: a record of Order whose petId names a record of Pet by its id, that record first
+variation Pet category left out
+  at #/components/schemas/Pet/properties/category (line 775)
+  in data/Pet.json: a record of Pet without category
+variation Pet status=available
+  at #/components/schemas/Pet/properties/status (line 791)
+  in data/Pet.json: a record of Pet whose status is available
+variation Pet status=pending
+  at #/components/schemas/Pet/properties/status (line 791)
+  in data/Pet.json: a record of Pet whose status is pending
+variation Pet status=sold
+  at #/components/schemas/Pet/properties/status (line 791)
+  in data/Pet.json: a record of Pet whose status is sold
+variation Pet status left out
+  at #/components/schemas/Pet/properties/status (line 791)
+  in data/Pet.json: a record of Pet without status
+variation Pet tags left out
+  at #/components/schemas/Pet/properties/tags (line 785)
+  in data/Pet.json: a record of Pet without tags
+variation User email left out
+  at #/components/schemas/User/properties/email (line 734)
+  in data/User.json: a record of User without email
+variation User firstName left out
+  at #/components/schemas/User/properties/firstName (line 728)
+  in data/User.json: a record of User without firstName
+variation User id left out
+  at #/components/schemas/User/properties/id (line 721)
+  in data/User.json: a record of User without id
+variation User lastName left out
+  at #/components/schemas/User/properties/lastName (line 731)
+  in data/User.json: a record of User without lastName
+variation User password left out
+  at #/components/schemas/User/properties/password (line 737)
+  in data/User.json: a record of User without password
+variation User phone left out
+  at #/components/schemas/User/properties/phone (line 740)
+  in data/User.json: a record of User without phone
+variation User userStatus left out
+  at #/components/schemas/User/properties/userStatus (line 743)
+  in data/User.json: a record of User without userStatus

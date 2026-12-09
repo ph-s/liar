@@ -1,0 +1,13 @@
+stateful Basket at /baskets and /baskets/{basketId}, keyed by id (a create without one takes the next integer), from data/Basket.json: GET /baskets lists; POST /baskets creates; GET /baskets/{basketId} reads; PATCH /baskets/{basketId} merges; DELETE /baskets/{basketId} removes; on POST /baskets the mock does not compute items[].color, items[].currency, items[].price, status, total
+stateless PUT /baskets/{basketId}: its request body is not a Basket, nor the fields of one
+stateless POST /exports: it is on no resource's paths
+stateless POST /imports: it is on no resource's paths; its Location is the request's own path, where no record is
+stateless GET /vouchers: the resource at /vouchers and /vouchers/{code} is not stateful: nothing on /vouchers or /vouchers/{code} writes a Voucher
+stateless POST /vouchers: the resource at /vouchers and /vouchers/{code} is not stateful: nothing on /vouchers or /vouchers/{code} writes a Voucher; its Location is /vouchers/{code} with an id drawn from its parameter's schema, which names no record
+stateless GET /vouchers/{code}: the resource at /vouchers and /vouchers/{code} is not stateful: nothing on /vouchers or /vouchers/{code} writes a Voucher
+to do on POST /baskets: set items[].color, items[].currency, items[].price, status and total here.
+to do on PUT /baskets/{basketId}: if a later request reads what this request changes, keep the change in the store here.
+to do on POST /exports: if a later request reads what this request changes, keep the change in the store here.
+to do on POST /imports: if a later request reads what this request changes, keep the change in the store here.
+to do on POST /vouchers: if a later request reads what this request changes, keep the change in the store here.
+7 TODO(liar) marks; to list them, run grep -rn 'TODO(liar)' .

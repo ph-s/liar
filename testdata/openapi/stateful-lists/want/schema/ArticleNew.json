@@ -1,0 +1,20 @@
+{
+  "$id": "ArticleNew.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "attributes": {
+      "$ref": "ArticleAttributes.json"
+    },
+    "type": {
+      "enum": [
+        "articles"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "attributes"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,59 @@
+{
+  "$id": "Order.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "example": {
+    "customer_id": 1,
+    "id": 1,
+    "lines": [
+      {
+        "product_id": 1,
+        "quantity": 1,
+        "unit_price_cents": 24900
+      }
+    ],
+    "placed_at": "2024-05-03T14:12:00Z",
+    "status": "paid",
+    "total_cents": 24900
+  },
+  "properties": {
+    "customer_id": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "id": {
+      "minimum": 1,
+      "readOnly": true,
+      "type": "integer"
+    },
+    "lines": {
+      "items": {
+        "$ref": "OrderLine.json"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "placed_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "status": {
+      "$ref": "OrderStatus.json"
+    },
+    "total_cents": {
+      "description": "The sum of `quantity` × `unit_price_cents` over the lines.",
+      "minimum": 0,
+      "readOnly": true,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "customer_id",
+    "status",
+    "placed_at",
+    "lines",
+    "total_cents"
+  ],
+  "type": "object"
+}

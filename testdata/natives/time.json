@@ -1,0 +1,178 @@
+[
+  {
+    "name": "now reads the default clock",
+    "expr": "time.now()",
+    "want": "2025-04-01T12:34:56Z"
+  },
+  {
+    "name": "now reads a clock set to an instant",
+    "expr": "time.now()",
+    "clock": "2030-06-01T12:00:00Z",
+    "want": "2030-06-01T12:00:00Z"
+  },
+  {
+    "name": "the native and the library agree",
+    "expr": "std.native('time.now')() == time.now()",
+    "want": true
+  },
+  {
+    "name": "parse normalizes an offset to UTC",
+    "expr": "time.parse('2025-03-04T10:00:00+02:00')",
+    "want": "2025-03-04T08:00:00Z"
+  },
+  {
+    "name": "parse keeps a fraction of a second",
+    "expr": "time.parse('2025-01-01T00:00:00.500Z')",
+    "want": "2025-01-01T00:00:00.5Z"
+  },
+  {
+    "name": "parse reads an HTTP date",
+    "expr": "time.parse('Wed, 01 Jan 2025 00:00:00 GMT', 'http')",
+    "want": "2025-01-01T00:00:00Z"
+  },
+  {
+    "name": "parse reads the older HTTP date forms too",
+    "expr": "time.parse('Wednesday, 01-Jan-25 00:00:00 GMT', 'http')",
+    "want": "2025-01-01T00:00:00Z"
+  },
+  {
+    "name": "parse reads a Go layout",
+    "expr": "time.parse('2025-03-04', '2006-01-02')",
+    "want": "2025-03-04T00:00:00Z"
+  },
+  {
+    "name": "parse refuses what is not RFC 3339",
+    "expr": "time.parse('2025-03-04')",
+    "error": "std.native('time.parse'): s: \"2025-03-04\" is not an RFC 3339 instant such as 2025-01-01T00:00:00Z"
+  },
+  {
+    "name": "parse refuses a bad HTTP date",
+    "expr": "time.parse('yesterday', 'http')",
+    "error": "std.native('time.parse'): s \"yesterday\" is not an HTTP date"
+  },
+  {
+    "name": "parse passes on a Go layout's complaint",
+    "expr": "time.parse('March', '2006-01-02')",
+    "error": "std.native('time.parse'): s: parsing time \"March\" as \"2006-01-02\""
+  },
+  {
+    "name": "parse wants a string",
+    "expr": "time.parse(20250304)",
+    "error": "std.native('time.parse'): s must be a string, got number"
+  },
+  {
+    "name": "an empty layout is refused rather than read as Go's",
+    "expr": "time.parse('x', '')",
+    "error": "std.native('time.parse'): layout is empty; pass null for RFC 3339"
+  },
+  {
+    "name": "a layout must be a string",
+    "expr": "time.parse('x', 1)",
+    "error": "std.native('time.parse'): layout must be null, 'http' or a Go layout string"
+  },
+  {
+    "name": "format writes RFC 3339 by default",
+    "expr": "time.format('2025-03-04T10:00:00+02:00')",
+    "want": "2025-03-04T08:00:00Z"
+  },
+  {
+    "name": "format writes an HTTP date",
+    "expr": "time.format('2025-03-04T10:00:00Z', 'http')",
+    "want": "Tue, 04 Mar 2025 10:00:00 GMT"
+  },
+  {
+    "name": "format writes a Go layout in UTC",
+    "expr": "time.format('2025-03-04T01:00:00+02:00', '2006-01-02 15:04 MST')",
+    "want": "2025-03-03 23:00 UTC"
+  },
+  {
+    "name": "format names a bad instant",
+    "expr": "time.format('soon')",
+    "error": "std.native('time.format'): t: \"soon\" is not an RFC 3339 instant"
+  },
+  {
+    "name": "format wants an instant string",
+    "expr": "time.format(null)",
+    "error": "std.native('time.format'): t must be an RFC 3339 string, got null"
+  },
+  {
+    "name": "add takes a Go duration",
+    "expr": "time.add('2025-01-01T00:00:00Z', '1h30m')",
+    "want": "2025-01-01T01:30:00Z"
+  },
+  {
+    "name": "add takes a negative duration",
+    "expr": "time.add('2025-01-01T00:00:00Z', '-24h')",
+    "want": "2024-12-31T00:00:00Z"
+  },
+  {
+    "name": "add takes a number of seconds",
+    "expr": "time.add('2025-01-01T00:00:00Z', 1.25)",
+    "want": "2025-01-01T00:00:01.25Z"
+  },
+  {
+    "name": "add refuses an ISO 8601 duration",
+    "expr": "time.add('2025-01-01T00:00:00Z', 'PT1H')",
+    "error": "std.native('time.add'): duration \"PT1H\" is not a duration such as 1h30m, 90s or -24h"
+  },
+  {
+    "name": "add refuses days, which Go has no unit for",
+    "expr": "time.add('2025-01-01T00:00:00Z', '1d')",
+    "error": "std.native('time.add'): duration \"1d\" is not a duration"
+  },
+  {
+    "name": "add refuses seconds past what a duration holds",
+    "expr": "time.add('2025-01-01T00:00:00Z', 1e12)",
+    "error": "std.native('time.add'): duration 1e+12 seconds is outside about ±292 years"
+  },
+  {
+    "name": "add wants a string or a number",
+    "expr": "time.add('2025-01-01T00:00:00Z', [])",
+    "error": "std.native('time.add'): duration must be a string such as '1h30m' or a number of seconds, got array"
+  },
+  {
+    "name": "add refuses a year RFC 3339 cannot write",
+    "expr": "time.add('9999-12-31T23:59:59Z', '1s')",
+    "error": "std.native('time.add'): the instant falls in year 10000, outside the years 0000 to 9999"
+  },
+  {
+    "name": "diff is a - b in seconds",
+    "expr": "time.diff('2025-01-02T00:00:00Z', '2025-01-01T00:00:00Z')",
+    "want": 86400
+  },
+  {
+    "name": "diff is negative when a is earlier",
+    "expr": "time.diff('2025-01-01T00:00:00Z', '2025-01-01T00:01:00Z')",
+    "want": -60
+  },
+  {
+    "name": "diff keeps fractions",
+    "expr": "time.diff('2025-01-01T00:00:01.5Z', '2025-01-01T00:00:00Z')",
+    "want": 1.5
+  },
+  {
+    "name": "diff does not saturate across centuries",
+    "expr": "time.diff('2425-01-01T00:00:00Z', '2025-01-01T00:00:00Z')",
+    "want": 12622780800
+  },
+  {
+    "name": "diff names the bad argument",
+    "expr": "time.diff('2025-01-01T00:00:00Z', 'x')",
+    "error": "std.native('time.diff'): b: \"x\" is not an RFC 3339 instant"
+  },
+  {
+    "name": "unix is seconds since the epoch",
+    "expr": "time.unix(time.now())",
+    "want": 1743510896
+  },
+  {
+    "name": "fromUnix is its inverse",
+    "expr": "time.fromUnix(1300819380)",
+    "want": "2011-03-22T18:43:00Z"
+  },
+  {
+    "name": "the epoch is zero",
+    "expr": "time.unix(time.epoch)",
+    "want": 0
+  }
+]

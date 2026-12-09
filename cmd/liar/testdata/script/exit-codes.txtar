@@ -1,0 +1,172 @@
+# One exit-code contract on every command, through the real main: 0 ok, 1 a
+# failure on liar's side, 2 usage, 3 what was given to liar is wrong, 4 past
+# --timeout. A router that is missing or does not load is 3 wherever it is read.
+# 5, a request a route rejected under --strict, needs a request sent to a
+# running server: TestRunServeStrictExitsNonzero holds it. So does 1 for an internal error served
+# under --strict, which no request can raise: TestStrictEndsByTheKindOfError.
+
+# check: 0 when nothing is reported, with nothing on stdout; 3 on a warning.
+exitcode 0 liar check good.jsonnet
+! stdout .
+! stderr .
+exitcode 3 liar check express.jsonnet
+stderr '^liar: warning: route "/f/\*"'
+! stdout .
+exitcode 0 liar routes express.jsonnet
+stdout '/f/\*'
+# A file that only a route reads is read when a request reaches the route, so the router
+# loads. check still reads it, and warns with Jsonnet's own error.
+exitcode 3 liar check lazy/liar.jsonnet
+stderr '^liar: warning: a file that the router imports has an error'
+stderr 'lib\.libsonnet:2:1 Unexpected: end of file'
+exitcode 0 liar routes lazy/liar.jsonnet
+stdout '/a'
+
+# A router that is missing or does not load: 3 from every command that reads one.
+exitcode 3 liar check missing.jsonnet
+exitcode 3 liar routes missing.jsonnet
+exitcode 3 liar eval missing.jsonnet
+exitcode 3 liar test missing.jsonnet
+exitcode 3 liar serve --strict --port 0 missing.jsonnet
+exitcode 3 liar mcp --strict missing.jsonnet
+exitcode 3 liar check broken.jsonnet
+stderr '^RUNTIME ERROR: '
+exitcode 3 liar routes broken.jsonnet
+exitcode 3 liar test broken.jsonnet
+stderr '^RUNTIME ERROR: '
+exitcode 3 liar serve --strict --port 0 broken.jsonnet
+exitcode 3 liar mcp --strict broken.jsonnet
+
+# A spec that does not read: 3 from import and test --coverage, and nothing is written.
+exitcode 3 liar import missing.yaml out
+! exists out
+exitcode 3 liar import notaspec.yaml out
+! exists out
+exitcode 3 liar test --coverage --spec missing.yaml good.jsonnet
+
+# Refusing to overwrite stays 1; a dry run writes nothing.
+exitcode 0 liar import --dry-run pets.yaml mock
+! exists mock
+stdout '^liar\.jsonnet$'
+! stderr 'commit these files'
+exitcode 0 liar import pets.yaml mock
+exists mock/liar.jsonnet
+stderr '^liar import: a commit now keeps your edits apart in a diff; if this folder is in git, commit these files before you edit them$'
+exitcode 1 liar import pets.yaml mock
+stderr 'nothing was written'
+! stderr 'commit these files'
+
+# test: 0 when every test passes and, with --coverage, nothing is open. The router is found
+# as check finds it, and the tests/ it runs are the ones beside it.
+cd mock
+exitcode 0 liar test
+stdout '^tests: 1 of 1 passed$'
+exitcode 0 liar test --coverage
+stdout '^coverage: 2 of 2 spec elements shown by a test or a record$'
+# 2: --spec without --coverage, and two routers.
+exitcode 2 liar test --spec ../pets.yaml
+stderr '^liar test: --spec names the spec --coverage reads; give --coverage too$'
+exitcode 2 liar test liar.jsonnet liar.jsonnet
+cd ..
+
+# 3: an element open, with --coverage only.
+exitcode 0 liar import down.yaml open
+cd open
+exitcode 0 liar test
+exitcode 3 liar test --coverage
+stdout '^open response GET /health 503: '
+cd ..
+
+# 3: a test that fails, and no test at all, which says so.
+cd failing
+exitcode 3 liar test
+stdout '^test "teapot", step 1 \(GET /health\): answered 200, not 418: '
+stdout '^tests: 0 of 1 passed$'
+cd ../unread
+exitcode 3 liar test
+stdout '^tests/typo\.json: json: unknown field "test"; a tests file is '
+cd ../untested
+exitcode 3 liar test
+stdout '^tests: 0 of 0 passed; tests/ beside the router holds no test; write one in tests/<name>.test.json$'
+# 3: with --coverage, a router that names no spec.
+exitcode 3 liar test --coverage
+stderr 'give the spec: liar test --coverage --spec <spec>$'
+
+# A router in .liar/: the tests/ beside it run, not the ones in the working folder.
+cd ../dotliar
+exitcode 0 liar test
+stdout '^tests: 1 of 1 passed$'
+cd ..
+
+# 4: the router's load runs past --timeout.
+exitcode 4 liar test --timeout 100ms forever.jsonnet
+stderr '^liar test: the router did not finish loading within 100ms'
+
+# Each removed spelling is an unknown flag, with no hint.
+exitcode 2 liar routes --validate good.jsonnet
+stderr '^liar routes: unknown flag: --validate$'
+exitcode 2 liar import --check
+stderr '^liar import: unknown flag: --check$'
+exitcode 2 liar init --skill
+stderr '^liar init: unknown flag: --skill$'
+exitcode 2 liar init --builtins
+stderr '^liar init: unknown flag: --builtins$'
+exitcode 2 liar serve --addr :8080
+stderr '^liar serve: unknown flag: --addr$'
+exitcode 2 liar eval --stack-limit 9 good.jsonnet
+stderr '^liar eval: unknown flag: --stack-limit$'
+
+-- good.jsonnet --
+{ '/health': { GET: { body: { ok: true } } } }
+-- express.jsonnet --
+{ '/f/*': { GET: { body: 'x' } } }
+-- lazy/liar.jsonnet --
+local lib = import 'lib.libsonnet';
+{ '/a': { GET(req): { body: lib.hi('a') } } }
+-- lazy/lib.libsonnet --
+{ hi(x): 'hi ' + x,
+-- broken.jsonnet --
+{ '/a': { GET: { body: undefined_variable } } }
+-- failing/liar.jsonnet --
+{ '/health': { GET: { body: { ok: true } } } }
+-- failing/tests/health.test.json --
+{"tests": [{"name": "teapot", "steps": [{"method": "GET", "path": "/health", "status": 418}]}]}
+-- unread/liar.jsonnet --
+{ '/health': { GET: { body: { ok: true } } } }
+-- unread/tests/typo.json --
+{"test": []}
+-- untested/liar.jsonnet --
+{ '/health': { GET: { body: { ok: true } } } }
+-- dotliar/.liar/liar.jsonnet --
+{ '/health': { GET: { body: { ok: true } } } }
+-- dotliar/.liar/tests/health.test.json --
+{"tests": [{"name": "beside the router", "steps": [{"method": "GET", "path": "/health", "status": 200}]}]}
+-- dotliar/tests/health.test.json --
+{"tests": [{"name": "in the working folder", "steps": [{"method": "GET", "path": "/health", "status": 418}]}]}
+-- forever.jsonnet --
+{
+  '/forever': if std.foldl(
+    function(acc, i) acc + std.foldl(function(a, j) a + j, std.range(1, 100000), 0),
+    std.range(1, 100000),
+    0,
+  ) > 0 then { GET: { body: {} } } else {},
+}
+-- down.yaml --
+openapi: 3.0.3
+info: { title: down, version: "1" }
+paths:
+  /health:
+    get:
+      responses:
+        "200": { description: ok }
+        "503": { description: down }
+-- notaspec.yaml --
+just: some yaml
+-- pets.yaml --
+openapi: 3.0.3
+info: { title: pets, version: "1" }
+paths:
+  /health:
+    get:
+      responses:
+        "200": { description: ok }

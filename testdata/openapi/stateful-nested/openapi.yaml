@@ -1,0 +1,152 @@
+# A create whose body is a schema of its own all the way down: a basket's items are an item
+# schema of their own, which leaves out fields the record's item requires. The create fills each
+# one in, with its const, else its default, else its example, else a value drawn from a seed of
+# the record's key, and stores it. A field pinned to one value, by a const or an enum of one, is
+# stored but is no logic for the author, so the report does not name it. A replace whose body
+# leaves out the same fields stays stateless. Three creates stay stateless and declare Location:
+# one with an item path below its collection, one with none, and a 202 whose Location is a status
+# monitor. Written for these tests.
+openapi: 3.1.0
+info:
+  title: Nested
+  version: "1"
+paths:
+  /baskets:
+    get:
+      operationId: listBaskets
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Basket" } } } } } }
+    post:
+      operationId: addBasket
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/NewBasket" } } } }
+      responses:
+        "201":
+          description: created
+          headers:
+            Location: { required: true, schema: { type: string } }
+          content: { application/json: { schema: { $ref: "#/components/schemas/Basket" } } }
+        "400": { description: refused }
+  /baskets/{basketId}:
+    parameters: [{ name: basketId, in: path, required: true, schema: { type: integer, minimum: 1 } }]
+    get:
+      operationId: getBasket
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Basket" } } } }, "404": { description: none } }
+    put:
+      operationId: replaceBasket
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/NewBasket" } } } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Basket" } } } }, "404": { description: none } }
+    patch:
+      operationId: changeBasket
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ChangeBasket" } } } }
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Basket" } } } }, "404": { description: none } }
+    delete:
+      operationId: dropBasket
+      responses: { "204": { description: dropped }, "404": { description: none } }
+  /vouchers:
+    get:
+      operationId: listVouchers
+      responses: { "200": { description: ok, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Voucher" } } } } } }
+    post:
+      operationId: issueVoucher
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount: { type: string, description: a sum in words, where a Voucher holds a number }
+      responses:
+        "201":
+          description: issued
+          headers:
+            Location: { schema: { type: string } }
+          content: { application/json: { schema: { $ref: "#/components/schemas/Voucher" } } }
+  /vouchers/{code}:
+    parameters: [{ name: code, in: path, required: true, schema: { type: string, format: uuid } }]
+    get:
+      operationId: getVoucher
+      responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Voucher" } } } }, "404": { description: none } }
+  /imports:
+    post:
+      operationId: startImport
+      requestBody: { content: { application/json: { schema: { type: object, properties: { url: { type: string } } } } } }
+      responses:
+        "201":
+          description: started
+          headers:
+            Location: { schema: { type: string } }
+          content: { application/json: { schema: { type: object, properties: { state: { type: string, enum: [running] } } } } }
+  /exports:
+    post:
+      operationId: startExport
+      responses:
+        "202":
+          description: accepted; Location is where to ask how it is going
+          headers:
+            Location: { schema: { type: string } }
+components:
+  schemas:
+    Basket:
+      type: object
+      required: [id, status, channel, total, createdAt, items]
+      properties:
+        id: { type: integer, minimum: 1, readOnly: true }
+        status: { type: string, enum: [open, paid] }
+        channel: { type: string, enum: [web, app], default: web }
+        total: { type: integer, minimum: 0, readOnly: true }
+        createdAt: { type: string, format: date-time, readOnly: true }
+        note: { type: string }
+        shipping: { $ref: "#/components/schemas/Shipping" }
+        items:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/Item" }
+    Item:
+      type: object
+      required: [sku, quantity, price, currency, color]
+      properties:
+        sku: { type: string, example: SKU-1 }
+        quantity: { type: integer, minimum: 1, maximum: 9 }
+        price: { type: integer, minimum: 1, maximum: 50000 }
+        currency: { type: string, enum: [EUR, USD], default: EUR, example: USD }
+        color: { type: string, example: red }
+    Shipping:
+      type: object
+      required: [city, method, zone]
+      properties:
+        city: { type: string, example: Lyon }
+        method: { type: string, const: post }
+        zone: { type: string, enum: [eu], example: eu }
+    NewBasket:
+      type: object
+      required: [items]
+      properties:
+        note: { type: string }
+        shipping: { $ref: "#/components/schemas/NewShipping" }
+        items:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/NewItem" }
+    NewItem:
+      type: object
+      required: [sku, quantity]
+      properties:
+        sku: { type: string }
+        quantity: { type: integer, minimum: 1, maximum: 9 }
+        price: { type: integer, minimum: 1, maximum: 50000 }
+    NewShipping:
+      type: object
+      required: [city]
+      properties:
+        city: { type: string }
+    ChangeBasket:
+      type: object
+      properties:
+        status: { type: string, enum: [open, paid] }
+        note: { type: string }
+    Voucher:
+      type: object
+      required: [code, amount]
+      properties:
+        code: { type: string, format: uuid, readOnly: true }
+        amount: { type: integer, minimum: 1 }
+      example: { code: 3f0c1d2e-0000-4000-8000-000000000001, amount: 25 }

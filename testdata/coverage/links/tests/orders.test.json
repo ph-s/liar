@@ -1,0 +1,8 @@
+{
+  "tests": [
+    {"name": "an order is created, then read by the link's operation", "steps": [{"method": "POST", "path": "/orders", "body": {"item": "lamp"}, "status": 201}, {"method": "GET", "path": "/orders/1", "status": 200}]},
+    {"name": "an order is created and nothing reads it back", "steps": [{"method": "POST", "path": "/orders", "body": {"item": "desk"}, "status": 201}]},
+    {"name": "an order is created, then the list is read", "steps": [{"method": "POST", "path": "/orders", "body": {"item": "chair"}, "status": 201}, {"method": "GET", "path": "/orders", "status": 200}]},
+    {"name": "an order is read, then created", "steps": [{"method": "GET", "path": "/orders/1", "status": 200}, {"method": "POST", "path": "/orders", "body": {"item": "shelf"}, "status": 201}]}
+  ]
+}

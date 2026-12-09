@@ -1,0 +1,54 @@
+{
+  "$id": "Pet.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "cat"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "$ref": "Cat.json"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "dog"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "$ref": "Dog.json"
+      }
+    }
+  ],
+  "discriminator": {
+    "mapping": {
+      "cat": "#/components/schemas/Cat",
+      "dog": "Dog"
+    },
+    "propertyName": "kind"
+  },
+  "properties": {
+    "kind": {
+      "enum": [
+        "cat",
+        "dog"
+      ]
+    }
+  },
+  "required": [
+    "kind"
+  ]
+}
