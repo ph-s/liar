@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"os"
 	"os/exec"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -279,10 +280,16 @@ func TestOutboundProxyDefaultsToTheEnvironment(t *testing.T) {
 	cmd.Env = append(os.Environ(),
 		"SERVER_TEST_PROXY_CHILD=1",
 		"WANT_VIA="+fp.via(),
-		"HTTP_PROXY="+fp.URL, "http_proxy=",
-		"HTTPS_PROXY=", "https_proxy=",
-		"NO_PROXY=skipped.test", "no_proxy=",
+		"HTTP_PROXY="+fp.URL,
+		"HTTPS_PROXY=",
+		"NO_PROXY=skipped.test",
 	)
+	// The lower-case names are blanked so the runner's own cannot steer the child, except on
+	// Windows: there a name's case does not matter, so os/exec keeps the last of HTTP_PROXY and
+	// http_proxy, and the blank would clear the proxy this test sets.
+	if runtime.GOOS != "windows" {
+		cmd.Env = append(cmd.Env, "http_proxy=", "https_proxy=", "no_proxy=")
+	}
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("the test with HTTP_PROXY set failed: %v\n%s", err, out)
 	}
